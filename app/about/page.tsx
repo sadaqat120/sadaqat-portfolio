@@ -31,7 +31,8 @@ export default function About() {
               question to the live release.
             </p>
             <div className="btn-row">
-              <a className="btn btn-solid" href={cvHref} download={hasCv || undefined}>{cvLabel}</a>
+              <a className="btn btn-solid" href={cvHref} target={hasCv ? "_blank" : undefined} rel={hasCv ? "noopener" : undefined}>{cvLabel}</a>
+              {hasCv && <a className="btn btn-line" href={cvHref} download="Sadaqat_Rasool_CV.pdf">Download CV</a>}
               <a className="btn btn-line" href={person.linkedin} target="_blank" rel="noopener">LinkedIn profile</a>
             </div>
             <dl className="skills" style={{ marginTop: 12 }}>

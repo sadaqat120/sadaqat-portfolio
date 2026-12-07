@@ -39,7 +39,8 @@ export default function Contact() {
           </li>
           <li>
             <span className="mute">CV</span>
-            <a href={cvHref} download={hasCv || undefined}>{hasCv ? "Download the PDF" : "Ask for it by email"}</a>
+            <a href={cvHref} target={hasCv ? "_blank" : undefined} rel={hasCv ? "noopener" : undefined}>{hasCv ? "View the PDF" : "Ask for it by email"}</a>
+            {hasCv && <> · <a href={cvHref} download="Sadaqat_Rasool_CV.pdf">Download</a></>}
           </li>
         </ul>
         <p className="mute">{person.location}. {person.hours}.</p>

@@ -595,7 +595,7 @@ export const experience = [
     when: "Feb 2024 – now",
     where: "Remote",
     points: [
-      "Websites, web apps, AI features, Python automation and debugging for clients in the US, UK, Ireland, Belgium, Germany and the Netherlands.",
+      "Websites, web apps, AI features, Python automation and debugging for clients in the US, UK, Ireland, Belgium, the Netherlands and Australia.",
       "Repeat clients from Ireland and Belgium; 14 five-star reviews on Fiverr.",
     ],
   },

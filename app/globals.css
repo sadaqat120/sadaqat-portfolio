@@ -485,3 +485,9 @@ p { margin: 0; }
   .bento .tile { transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s, box-shadow .35s; }
   .bento .tile:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 18px 40px -24px var(--accent); }
 }
+
+/* Hire panel sits on a fixed dark gradient in both themes: its buttons keep their own colours */
+.door-hire .btn-solid, :root[data-theme="light"] .door-hire .btn-solid, :root[data-theme="dark"] .door-hire .btn-solid { background: #fff; color: #0a1020; border-color: #fff; box-shadow: 0 12px 30px -14px rgba(0,0,0,.6); }
+.door-hire .btn-solid:hover, :root[data-theme="light"] .door-hire .btn-solid:hover, :root[data-theme="dark"] .door-hire .btn-solid:hover { background: var(--grad); color: #071018; border-color: transparent; filter: none; }
+.door-hire .btn-line, :root[data-theme="light"] .door-hire .btn-line, :root[data-theme="dark"] .door-hire .btn-line { background: rgba(255,255,255,.06); color: #fff; border-color: rgba(255,255,255,.55); }
+.door-hire .btn-line:hover, :root[data-theme="light"] .door-hire .btn-line:hover, :root[data-theme="dark"] .door-hire .btn-line:hover { background: rgba(255,255,255,.16); color: #fff; border-color: #fff; }

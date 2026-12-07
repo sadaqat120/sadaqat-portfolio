@@ -134,7 +134,7 @@ export default function Home() {
             </ul>
             <div className="btn-row" style={{ marginTop: 8 }}>
               <Link className="btn btn-solid" href="/about">Experience and CV</Link>
-              {hasCv && <a className="btn btn-line" href={cvHref} download>Download CV (PDF)</a>}
+              {hasCv && <a className="btn btn-line" href={cvHref} target="_blank" rel="noopener">View my CV (PDF)<span className="sr"> (opens in a new tab)</span></a>}
             </div>
           </div>
           <div className="door door-client">
@@ -174,7 +174,7 @@ export default function Home() {
           <div className="btn-row">
             <a className="btn btn-solid" href={`mailto:${person.email}`}>Email me</a>
             <a className="btn btn-line" href={person.linkedin} target="_blank" rel="noopener">Message me on LinkedIn</a>
-            {hasCv && <a className="btn btn-line" href={cvHref} download>Download CV</a>}
+            {hasCv && <a className="btn btn-line" href={cvHref} download="Sadaqat_Rasool_CV.pdf">Download CV</a>}
           </div>
         </div>
       </section>

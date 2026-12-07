@@ -177,7 +177,7 @@ export const hirePages: HirePage[] = [
       "Sadaqat Rasool is a freelance full-stack and AI developer in Islamabad, Pakistan, working remotely with clients in Europe, the UK, the US and Australia. Next.js, React, Node.js, Python.",
     h1: "A freelance developer in Pakistan, working on your hours",
     lede:
-      "I'm a full-stack and AI developer in Islamabad with a Computer Science degree from Namal University. Since 2024 I've worked remotely with clients in the US, UK, Ireland, Belgium, Germany, the Netherlands and Australia.",
+      "I'm a full-stack and AI developer in Islamabad with a Computer Science degree from Namal University. Since 2024 I've worked remotely with clients in the US, UK, Ireland, Belgium, the Netherlands and Australia.",
     build: [
       "Websites and web apps for small businesses",
       "Long-term remote contracts with product teams",

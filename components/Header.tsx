@@ -43,8 +43,8 @@ export default function Header() {
       <a className="skip" href="#main">Skip to content</a>
       <div className="wrap head-row">
         <Link href="/" className="brand" aria-label="Sadaqat Rasool, home">
-          <span className="brand-dot" aria-hidden="true" />
-          Sadaqat Rasool
+          <img className="brand-logo" src="/logo.svg" alt="" width={40} height={40} />
+          <span className="brand-name">Sadaqat <span className="grad-text">Rasool</span></span>
         </Link>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <nav className="nav" id="site-nav" data-open={open} aria-label="Main">

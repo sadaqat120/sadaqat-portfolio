@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { featured, person, quotes, services } from "@/lib/content";
+import { featured, person, projects, quotes, services } from "@/lib/content";
 import WorkRow from "@/components/WorkRow";
 import Stage from "@/components/Stage";
+import Count from "@/components/Count";
 import { cvHref, hasCv } from "@/lib/cv";
 
 
@@ -12,6 +13,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
+        <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
         <div className="hero-portrait" aria-hidden="true"><img src="/sadaqat-lg.webp" alt="" width={920} height={920} fetchPriority="low" /></div>
         <div className="wrap hero-grid">
           <div>
@@ -23,7 +25,7 @@ export default function Home() {
                 <p className="status"><i aria-hidden="true" />Open to remote roles and new projects</p>
               </div>
             </div>
-            <h1>I build web apps and AI features that work on real data.</h1>
+            <h1>I build web apps and AI features that <span className="grad-text">work on real data.</span></h1>
             <p className="lede">
               I&apos;m Sadaqat, a full-stack and AI software engineer (Next.js, React, TypeScript, Node.js, Python, LLMs). I&apos;ve shipped a SaaS platform for a company in Sydney,
               a partner platform with Stripe for a US health startup, my own AI website builder, and AI product advisors that answer only from a business&apos;s real catalogue.
@@ -38,13 +40,55 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="proof" aria-label="Proof">
+      <section className="dash" aria-label="Results at a glance">
         <div className="wrap">
-          <p>
-            Clients in <span className="mark">6 countries</span>. A SaaS platform delivered on a <span className="mark">remote contract in Australia</span>.
-            An AI platform with <span className="mark">161 automated tests</span>. An AI advisor that was <span className="mark">100% correct on 45 real questions</span>. A Stripe partner platform passing <span className="mark">22 of 22 end-to-end checks</span>.
-            And <span className="mark">4 public recommendations</span> from clients and a CTO.
-          </p>
+          <div className="dash-head">
+            <span className="eyebrow">Results at a glance</span>
+            <h2>Shipped, tested and checked by real clients.</h2>
+          </div>
+          <div className="bento">
+            <div className="tile tile-wide">
+              <span className="tile-k">Projects shipped</span>
+              <span className="tile-n"><Count to={projects.length} /></span>
+              <p>Client builds, paid fixes, my own AI product and working previews. Every one has a case study.</p>
+              <div className="bars" aria-hidden="true">{projects.slice(0, 14).map((p, i) => <i key={p.slug} style={{ height: `${38 + ((i * 37) % 60)}%` }} />)}</div>
+            </div>
+            <div className="tile">
+              <span className="tile-k">Countries</span>
+              <span className="tile-n"><Count to={6} /></span>
+              <p>Clients in the US, UK, Ireland, Belgium, the Netherlands and Australia.</p>
+            </div>
+            <div className="tile">
+              <span className="tile-k">Automated tests</span>
+              <span className="tile-n"><Count to={161} /></span>
+              <p>In ForgeAI, my AI website builder.</p>
+            </div>
+            <div className="tile">
+              <span className="tile-k">End-to-end checks</span>
+              <span className="tile-n"><Count to={22} />/22</span>
+              <div className="meter" aria-hidden="true"><i style={{ width: "100%" }} /></div>
+              <p>Stripe partner platform, signed webhooks included.</p>
+            </div>
+            <div className="tile tile-stars">
+              <span className="tile-k">Reviews</span>
+              <span className="tile-n"><Count to={14} /> <small>five-star on Fiverr</small></span>
+              <span className="stars" aria-label="5 out of 5 stars">★★★★★</span>
+              <p><Count to={4} /> public recommendations on LinkedIn, from clients and a CTO.</p>
+            </div>
+            <div className="tile tile-ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" className="ring-bg" /><circle cx="60" cy="60" r="50" className="ring-fg" pathLength={100} strokeDasharray="100 100" /></svg>
+              <div><span className="tile-n"><Count to={100} suffix="%" /> <small>correct</small></span><p>My AI product advisor answered 45 real customer questions from a Dutch webshop, and every answer came from the real catalogue.</p></div>
+            </div>
+          </div>
+          <div className="marquee" aria-label="Tools I work with">
+            <div className="marquee-track">
+              {[0, 1].map((k) => (
+                <ul key={k} aria-hidden={k === 1 ? true : undefined}>
+                  {["Next.js", "React", "TypeScript", "Node.js", "Python", "PostgreSQL", "MongoDB", "Supabase", "Stripe", "OpenAI and Gemini", "Odoo", "n8n", "Tailwind", "Vercel", "Playwright"].map((t) => <li key={t}>{t}</li>)}
+                </ul>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -55,7 +99,7 @@ export default function Home() {
             <p>Real products with real data. Watch each one working, or read how it was built.</p>
           </div>
           <div className="work-list">
-            {featured.map((p) => <WorkRow key={p.slug} p={p} />)}
+            {featured.slice(0, 6).map((p) => <WorkRow key={p.slug} p={p} />)}
           </div>
           <p style={{ marginTop: 48 }}><Link className="text-link" href="/work">All projects, including client fixes and open source</Link></p>
         </div>

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import "@fontsource-variable/schibsted-grotesk";
-import "@fontsource-variable/onest";
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
 import Header from "@/components/Header";
 import { person } from "@/lib/content";
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { color: "#0a1020" },
+    { color: "#070a18" },
   ],
 };
 

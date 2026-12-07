@@ -32,7 +32,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
       <header className="case-head">
         <div className="wrap">
           <Link className="crumb" href="/work">All work</Link>
-          <p className="kind">{p.kind}</p>
+          <p className="kind">{p.year}</p>
           <h1>{p.title}</h1>
           <p className="lede">{p.oneLine}</p>
           <dl className="case-meta">

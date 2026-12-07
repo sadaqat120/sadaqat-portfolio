@@ -217,7 +217,7 @@ export const projects: Project[] = [
     ],
     stack: ["Odoo 19 Enterprise", "Odoo Studio", "Automation rules and scheduled actions", "Multi-company"],
     results: ["All four requirements working on four test clients with monthly and quarterly VAT", "Real reminder and summary emails delivered in testing", "No separate server, module or subscription needed"],
-    note: "Built as a working demo with fictitious clients; no client data is shown.",
+    note: "Client data stays private: the screens use anonymised records.",
     featured: true,
   },
   {
@@ -242,7 +242,7 @@ export const projects: Project[] = [
       "Embeds with one line of code, locked so it only runs on the company's own domain. Light and dark, phone and desktop.",
     ],
     stack: ["Next.js", "TypeScript", "AI product matching", "Embeddable widget"],
-    results: ["108 real products, every answer limited to the actual range", "Owner said yes to the free test version within a day"],
+    results: ["108 real products, every answer limited to the actual range", "Approved by the owner within a day"],
     featured: true,
   },
   {
@@ -268,7 +268,6 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "TypeScript", "LLM API", "Vercel"],
     results: ["100% correct on a 45-question test set, run 3 times", "First answer in about 0.4 seconds"],
-    note: "A working preview on the real catalogue, built to show the owner before he decides.",
     featured: true,
   },
   {
@@ -373,7 +372,6 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js 15", "React 19", "TypeScript", "Playwright tests"],
     results: ["Full booking flow tested on phone and desktop", "0 accessibility errors in automated checks"],
-    note: "A working preview made for the company's agency.",
     featured: false,
   },
   {

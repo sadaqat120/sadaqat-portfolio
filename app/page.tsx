@@ -2,6 +2,7 @@ import Link from "next/link";
 import { featured, person, projects, quotes, services } from "@/lib/content";
 import WorkRow from "@/components/WorkRow";
 import Stage from "@/components/Stage";
+import StackExplorer from "@/components/StackExplorer";
 import Count from "@/components/Count";
 import { cvHref, hasCv } from "@/lib/cv";
 
@@ -48,10 +49,16 @@ export default function Home() {
           </div>
           <div className="bento">
             <div className="tile tile-wide">
-              <span className="tile-k">Projects shipped</span>
-              <span className="tile-n"><Count to={projects.length} /></span>
-              <p>Client builds, paid fixes, my own AI product and working previews. Every one has a case study.</p>
-              <div className="bars" aria-hidden="true">{projects.slice(0, 14).map((p, i) => <i key={p.slug} style={{ height: `${38 + ((i * 37) % 60)}%` }} />)}</div>
+              <span className="tile-k">Building for clients</span>
+              <span className="tile-n">Since 2024</span>
+              <p>Fiverr orders, direct clients, remote contracts and LinkedIn projects: websites, web apps, AI features, automation and fixes. The case studies on this site are a selection.</p>
+              <div className="thumbs">
+                {projects.filter((p) => p.cover).slice(0, 6).map((p) => (
+                  <Link key={p.slug} href={`/work/${p.slug}`} aria-label={p.title}>
+                    <img src={p.cover!.src} alt="" width={1440} height={900} loading="lazy" />
+                  </Link>
+                ))}
+              </div>
             </div>
             <div className="tile">
               <span className="tile-k">Countries</span>
@@ -92,6 +99,16 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section stack-sec">
+        <div className="wrap">
+          <div className="section-head">
+            <h2>What I build</h2>
+            <p>One engineer across the whole product: frontend, backend, database, AI and the tests that keep it working. Pick an area to see the tools and the projects that prove it.</p>
+          </div>
+          <StackExplorer />
+        </div>
+      </section>
+
       <section className="section">
         <div className="wrap">
           <div className="section-head">
@@ -99,7 +116,7 @@ export default function Home() {
             <p>Real products with real data. Watch each one working, or read how it was built.</p>
           </div>
           <div className="work-list">
-            {featured.slice(0, 6).map((p) => <WorkRow key={p.slug} p={p} />)}
+            {featured.slice(0, 8).map((p) => <WorkRow key={p.slug} p={p} />)}
           </div>
           <p style={{ marginTop: 48 }}><Link className="text-link" href="/work">All projects, including client fixes and open source</Link></p>
         </div>

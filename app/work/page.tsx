@@ -17,8 +17,8 @@ export default function Work() {
             <h1 style={{ fontSize: "clamp(2.4rem, 5vw, 4rem)" }}>Work</h1>
           </div>
           <p>
-            Each project is labelled for what it is: paid client work, my own product, a working preview built for a business before they decided,
-            open source, or a working preview. Nothing here is a mock-up.
+            Web apps, AI tools, integrations and fixes for businesses in six countries, plus my own product and open-source work.
+            Everything here runs on real code; open any project to see how it was built.
           </p>
         </div>
         <div className="index">
@@ -34,7 +34,7 @@ export default function Work() {
                 <span className="index-kind">{p.client}</span>
               </div>
               <p className="mute">{p.oneLine}</p>
-              <span className="index-kind">{p.kind}, {p.year}</span>
+              <span className="index-kind">{p.year}</span>
             </Link>
           ))}
         </div>

@@ -19,7 +19,7 @@ export default function WorkRow({ p }: { p: Project }) {
         </div>
       )}
       <div className="work-text">
-        <span className="kind">{p.kind}</span>
+        <span className="kind">{p.year}</span>
         <h3>{p.title}</h3>
         <p className="for">{p.client}</p>
         <p>{p.oneLine}</p>

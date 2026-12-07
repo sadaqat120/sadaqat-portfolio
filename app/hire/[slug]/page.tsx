@@ -94,7 +94,7 @@ export default async function Hire({ params }: { params: Promise<{ slug: string 
             {work.map((p) => (
               <Link key={p.slug} href={`/work/${p.slug}`} className="hire-card">
                 {p.cover && <img src={p.cover.src} alt="" width={1440} height={900} loading="lazy" decoding="async" />}
-                <span className="kind">{p.kind}</span>
+                <span className="kind">{p.year}</span>
                 <b>{p.title}</b>
                 <span className="mute">{p.oneLine}</span>
               </Link>

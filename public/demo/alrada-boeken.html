@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rit boeken · Al Rada B.V. · testversie</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Testversie van het boekingsformulier voor Al Rada B.V.: rit, voertuig, prijsindicatie en bevestiging via WhatsApp.">
+<meta name="theme-color" content="#0d0d0f">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(alrada/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(alrada/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(alrada/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(alrada/inter-latin-700-normal.woff2) format("woff2")}
+:root{--bg:#f6f5f2;--card:#fff;--ink:#141416;--mut:#5d5f66;--line:#e2e0da;--gold:#b88a2e;--gold2:#d9b25f;--dark:#0d0d0f;--ok:#1f8a5b;--err:#b3261e;--soft:#f0eee8;--wa:#1f9e57}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e10;--card:#17171a;--ink:#f1efe9;--mut:#a7a6a2;--line:#2c2c31;--gold:#d9b25f;--gold2:#e9c97e;--soft:#1f1f23;--ok:#4cc38a;--err:#ff8a80;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.test{background:var(--gold);color:#141416;font-size:13.5px;padding:7px 0;font-weight:500}
+.test .w{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.test b{font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid #141416;border-radius:99px;padding:1px 8px}
+header{background:var(--dark);color:#fff;position:sticky;top:0;z-index:20}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;min-width:0}
+.brand img{width:40px;height:40px;border-radius:10px;display:block}
+.brand b{font-size:18px;white-space:nowrap}.brand small{display:block;color:#bdbab2;font-size:12px;font-weight:500}
+.hr{display:flex;align-items:center;gap:8px}
+.tab{all:unset;cursor:pointer;color:#d8d5cc;font-weight:600;font-size:14px;padding:8px 12px;border-radius:10px}
+.tab[aria-selected=true]{background:#26262b;color:#fff}
+.tab:focus-visible,.lang:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.lang{all:unset;cursor:pointer;border:1px solid #3a3a40;color:#fff;font-weight:700;font-size:13px;padding:7px 10px;border-radius:10px}
+.hero{position:relative;color:#fff;background:#111 url(alrada/hero.webp) center/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,10,12,.92) 0%,rgba(10,10,12,.78) 45%,rgba(10,10,12,.35) 100%)}
+.hero .w{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:36px;padding-top:42px;padding-bottom:42px;align-items:start}
+.eyebrow{color:var(--gold2);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;margin:10px 0 14px;letter-spacing:-.02em;text-wrap:balance}
+.hero p.l{color:#dcd9d1;font-size:17.5px;max-width:46ch;margin:0 0 20px}
+.usp{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.usp li{display:flex;gap:10px;align-items:flex-start;color:#e9e6de}
+.usp li:before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:rgba(217,178,95,.18);color:var(--gold2);display:grid;place-items:center;font-weight:700;font-size:13px}
+.card{background:var(--card);color:var(--ink);border-radius:20px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);border:1px solid var(--line);overflow:hidden;min-width:0}
+.steps{display:flex;border-bottom:1px solid var(--line)}
+.steps span{flex:1;text-align:center;padding:12px 4px;font-size:13px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent}
+.steps span.on{color:var(--ink);border-color:var(--gold)}
+.steps span.done{color:var(--ok)}
+.body{padding:20px}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.chip{all:unset;cursor:pointer;text-align:center;border:1px solid var(--line);border-radius:12px;padding:10px 6px;font-size:13.5px;font-weight:600;line-height:1.25}
+.chip small{display:block;font-weight:500;color:var(--mut);font-size:11.5px;margin-top:2px}
+.chip[aria-pressed=true]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);box-shadow:inset 0 0 0 1px var(--gold)}
+.chip:focus-visible,.veh:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
+.f{margin-bottom:14px;min-width:0}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-height:46px}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 25%,transparent)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.route{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--mut);margin:-2px 0 14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.route b{color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:500;margin:2px 0 14px;cursor:pointer}
+.sw input{width:20px;height:20px;min-height:0;accent-color:var(--gold)}
+.stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-height:46px}
+.stepper button{all:unset;cursor:pointer;width:42px;text-align:center;font-size:20px;font-weight:600;align-self:stretch;display:grid;place-items:center}
+.stepper button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.stepper output{flex:1;text-align:center;font-weight:700}
+.vehs{display:grid;gap:10px}
+.veh{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.veh b{font-size:15.5px}.veh small{color:var(--mut);font-size:13px}
+.veh .p{grid-row:1/3;grid-column:2;text-align:right;font-weight:700;font-size:18px;align-self:center}
+.veh .p small{display:block;font-weight:500}
+.veh[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:color-mix(in srgb,var(--gold) 9%,transparent)}
+.veh[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.btn{appearance:none;border:0;cursor:pointer;font:700 16px Inter,sans-serif;border-radius:12px;padding:14px 18px;min-height:50px;background:var(--dark);color:#fff;width:100%}
+@media (prefers-color-scheme:dark){.btn{background:var(--gold);color:#141416}}
+.btn.gold{background:var(--gold);color:#141416}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.row{display:flex;gap:10px;margin-top:6px}.row .btn.line{width:auto;flex:none}
+.err{color:var(--err);font-size:14px;font-weight:600;min-height:20px;margin:4px 0 8px}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);padding-top:12px;margin-top:4px}
+.total b{font-size:26px}.total small{color:var(--mut);font-size:12.5px;display:block}
+.sum{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14.5px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.sum div span:first-child{color:var(--mut)}.sum div span:last-child{text-align:right;font-weight:600}
+.ok{text-align:center;padding:8px 4px 2px}
+.ok .tick{width:58px;height:58px;border-radius:50%;background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);display:grid;place-items:center;font-size:30px;margin:0 auto 10px}
+.ok h2{margin:0 0 4px;font-size:22px}
+.ref{font-family:ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:.04em;background:var(--soft);padding:2px 8px;border-radius:8px}
+.stack{display:grid;gap:10px;margin-top:14px}
+.small{font-size:13px;color:var(--mut)}
+section{padding:40px 0}
+h2.s{font-size:clamp(24px,3vw,32px);margin:0 0 6px;letter-spacing:-.01em}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.box h3{margin:6px 0 4px;font-size:17px}.box p{margin:0;color:var(--mut);font-size:14.5px}
+.num{width:30px;height:30px;border-radius:50%;background:var(--gold);color:#141416;display:grid;place-items:center;font-weight:700}
+/* planning */
+.plan{display:none}.plan.on{display:block}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.kp div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.kp b{display:block;font-size:26px}.kp span{color:var(--mut);font-size:13px}
+.blist{display:grid;gap:10px}
+.bk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:14px;align-items:center}
+.bk .t b{display:block;font-size:20px}.bk .t span{color:var(--mut);font-size:13px}
+.bk .m b{display:block}.bk .m span{color:var(--mut);font-size:14px}
+.st{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.st.new{background:#fff1d6;color:#8a5a00}.st.conf{background:#dff3e8;color:#17643f}.st.drv{background:#e3ecff;color:#2346a0}
+@media (prefers-color-scheme:dark){.st.new{background:#3a2c10;color:#f3cf86}.st.conf{background:#123323;color:#7fe0ae}.st.drv{background:#18244a;color:#a9c0ff}}
+.bk .a{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.bk .a button{all:unset;cursor:pointer;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.bk .a button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.note{font-size:13.5px;color:var(--mut);border-left:3px solid var(--gold);padding:8px 12px;background:var(--soft);border-radius:0 10px 10px 0;margin-top:14px}
+footer{background:var(--dark);color:#bdbab2;font-size:13.5px;padding:26px 0 calc(26px + env(safe-area-inset-bottom))}
+footer .w{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer b{color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+@media (max-width:920px){.hero .w{grid-template-columns:1fr}.three{grid-template-columns:1fr}.kp{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.brand>span{display:none}}
+@media (max-width:520px){.brand{overflow:hidden}.tab{padding:8px 8px;font-size:13.5px}.lang{padding:7px 8px}.brand b{font-size:16px}.brand img{width:34px;height:34px}header .w{gap:6px}.chips{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}.bk{grid-template-columns:1fr}.bk .a{justify-content:flex-start}.brand small{display:none}.hero p.l,.usp{display:none}.hero .w{padding-top:22px}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="test"><div class="w"><b data-t="testTag">Testversie</b><span data-t="testBar">Gemaakt voor Al Rada B.V. Boekingen in deze versie gaan nergens heen; prijzen zijn voorbeeldtarieven.</span></div></div>
+<header><div class="w">
+  <a class="brand" href="#"><img src="alrada/logo.webp" alt="" width="40" height="40"><span><b>Al Rada B.V.</b><small data-t="tag">Premium taxi · Rotterdam</small></span></a>
+  <div class="hr" role="tablist" aria-label="Weergave">
+    <button class="tab" role="tab" id="t-book" aria-selected="true" data-t="tBook">Boeken</button>
+    <button class="tab" role="tab" id="t-plan" aria-selected="false" data-t="tPlan">Planning</button>
+    <button class="lang" id="lang" aria-label="Switch to English">EN</button>
+  </div>
+</div></header>
+
+<main>
+<div id="v-book">
+<div class="hero"><div class="w">
+  <div>
+    <div class="eyebrow" data-t="eyebrow">Luchthaven · Zakelijk · Rondleidingen · 24/7</div>
+    <h1 data-t="h1">Boek uw rit in één minuut</h1>
+    <p class="l" data-t="lede">Direct een prijsindicatie, een vaste afspraak en een bevestiging via WhatsApp. Ook om 6 uur 's ochtends naar Schiphol.</p>
+    <ul class="usp">
+      <li data-t="u1">Vaste prijs vooraf, geen verrassingen</li>
+      <li data-t="u2">Vluchtnummer wordt gevolgd bij luchthavenritten</li>
+      <li data-t="u3">Betalen in de auto, of op factuur voor bedrijven</li>
+    </ul>
+  </div>
+
+  <div class="card" id="card">
+    <div class="steps" aria-hidden="true"><span id="s1" class="on" data-t="st1">1. Rit</span><span id="s2" data-t="st2">2. Voertuig</span><span id="s3" data-t="st3">3. Gegevens</span></div>
+    <form class="body" id="form" novalidate>
+      <!-- STEP 1 -->
+      <fieldset id="p1" style="border:0;margin:0;padding:0">
+        <legend class="sr" data-t="st1">Rit</legend>
+        <div class="chips" role="group" aria-label="Soort rit">
+          <button type="button" class="chip" data-type="airport" aria-pressed="true"><span data-t="c1">Luchthaven</span><small data-t="c1s">Schiphol, RTM…</small></button>
+          <button type="button" class="chip" data-type="business" aria-pressed="false"><span data-t="c2">Zakelijk</span><small data-t="c2s">Op factuur</small></button>
+          <button type="button" class="chip" data-type="tour" aria-pressed="false"><span data-t="c3">Rondleiding</span><small data-t="c3s">Per uur</small></button>
+          <button type="button" class="chip" data-type="taxi" aria-pressed="false"><span data-t="c4">Standaard</span><small data-t="c4s">A naar B</small></button>
+        </div>
+        <div class="g2">
+          <div class="f"><label for="fromPlace" data-t="from">Ophalen in</label><select id="fromPlace"></select></div>
+          <div class="f"><label for="fromAddr" data-t="fromAddr">Adres ophalen</label><input id="fromAddr" autocomplete="street-address" data-tp="fromAddrPh" placeholder="Straat en huisnummer"></div>
+        </div>
+        <div id="toWrap" class="g2">
+          <div class="f"><label for="toPlace" data-t="to">Bestemming</label><select id="toPlace"></select></div>
+          <div class="f"><label for="toAddr" data-t="toAddr">Adres bestemming</label><input id="toAddr" data-tp="toAddrPh" placeholder="Optioneel bij luchthaven"></div>
+        </div>
+        <div id="hoursWrap" class="f" hidden><label for="hours" data-t="hours">Duur van de rondleiding</label><select id="hours"><option value="2">2 uur</option><option value="3" selected>3 uur</option><option value="4">4 uur</option><option value="6">6 uur</option></select></div>
+        <div class="route" id="route" aria-live="polite"></div>
+        <div class="g2">
+          <div class="f"><label for="date" data-t="date">Datum</label><input type="date" id="date" required></div>
+          <div class="f"><label for="time" data-t="time">Ophaaltijd</label><input type="time" id="time" step="300" required></div>
+        </div>
+        <div class="f" id="flightWrap"><label for="flight" data-t="flight">Vluchtnummer (optioneel)</label><input id="flight" data-tp="flightPh" placeholder="bijv. KL1234" autocapitalize="characters"></div>
+        <label class="sw"><input type="checkbox" id="ret"><span data-t="ret">Retourrit toevoegen</span></label>
+        <div class="g2" id="retWrap" hidden>
+          <div class="f"><label for="rdate" data-t="rdate">Datum retour</label><input type="date" id="rdate"></div>
+          <div class="f"><label for="rtime" data-t="rtime">Tijd retour</label><input type="time" id="rtime" step="300"></div>
+        </div>
+        <div class="g3">
+          <div class="f"><label id="lp" data-t="pax">Personen</label><div class="stepper" role="group" aria-labelledby="lp"><button type="button" data-step="pax" data-d="-1" aria-label="Minder personen">−</button><output id="pax">2</output><button type="button" data-step="pax" data-d="1" aria-label="Meer personen">+</button></div></div>
+          <div class="f"><label id="ll" data-t="bags">Koffers</label><div class="stepper" role="group" aria-labelledby="ll"><button type="button" data-step="bags" data-d="-1" aria-label="Minder koffers">−</button><output id="bags">2</output><button type="button" data-step="bags" data-d="1" aria-label="Meer koffers">+</button></div></div>
+          <div class="f"><label id="lh" data-t="hand">Handbagage</label><div class="stepper" role="group" aria-labelledby="lh"><button type="button" data-step="hand" data-d="-1" aria-label="Minder handbagage">−</button><output id="hand">1</output><button type="button" data-step="hand" data-d="1" aria-label="Meer handbagage">+</button></div></div>
+        </div>
+        <div class="err" id="e1" role="alert"></div>
+        <button type="button" class="btn" id="n1" data-t="next1">Kies uw voertuig</button>
+      </fieldset>
+
+      <!-- STEP 2 -->
+      <fieldset id="p2" hidden style="border:0;margin:0;padding:0">
+        <legend class="sr" data-t="st2">Voertuig</legend>
+        <div class="vehs" id="vehs" role="group" aria-label="Voertuig"></div>
+        <label class="sw" id="mgWrap" style="margin-top:14px"><input type="checkbox" id="mg"><span data-t="mg">Meet & greet in de aankomsthal (+ € 15)</span></label>
+        <div class="total"><span><span data-t="est">Prijsindicatie</span><small id="estNote"></small></span><b id="price">€ 0</b></div>
+        <div class="err" id="e2" role="alert"></div>
+        <div class="row"><button type="button" class="btn line" id="b2" data-t="back">Terug</button><button type="button" class="btn" id="n2" data-t="next2">Verder naar gegevens</button></div>
+      </fieldset>
+
+      <!-- STEP 3 -->
+      <fieldset id="p3" hidden style="border:0;margin:0;padding:0">
+        <legend class="sr" data-t="st3">Gegevens</legend>
+        <div class="f"><label for="name" data-t="name">Naam</label><input id="name" autocomplete="name" required></div>
+        <div class="g2">
+          <div class="f"><label for="phone" data-t="phone">Telefoon (WhatsApp)</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+31 6 …" required></div>
+          <div class="f"><label for="email" data-t="email">E-mail</label><input id="email" type="email" autocomplete="email" inputmode="email" required></div>
+        </div>
+        <div class="f"><label for="pay" data-t="pay">Betaling</label><select id="pay"><option value="car" data-t="pay1">In de auto (pin of contant)</option><option value="invoice" data-t="pay2">Op factuur (zakelijk)</option></select></div>
+        <div class="f" id="coWrap" hidden><label for="company" data-t="company">Bedrijfsnaam en referentie</label><input id="company" autocomplete="organization"></div>
+        <div class="f"><label for="notes" data-t="notes">Opmerkingen (optioneel)</label><textarea id="notes" data-tp="notesPh" placeholder="Kinderzitje, extra stop, bordje met naam…"></textarea></div>
+        <div class="sum" id="sum"></div>
+        <label class="sw" style="margin-top:12px"><input type="checkbox" id="agree"><span data-t="agree">Ik ga akkoord met de algemene voorwaarden van Al Rada B.V.</span></label>
+        <div class="err" id="e3" role="alert"></div>
+        <div class="row"><button type="button" class="btn line" id="b3" data-t="back">Terug</button><button type="submit" class="btn gold" id="send" data-t="send">Rit aanvragen</button></div>
+      </fieldset>
+
+      <!-- DONE -->
+      <div id="p4" hidden>
+        <div class="ok"><div class="tick" aria-hidden="true">✓</div><h2 data-t="okH">Uw aanvraag is ontvangen</h2><p class="small"><span data-t="okRef">Referentie</span> <span class="ref" id="ref"></span></p></div>
+        <div class="sum" id="sum2"></div>
+        <div class="stack">
+          <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none" data-t="wa">Bevestig via WhatsApp</a>
+          <button type="button" class="btn line" id="ics" data-t="ics">Zet in mijn agenda</button>
+          <button type="button" class="btn line" id="again" data-t="again">Nog een rit boeken</button>
+        </div>
+        <p class="small" style="margin-top:12px" data-t="okNote">U krijgt binnen 15 minuten een bevestiging van de planning met de naam van uw chauffeur.</p>
+      </div>
+    </form>
+  </div>
+</div></div>
+
+<section><div class="w">
+  <div class="eyebrow" style="color:var(--gold)" data-t="howE">Zo werkt het</div>
+  <h2 class="s" data-t="howH">Van aanvraag tot rit, zonder heen-en-weer</h2>
+  <div class="three">
+    <div class="box"><div class="num">1</div><h3 data-t="h1t">Klant boekt</h3><p data-t="h1p">Rit, voertuig en gegevens in één minuut, met direct een prijsindicatie. Werkt op elke telefoon, ook zonder mailapp.</p></div>
+    <div class="box"><div class="num">2</div><h3 data-t="h2t">U ontvangt alles compleet</h3><p data-t="h2p">De boeking staat meteen in de planning en komt binnen via WhatsApp en e-mail, met adres, tijd, vlucht en bagage.</p></div>
+    <div class="box"><div class="num">3</div><h3 data-t="h3t">Bevestigen en rijden</h3><p data-t="h3p">Met één klik bevestigt u de rit en wijst u een chauffeur toe. De klant krijgt een bericht.</p></div>
+  </div>
+</div></section>
+</div>
+
+<div id="v-plan" class="plan"><section><div class="w">
+  <div class="eyebrow" style="color:var(--gold)" data-t="planE">Voor Al Rada B.V.</div>
+  <h2 class="s" data-t="planH">Planning: alle aanvragen op één plek</h2>
+  <p class="small" data-t="planP">Zo ziet u de boekingen binnenkomen. Boek links een testrit en hij verschijnt hier bovenaan.</p>
+  <div class="kp"><div><b id="kToday">0</b><span data-t="kToday">ritten vandaag</span></div><div><b id="kNew">0</b><span data-t="kNew">nieuw, te bevestigen</span></div><div><b id="kAir">0</b><span data-t="kAir">luchthavenritten</span></div><div><b id="kRev">€ 0</b><span data-t="kRev">omzet ingepland</span></div></div>
+  <div class="blist" id="blist"></div>
+  <p class="note" data-t="planNote">In de echte versie staan hier alle boekingen van de website, en krijgt u elke nieuwe aanvraag direct op WhatsApp en per e-mail. De voorbeeldritten zijn fictief.</p>
+</div></section></div>
+</main>
+
+<footer><div class="w"><span><b>Al Rada B.V.</b> · Hofplein 20, 3032 AC Rotterdam · info@alrada.nl · +31 6 86005228</span><span data-t="credit">Testversie gebouwd door Sadaqat Rasool</span></div></footer>
+
+<script>
+(function(){
+var WA="31686005228";
+var T={
+ nl:{testTag:"Testversie",testBar:"Gemaakt voor Al Rada B.V. Boekingen in deze versie gaan nergens heen; prijzen zijn voorbeeldtarieven.",tag:"Premium taxi · Rotterdam",tBook:"Boeken",tPlan:"Planning",eyebrow:"Luchthaven · Zakelijk · Rondleidingen · 24/7",h1:"Boek uw rit in één minuut",lede:"Direct een prijsindicatie, een vaste afspraak en een bevestiging via WhatsApp. Ook om 6 uur 's ochtends naar Schiphol.",u1:"Vaste prijs vooraf, geen verrassingen",u2:"Vluchtnummer wordt gevolgd bij luchthavenritten",u3:"Betalen in de auto, of op factuur voor bedrijven",st1:"1. Rit",st2:"2. Voertuig",st3:"3. Gegevens",c1:"Luchthaven",c1s:"Schiphol, RTM…",c2:"Zakelijk",c2s:"Op factuur",c3:"Rondleiding",c3s:"Per uur",c4:"Standaard",c4s:"A naar B",from:"Ophalen in",fromAddr:"Adres ophalen",fromAddrPh:"Straat en huisnummer",to:"Bestemming",toAddr:"Adres bestemming",toAddrPh:"Straat en huisnummer",toAddrAir:"Optioneel bij luchthaven",hours:"Duur van de rondleiding",date:"Datum",time:"Ophaaltijd",flight:"Vluchtnummer (optioneel)",flightPh:"bijv. KL1234",ret:"Retourrit toevoegen",rdate:"Datum retour",rtime:"Tijd retour",pax:"Personen",bags:"Koffers",hand:"Handbagage",next1:"Kies uw voertuig",mg:"Meet & greet in de aankomsthal (+ € 15)",est:"Prijsindicatie",back:"Terug",next2:"Verder naar gegevens",name:"Naam",phone:"Telefoon (WhatsApp)",email:"E-mail",pay:"Betaling",pay1:"In de auto (pin of contant)",pay2:"Op factuur (zakelijk)",company:"Bedrijfsnaam en referentie",notes:"Opmerkingen (optioneel)",notesPh:"Kinderzitje, extra stop, bordje met naam…",agree:"Ik ga akkoord met de algemene voorwaarden van Al Rada B.V.",send:"Rit aanvragen",okH:"Uw aanvraag is ontvangen",okRef:"Referentie",wa:"Bevestig via WhatsApp",ics:"Zet in mijn agenda",again:"Nog een rit boeken",okNote:"U krijgt binnen 15 minuten een bevestiging van de planning met de naam van uw chauffeur.",howE:"Zo werkt het",howH:"Van aanvraag tot rit, zonder heen-en-weer",h1t:"Klant boekt",h1p:"Rit, voertuig en gegevens in één minuut, met direct een prijsindicatie. Werkt op elke telefoon, ook zonder mailapp.",h2t:"U ontvangt alles compleet",h2p:"De boeking staat meteen in de planning en komt binnen via WhatsApp en e-mail, met adres, tijd, vlucht en bagage.",h3t:"Bevestigen en rijden",h3p:"Met één klik bevestigt u de rit en wijst u een chauffeur toe. De klant krijgt een bericht.",planE:"Voor Al Rada B.V.",planH:"Planning: alle aanvragen op één plek",planP:"Zo ziet u de boekingen binnenkomen. Boek een testrit en hij verschijnt hier bovenaan.",kToday:"ritten vandaag",kNew:"nieuw, te bevestigen",kAir:"luchthavenritten",kRev:"omzet ingepland",planNote:"In de echte versie staan hier alle boekingen van de website, en krijgt u elke nieuwe aanvraag direct op WhatsApp en per e-mail. De voorbeeldritten zijn fictief.",credit:"Testversie gebouwd door Sadaqat Rasool",
+  other:"Ander adres (typ hieronder)",km:"km",min:"min",approx:"ongeveer",routeL:"Route",hrs:"uur",perHour:"per uur",retIncl:"incl. retour",night:"incl. nachttoeslag",fixed:"vaste prijs bij bevestiging",seats:"pers.",cases:"koffers",tooSmall:"Te klein voor uw groep",
+  eFrom:"Vul het ophaaladres in.",eTo:"Vul het adres van de bestemming in.",eDate:"Kies een datum en tijd.",ePast:"Kies een ophaalmoment minstens 1 uur vanaf nu.",eRet:"Kies een datum en tijd voor de retourrit, na de heenrit.",eSame:"Ophaalplaats en bestemming zijn hetzelfde.",eVeh:"Kies een voertuig.",eName:"Vul uw naam in.",ePhone:"Vul een geldig telefoonnummer in.",eMail:"Vul een geldig e-mailadres in.",eCo:"Vul de bedrijfsnaam in voor betaling op factuur.",eAgree:"Ga akkoord met de algemene voorwaarden.",
+  sType:"Soort rit",sFrom:"Ophalen",sTo:"Bestemming",sWhen:"Wanneer",sRet:"Retour",sPax:"Personen en bagage",sVeh:"Voertuig",sFlight:"Vlucht",sPay:"Betaling",sPrice:"Prijsindicatie",sTour:"Rondleiding",
+  types:{airport:"Luchthaven",business:"Zakelijk",tour:"Rondleiding",taxi:"Standaard rit"},waHi:"Hallo Al Rada, ik heb zojuist een rit aangevraagd via de website.",st_new:"Nieuw",st_conf:"Bevestigd",st_drv:"Chauffeur toegewezen",bConf:"Bevestigen",bDrv:"Chauffeur toewijzen",bWa:"WhatsApp klant",yours:"Uw testrit"},
+ en:{testTag:"Test version",testBar:"Built for Al Rada B.V. Bookings in this version go nowhere; prices are example rates.",tag:"Premium taxi · Rotterdam",tBook:"Book",tPlan:"Planning",eyebrow:"Airport · Business · City tours · 24/7",h1:"Book your ride in one minute",lede:"An instant price estimate, a fixed pickup and a confirmation on WhatsApp. Even at 6 a.m. to Schiphol.",u1:"Fixed price up front, no surprises",u2:"Flight number tracked on airport rides",u3:"Pay in the car, or by invoice for companies",st1:"1. Ride",st2:"2. Vehicle",st3:"3. Details",c1:"Airport",c1s:"Schiphol, RTM…",c2:"Business",c2s:"By invoice",c3:"City tour",c3s:"Per hour",c4:"Standard",c4s:"A to B",from:"Pick up in",fromAddr:"Pickup address",fromAddrPh:"Street and number",to:"Destination",toAddr:"Destination address",toAddrPh:"Street and number",toAddrAir:"Optional for airports",hours:"Tour length",date:"Date",time:"Pickup time",flight:"Flight number (optional)",flightPh:"e.g. KL1234",ret:"Add a return ride",rdate:"Return date",rtime:"Return time",pax:"Passengers",bags:"Suitcases",hand:"Hand luggage",next1:"Choose your vehicle",mg:"Meet & greet in arrivals (+ € 15)",est:"Price estimate",back:"Back",next2:"Continue to details",name:"Name",phone:"Phone (WhatsApp)",email:"Email",pay:"Payment",pay1:"In the car (card or cash)",pay2:"By invoice (business)",company:"Company name and reference",notes:"Notes (optional)",notesPh:"Child seat, extra stop, name sign…",agree:"I accept the terms and conditions of Al Rada B.V.",send:"Request ride",okH:"Your request has been received",okRef:"Reference",wa:"Confirm on WhatsApp",ics:"Add to my calendar",again:"Book another ride",okNote:"Within 15 minutes you'll get a confirmation with your driver's name.",howE:"How it works",howH:"From request to ride, without back-and-forth",h1t:"Customer books",h1p:"Ride, vehicle and details in one minute, with an instant price estimate. Works on any phone, even without a mail app.",h2t:"You receive everything",h2p:"The booking lands in your planning straight away and arrives by WhatsApp and email, with address, time, flight and luggage.",h3t:"Confirm and drive",h3p:"One click confirms the ride and assigns a driver. The customer gets a message.",planE:"For Al Rada B.V.",planH:"Planning: every request in one place",planP:"This is how bookings come in. Book a test ride and it appears at the top.",kToday:"rides today",kNew:"new, to confirm",kAir:"airport rides",kRev:"revenue planned",planNote:"In the real version this shows every booking from the website, and each new request reaches you on WhatsApp and by email instantly. The sample rides are fictitious.",credit:"Test version built by Sadaqat Rasool",
+  other:"Other address (type below)",km:"km",min:"min",approx:"about",routeL:"Route",hrs:"hours",perHour:"per hour",retIncl:"incl. return",night:"incl. night surcharge",fixed:"fixed price on confirmation",seats:"pax",cases:"cases",tooSmall:"Too small for your group",
+  eFrom:"Enter the pickup address.",eTo:"Enter the destination address.",eDate:"Choose a date and time.",ePast:"Choose a pickup at least 1 hour from now.",eRet:"Choose a return date and time after the outbound ride.",eSame:"Pickup and destination are the same.",eVeh:"Choose a vehicle.",eName:"Enter your name.",ePhone:"Enter a valid phone number.",eMail:"Enter a valid email address.",eCo:"Enter the company name for invoice payment.",eAgree:"Please accept the terms and conditions.",
+  sType:"Ride type",sFrom:"Pickup",sTo:"Destination",sWhen:"When",sRet:"Return",sPax:"Passengers and luggage",sVeh:"Vehicle",sFlight:"Flight",sPay:"Payment",sPrice:"Price estimate",sTour:"City tour",
+  types:{airport:"Airport",business:"Business",tour:"City tour",taxi:"Standard ride"},waHi:"Hello Al Rada, I just requested a ride on your website.",st_new:"New",st_conf:"Confirmed",st_drv:"Driver assigned",bConf:"Confirm",bDrv:"Assign driver",bWa:"WhatsApp customer",yours:"Your test ride"}
+};
+// Places: [name, lat, lon, airport?]
+var P=[["Rotterdam",51.9244,4.4777],["Rotterdam The Hague Airport",51.9569,4.4372,1],["Amsterdam Schiphol",52.3105,4.7683,1],["Eindhoven Airport",51.4500,5.3747,1],["Brussels Airport",50.9014,4.4844,1],["Düsseldorf Airport",51.2895,6.7668,1],["Den Haag",52.0705,4.3007],["Delft",52.0116,4.3571],["Schiedam",51.9192,4.3988],["Capelle aan den IJssel",51.9292,4.5779],["Barendrecht",51.8569,4.5347],["Dordrecht",51.8133,4.6901],["Utrecht",52.0907,5.1214],["Amsterdam",52.3676,4.9041],["Antwerpen",51.2194,4.4025]];
+// Example rates (Al Rada sets its own): start fee, per km, per hour (tours), capacity
+var V=[{id:"sedan",n:"Executive Sedan",pax:3,bags:3,start:12,km:2.3,hr:65},{id:"class",n:"Executive Class",pax:4,bags:3,start:14,km:2.6,hr:75},{id:"suv",n:"Luxury SUV",pax:6,bags:5,start:16,km:2.9,hr:85},{id:"van",n:"Mercedes Sprinter",pax:8,bags:8,start:20,km:3.4,hr:95}];
+var MIN=35;
+var lang="nl",type="airport",veh=null,st={pax:2,bags:2,hand:1},LIM={pax:[1,8],bags:[0,8],hand:[0,8]};
+var $=function(id){return document.getElementById(id)};
+function t(k){return T[lang][k]}
+function eur(v){return "€ "+Math.round(v).toLocaleString(lang==="nl"?"nl-NL":"en-GB")}
+function hav(a,b){var R=6371,r=Math.PI/180,dLa=(b[1]-a[1])*r,dLo=(b[2]-a[2])*r,x=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dLo/2)*Math.sin(dLo/2);return 2*R*Math.asin(Math.sqrt(x))}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-t]").forEach(function(e){var v=t(e.getAttribute("data-t"));if(v!=null)e.textContent=v});
+  document.querySelectorAll("[data-tp]").forEach(function(e){e.placeholder=t(e.getAttribute("data-tp"))});
+  $("lang").textContent=lang==="nl"?"EN":"NL";$("lang").setAttribute("aria-label",lang==="nl"?"Switch to English":"Schakel naar Nederlands");
+  document.title=(lang==="nl"?"Rit boeken":"Book a ride")+" · Al Rada B.V.";
+  fillPlaces();syncType();route();if(!$("p2").hidden)drawVeh();if(!$("p3").hidden)$("sum").innerHTML=summary();if(!$("p4").hidden)done(last,true);drawPlan();
+}
+function fillPlaces(){
+  var f=$("fromPlace").value||"0",to=$("toPlace").value||"2";
+  var opts=function(sel){return P.map(function(p,i){return '<option value="'+i+'"'+(String(i)===sel?" selected":"")+">"+p[0]+"</option>"}).join("")};
+  $("fromPlace").innerHTML=opts(f);$("toPlace").innerHTML=opts(to);
+}
+function isAir(i){return !!(P[i]&&P[i][3])}
+function syncType(){
+  document.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",String(c.dataset.type===type))});
+  var tour=type==="tour";$("toWrap").hidden=tour;$("hoursWrap").hidden=!tour;
+  var air=!tour&&(isAir(+$("toPlace").value)||isAir(+$("fromPlace").value));
+  $("flightWrap").hidden=!air;$("mgWrap").hidden=!(air&&isAir(+$("fromPlace").value));
+  $("toAddr").placeholder=isAir(+$("toPlace").value)?t("toAddrAir"):t("toAddrPh");
+  $("ret").parentElement.hidden=tour;if(tour){$("ret").checked=false;$("retWrap").hidden=true}
+  $("pay").value=type==="business"?"invoice":$("pay").value;$("coWrap").hidden=$("pay").value!=="invoice";
+}
+function dist(){var a=P[+$("fromPlace").value],b=P[+$("toPlace").value];var d=hav(a,b)*1.25;if(a===b)d=8;return Math.max(3,d)}
+function route(){
+  if(type==="tour"){$("route").innerHTML="<span>"+t("sTour")+": <b>"+$("hours").value+" "+t("hrs")+"</b></span><span>"+t("perHour")+"</span>";return}
+  var d=dist(),m=Math.round(d/1.2+8);
+  $("route").innerHTML="<span>"+t("routeL")+": <b>"+P[+$("fromPlace").value][0]+" → "+P[+$("toPlace").value][0]+"</b></span><span>"+t("approx")+" <b>"+Math.round(d)+" "+t("km")+"</b> · <b>"+m+" "+t("min")+"</b></span>";
+}
+function when(){var d=$("date").value,h=$("time").value;if(!d||!h)return null;return new Date(d+"T"+h)}
+function rwhen(){var d=$("rdate").value,h=$("rtime").value;if(!d||!h)return null;return new Date(d+"T"+h)}
+function night(dt){if(!dt)return false;var h=dt.getHours();return h<6}
+function priceFor(v){
+  var p;if(type==="tour"){p=v.hr*(+$("hours").value)}else{p=Math.max(MIN,v.start+v.km*dist());if($("ret").checked)p*=2;if(night(when()))p*=1.15}
+  if(!$("mgWrap").hidden&&$("mg").checked)p+=15;return p;
+}
+function fits(v){return st.pax<=v.pax&&st.bags<=v.bags}
+function drawVeh(){
+  if(veh&&!fits(V.find(function(x){return x.id===veh}))) veh=null;
+  if(!veh){var f=V.find(fits);veh=f?f.id:null}
+  $("vehs").innerHTML=V.map(function(v){var ok=fits(v);return '<button type="button" class="veh" data-v="'+v.id+'" aria-pressed="'+(v.id===veh)+'" aria-disabled="'+(!ok)+'"><b>'+v.n+'</b><span class="p">'+(ok?eur(priceFor(v)):"–")+'<small>'+(type==="tour"?eur(v.hr)+" "+t("perHour"):"")+'</small></span><small>'+(ok?("1–"+v.pax+" "+t("seats")+" · "+v.bags+" "+t("cases")):t("tooSmall"))+'</small></button>'}).join("");
+  document.querySelectorAll(".veh").forEach(function(b){b.addEventListener("click",function(){if(b.getAttribute("aria-disabled")==="true")return;veh=b.dataset.v;drawVeh()})});
+  var cur=V.find(function(x){return x.id===veh});$("price").textContent=cur?eur(priceFor(cur)):"–";
+  var notes=[t("fixed")];if($("ret").checked)notes.unshift(t("retIncl"));if(night(when())&&type!=="tour")notes.unshift(t("night"));$("estNote").textContent=notes.join(" · ");
+}
+function show(n){[1,2,3].forEach(function(i){$("p"+i).hidden=i!==n;var s=$("s"+i);s.className=i===n?"on":(i<n?"done":"")});$("p4").hidden=n!==4;
+  var first=n===4?$("waBtn"):$("p"+n).querySelector("input,select,button");if(first&&n!==1)first.focus({preventScroll:true});
+  var c=$("card").getBoundingClientRect();if(c.top<0||c.top>innerHeight*.6)$("card").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}
+function v1(){
+  var e="",dt=when();
+  if(!$("fromAddr").value.trim()&&!isAir(+$("fromPlace").value))e=t("eFrom");
+  else if(type!=="tour"&&!$("toAddr").value.trim()&&!isAir(+$("toPlace").value))e=t("eTo");
+  else if(type!=="tour"&&$("fromPlace").value===$("toPlace").value&&!$("toAddr").value.trim())e=t("eSame");
+  else if(!dt)e=t("eDate");
+  else if(dt-new Date()<3600e3)e=t("ePast");
+  else if($("ret").checked){var r=rwhen();if(!r||r<=dt)e=t("eRet")}
+  $("e1").textContent=e;return !e;
+}
+function v3(){
+  var e="";
+  if(!$("name").value.trim())e=t("eName");
+  else if($("phone").value.replace(/\D/g,"").length<9)e=t("ePhone");
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim()))e=t("eMail");
+  else if($("pay").value==="invoice"&&!$("company").value.trim())e=t("eCo");
+  else if(!$("agree").checked)e=t("eAgree");
+  $("e3").textContent=e;return !e;
+}
+function fmt(dt){return dt.toLocaleString(lang==="nl"?"nl-NL":"en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}
+function data(){
+  var v=V.find(function(x){return x.id===veh});
+  return {type:type,from:(($("fromAddr").value.trim()?$("fromAddr").value.trim()+", ":"")+P[+$("fromPlace").value][0]),
+    to:type==="tour"?($("hours").value+" "+t("hrs")):(($("toAddr").value.trim()?$("toAddr").value.trim()+", ":"")+P[+$("toPlace").value][0]),
+    when:when(),ret:$("ret").checked?rwhen():null,pax:st.pax,bags:st.bags,hand:st.hand,veh:v.n,price:priceFor(v),flight:$("flightWrap").hidden?"":$("flight").value.trim().toUpperCase(),
+    mg:!$("mgWrap").hidden&&$("mg").checked,pay:$("pay").value,company:$("company").value.trim(),name:$("name").value.trim(),phone:$("phone").value.trim(),email:$("email").value.trim(),notes:$("notes").value.trim()};
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function rows(d){
+  var r=[[t("sType"),t("types")[d.type]],[t("sFrom"),d.from],[type==="tour"?t("sTour"):t("sTo"),d.to],[t("sWhen"),fmt(d.when)]];
+  if(d.ret)r.push([t("sRet"),fmt(d.ret)]);if(d.flight)r.push([t("sFlight"),d.flight+(d.mg?" · meet & greet":"")]);
+  r.push([t("sPax"),d.pax+" · "+d.bags+" "+t("cases")+" · "+d.hand+" "+t("hand").toLowerCase()],[t("sVeh"),d.veh],[t("sPay"),d.pay==="invoice"?t("pay2")+(d.company?" · "+d.company:""):t("pay1")],[t("sPrice"),eur(d.price)]);
+  return r;
+}
+function summary(){if(!veh||!when())return "";return rows(data()).map(function(r){return "<div><span>"+esc(r[0])+"</span><span>"+esc(r[1])+"</span></div>"}).join("")}
+var last=null;
+function done(d,redraw){
+  last=d;$("ref").textContent=d.ref;$("sum2").innerHTML=rows(d).map(function(r){return "<div><span>"+esc(r[0])+"</span><span>"+esc(r[1])+"</span></div>"}).join("");
+  var msg=t("waHi")+"\n\n"+(lang==="nl"?"Referentie":"Reference")+": "+d.ref+"\n"+rows(d).map(function(r){return r[0]+": "+r[1]}).join("\n")+"\n"+t("name")+": "+d.name;
+  $("waBtn").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+  if(!redraw)show(4);
+}
+// planning
+var KEY="alrada-demo-bookings",SAMPLE=[];
+function samples(){
+  var b=new Date();b.setMinutes(0,0,0);
+  function at(h,dd){var x=new Date(b);x.setDate(x.getDate()+(dd||0));x.setHours(h,dd?15:30);return x}
+  return [
+   {ref:"AR-DEMO-1",type:"airport",from:"Hofplein 20, Rotterdam",to:"Amsterdam Schiphol",when:at(5,1),pax:2,bags:2,hand:2,veh:"Executive Sedan",price:166,flight:"KL1001",name:"J. de Vries",phone:"+31 6 0000 0001",status:"conf"},
+   {ref:"AR-DEMO-2",type:"business",from:"WTC Rotterdam",to:"Den Haag",when:at(9,1),pax:1,bags:0,hand:1,veh:"Executive Class",price:76,name:"Bedrijf X",phone:"+31 6 0000 0002",status:"new",pay:"invoice"},
+   {ref:"AR-DEMO-3",type:"tour",from:"Hotel New York, Rotterdam",to:"3 uur",when:at(14,2),pax:5,bags:0,hand:0,veh:"Luxury SUV",price:255,name:"S. Janssen",phone:"+31 6 0000 0003",status:"drv"}];
+}
+function load(){var a=[];try{a=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){}return a.map(function(x){x.when=new Date(x.when);if(x.ret)x.ret=new Date(x.ret);return x})}
+function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+var mine=load();
+function drawPlan(){
+  var all=mine.concat(SAMPLE.length?SAMPLE:(SAMPLE=samples())).sort(function(a,b){return a.when-b.when});
+  var today=new Date().toDateString();
+  $("kToday").textContent=all.filter(function(b){return b.when.toDateString()===today}).length;
+  $("kNew").textContent=all.filter(function(b){return (b.status||"new")==="new"}).length;
+  $("kAir").textContent=all.filter(function(b){return b.type==="airport"}).length;
+  $("kRev").textContent=eur(all.reduce(function(s,b){return s+b.price},0));
+  $("blist").innerHTML=all.map(function(b,i){var s=b.status||"new";var mineB=mine.indexOf(b)>-1;
+    return '<div class="bk"><div class="t"><b>'+b.when.toLocaleTimeString(lang==="nl"?"nl-NL":"en-GB",{hour:"2-digit",minute:"2-digit"})+'</b><span>'+b.when.toLocaleDateString(lang==="nl"?"nl-NL":"en-GB",{weekday:"short",day:"numeric",month:"short"})+'</span></div>'+
+    '<div class="m"><b>'+esc(b.from)+' → '+esc(b.to)+'</b><span>'+esc(t("types")[b.type])+' · '+esc(b.veh)+' · '+b.pax+' '+t("seats")+(b.flight?' · '+esc(b.flight):'')+' · '+eur(b.price)+' · '+esc(b.name)+(mineB?' · <b>'+t("yours")+'</b>':'')+'</span></div>'+
+    '<div class="a"><span class="st '+s+'">'+t("st_"+s)+'</span>'+(s==="new"?'<button type="button" data-act="conf" data-ref="'+b.ref+'">'+t("bConf")+'</button>':'')+(s==="conf"?'<button type="button" data-act="drv" data-ref="'+b.ref+'">'+t("bDrv")+'</button>':'')+'</div></div>'}).join("");
+  document.querySelectorAll("[data-act]").forEach(function(btn){btn.addEventListener("click",function(){var all2=mine.concat(SAMPLE),b=all2.find(function(x){return x.ref===btn.dataset.ref});if(b){b.status=btn.dataset.act;save(mine);drawPlan()}})});
+}
+// events
+document.querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){type=c.dataset.type;if(type==="airport"&&!isAir(+$("toPlace").value)&&!isAir(+$("fromPlace").value))$("toPlace").value="2";syncType();route()})});
+["fromPlace","toPlace"].forEach(function(id){$(id).addEventListener("change",function(){syncType();route()})});
+$("hours").addEventListener("change",route);
+$("ret").addEventListener("change",function(){$("retWrap").hidden=!$("ret").checked;if($("ret").checked&&!$("rdate").value&&$("date").value)$("rdate").value=$("date").value});
+$("pay").addEventListener("change",function(){$("coWrap").hidden=$("pay").value!=="invoice"});
+$("mg").addEventListener("change",drawVeh);
+document.querySelectorAll("[data-step]").forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.step;st[k]=Math.min(LIM[k][1],Math.max(LIM[k][0],st[k]+(+b.dataset.d)));$(k).textContent=st[k]})});
+$("n1").addEventListener("click",function(){if(v1()){drawVeh();show(2)}});
+$("b2").addEventListener("click",function(){show(1)});
+$("n2").addEventListener("click",function(){if(!veh){$("e2").textContent=t("eVeh");return}$("e2").textContent="";$("sum").innerHTML=summary();show(3)});
+$("b3").addEventListener("click",function(){show(2)});
+$("form").addEventListener("submit",function(ev){ev.preventDefault();if(!v3())return;
+  var d=data(),n=new Date();d.ref="AR-"+String(n.getFullYear()).slice(2)+String(n.getMonth()+1).padStart(2,"0")+String(n.getDate()).padStart(2,"0")+"-"+Math.random().toString(36).slice(2,6).toUpperCase();d.status="new";
+  mine.unshift(d);save(mine);drawPlan();done(d)});
+$("again").addEventListener("click",function(){$("form").reset();st={pax:2,bags:2,hand:1};["pax","bags","hand"].forEach(function(k){$(k).textContent=st[k]});veh=null;type="airport";fillPlaces();$("toPlace").value="2";initDate();syncType();route();show(1)});
+$("ics").addEventListener("click",function(){if(!last)return;var d=last,p=function(x){return String(x).padStart(2,"0")},f=function(x){return x.getUTCFullYear()+p(x.getUTCMonth()+1)+p(x.getUTCDate())+"T"+p(x.getUTCHours())+p(x.getUTCMinutes())+"00Z"};
+  var end=new Date(d.when.getTime()+60*60e3),ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Al Rada BV//Booking//NL","BEGIN:VEVENT","UID:"+d.ref+"@alrada.nl","DTSTAMP:"+f(new Date()),"DTSTART:"+f(d.when),"DTEND:"+f(end),"SUMMARY:Al Rada B.V. · "+d.from+" → "+d.to,"DESCRIPTION:"+(lang==="nl"?"Referentie ":"Reference ")+d.ref+" · "+d.veh+" · "+eur(d.price),"LOCATION:"+d.from,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="Al-Rada-"+d.ref+".ics";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)});
+$("form").addEventListener("input",function(){["e1","e2","e3"].forEach(function(i){$(i).textContent=""})});
+$("lang").addEventListener("click",function(){lang=lang==="nl"?"en":"nl";applyLang()});
+function tab(which){var b=which==="book";$("t-book").setAttribute("aria-selected",String(b));$("t-plan").setAttribute("aria-selected",String(!b));$("v-book").hidden=!b;$("v-plan").classList.toggle("on",!b);if(!b)drawPlan();scrollTo(0,0)}
+$("t-book").addEventListener("click",function(){tab("book")});$("t-plan").addEventListener("click",function(){tab("plan")});
+function initDate(){var d=new Date(Date.now()+3*3600e3);d.setMinutes(Math.ceil(d.getMinutes()/15)*15,0,0);var p=function(x){return String(x).padStart(2,"0")};
+  $("date").value=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());$("time").value=p(d.getHours())+":"+p(d.getMinutes());$("date").min=$("date").value;$("rdate").min=$("date").value}
+initDate();applyLang();
+})();
+</script>
+</body>
+</html>

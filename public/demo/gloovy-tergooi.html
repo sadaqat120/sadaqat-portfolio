@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impact Tergooi MC × Gloovy · voorbeeld</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Voorbeeld van een live impactpagina per klant voor Gloovy Eco Gloves: wat de overstap van Tergooi MC oplevert aan CO₂, water en recycling.">
+<meta name="theme-color" content="#13615f">
+<style>
+@font-face{font-family:Cabin;font-weight:400;font-display:swap;src:url(gloovy/cabin-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Cabin;font-weight:600;font-display:swap;src:url(gloovy/cabin-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Cabin;font-weight:700;font-display:swap;src:url(gloovy/cabin-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Playfair;font-weight:700;font-display:swap;src:url(gloovy/playfair-display-latin-700-normal.woff2) format("woff2")}
+:root{
+  --teal:#13615f;--green:#207e67;--leaf:#6fbf4a;--mint:#e3ebe6;--mint2:#f1f6f2;--paper:#fbfcfa;--ink:#102a29;--mut:#4d6463;--line:#d3dfd8;
+  --card:#ffffff;--water:#2b7bb9;--amber:#b7791f;--shadow:0 18px 40px -28px rgba(16,42,41,.45);
+}
+@media (prefers-color-scheme:dark){:root{
+  --teal:#6fd0c4;--green:#7ad3a8;--leaf:#9be07a;--mint:#0f2423;--mint2:#132c2a;--paper:#0b1a19;--ink:#e6f2ee;--mut:#a3bcb7;--line:#244240;
+  --card:#10221f;--water:#7fb9e8;--amber:#f0b45a;--shadow:0 18px 40px -28px rgba(0,0,0,.8);color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 Cabin,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--green)}
+.w{max-width:1140px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+.demo{background:var(--teal);color:#fff;font-size:13.5px;padding:8px 0}
+@media (prefers-color-scheme:dark){.demo{color:#06201e}}
+.demo .w{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.demo b{letter-spacing:.06em;text-transform:uppercase;font-size:11.5px;border:1px solid currentColor;border-radius:99px;padding:1px 8px}
+header{background:var(--mint);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{height:40px;width:auto;display:block}
+@media (prefers-color-scheme:dark){.brand img{filter:brightness(1.6) saturate(.9)}}
+.brand .x{color:var(--mut);font-size:18px}
+.brand .client{font-weight:700;font-size:18px;color:var(--teal);white-space:nowrap}
+.upd{font-size:13px;color:var(--mut);text-align:right}
+.upd i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--leaf);margin-right:6px;box-shadow:0 0 0 0 rgba(111,191,74,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(111,191,74,0)}100%{box-shadow:0 0 0 0 rgba(111,191,74,0)}}
+.hero{background:linear-gradient(180deg,var(--mint) 0%,var(--paper) 100%);padding:44px 0 26px}
+.eyebrow{color:var(--green);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+h1,h2,h3{font-family:Playfair,Georgia,serif;color:var(--teal);letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.08;margin:10px 0 12px}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:0 0 8px}
+h3{font-size:20px;margin:0 0 6px}
+.lede{max-width:64ch;color:var(--mut);font-size:18px;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow);min-width:0}
+.kpi .k{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.kpi .n{font-family:Playfair,Georgia,serif;font-weight:700;font-size:clamp(28px,3.4vw,40px);line-height:1.1;color:var(--teal);margin:6px 0 2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .n small{font-family:Cabin,sans-serif;font-size:15px;font-weight:600;color:var(--mut);margin-left:4px}
+.kpi .s{font-size:13.5px;color:var(--mut)}
+.kpi.co2 .n{color:var(--green)}.kpi.water .n{color:var(--water)}
+section{padding:34px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:var(--shadow)}
+.goal{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.bar{height:16px;border-radius:99px;background:var(--mint2);border:1px solid var(--line);overflow:hidden;margin:14px 0 8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--leaf));border-radius:99px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini div{background:var(--mint2);border-radius:14px;padding:12px 14px}
+.mini b{display:block;font-size:22px;color:var(--teal);font-variant-numeric:tabular-nums}
+.mini span{font-size:13px;color:var(--mut)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.head p{margin:0;color:var(--mut);max-width:60ch}
+.seg{display:inline-flex;background:var(--mint2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{all:unset;cursor:pointer;padding:8px 12px;border-radius:9px;font-weight:600;font-size:14px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--teal);box-shadow:0 2px 8px -4px rgba(0,0,0,.3)}
+.seg button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.chartbox{overflow-x:auto}
+svg text{font-family:Cabin,sans-serif}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--mut);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:14px;height:10px;border-radius:3px;display:inline-block}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);font-weight:700}
+td.r,th.r{text-align:right}
+tfoot td{font-weight:700;color:var(--teal)}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--mint2);color:var(--green);white-space:nowrap}
+.tag.pc{color:var(--water)}
+.eq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.eqc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.eqc .big{font-family:Playfair,Georgia,serif;font-size:32px;color:var(--teal);font-variant-numeric:tabular-nums}
+.eqc p{margin:4px 0 0;color:var(--mut);font-size:14.5px}
+.mpz{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}
+.check{list-style:none;padding:0;margin:12px 0 0}
+.check li{padding:9px 0 9px 32px;position:relative;border-bottom:1px dashed var(--line)}
+.check li:before{content:"✓";position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;background:var(--mint2);color:var(--green);font-weight:700;display:grid;place-items:center;font-size:13px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{appearance:none;border:1px solid var(--green);background:var(--green);color:#fff;font:600 15px Cabin,sans-serif;padding:12px 18px;border-radius:12px;cursor:pointer;text-decoration:none}
+@media (prefers-color-scheme:dark){.btn{color:#06201e}}
+.btn.line{background:transparent;color:var(--green)}
+.btn:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
+.step{background:var(--mint2);border:1px solid var(--line);border-radius:18px;padding:20px;counter-increment:s}
+.step:before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;margin-bottom:10px}
+@media (prefers-color-scheme:dark){.step:before{color:#06201e}}
+.step p{margin:0;color:var(--mut);font-size:15px}
+.clients{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.clients span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600;color:var(--teal)}
+.clients span.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+@media (prefers-color-scheme:dark){.clients span.on{color:#06201e}}
+.note{font-size:13.5px;color:var(--mut);border-left:3px solid var(--leaf);padding:8px 12px;background:var(--mint2);border-radius:0 10px 10px 0;margin-top:16px}
+footer{padding:30px 0 44px;color:var(--mut);font-size:13.5px;border-top:1px solid var(--line);margin-top:10px}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.goal,.mpz{grid-template-columns:1fr}.eq,.steps{grid-template-columns:1fr}}
+@media (max-width:420px){.kpis{grid-template-columns:1fr}.upd{display:none}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}.upd i{animation:none}}
+@media print{.demo,.btns,.seg,footer .credit{display:none}body{background:#fff}.panel,.kpi,.eqc{box-shadow:none}section{padding:14px 0;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="demo"><div class="w"><b>Voorbeeld</b><span>Gemaakt voor Gloovy. Alle Tergooi-cijfers hieronder zijn voorbeeldgegevens; de echte versie rekent met jullie eigen orders.</span></div></div>
+
+<header><div class="w">
+  <div class="brand"><img src="gloovy/gloovy-logo.webp" alt="Gloovy eco gloves" width="93" height="40"><span class="x" aria-hidden="true">×</span><span class="client">Tergooi MC</span></div>
+  <div class="upd"><i aria-hidden="true"></i>Live bijgewerkt · <span id="updated"></span></div>
+</div></header>
+
+<main>
+<div class="hero"><div class="w">
+  <div class="eyebrow">Impact sinds de overstap op 1 december 2026</div>
+  <h1>Wat de overstap van Tergooi MC op Gloovy oplevert</h1>
+  <p class="lede">Tergooi MC is het eerste ziekenhuis dat volledig is overgestapt op duurzame wegwerphandschoenen van Gloovy. Deze pagina laat elke dag zien wat dat oplevert, berekend met de LCA-factoren van Gloovy.</p>
+  <div class="kpis" aria-live="off">
+    <div class="kpi co2"><div class="k">CO₂ bespaard</div><div class="n" id="k-co2">0</div><div class="s">t.o.v. conventionele nitrilhandschoenen</div></div>
+    <div class="kpi water"><div class="k">Water bespaard</div><div class="n" id="k-water">0</div><div class="s">PureCycle, 50 liter per doos</div></div>
+    <div class="kpi"><div class="k">Handschoenen gebruikt</div><div class="n" id="k-gloves">0</div><div class="s" id="k-boxes"></div></div>
+    <div class="kpi"><div class="k">Ingezameld voor recycling</div><div class="n" id="k-rec">0</div><div class="s">PureCycle-handschoenen, opnieuw grondstof</div></div>
+  </div>
+</div></div>
+
+<section><div class="w">
+  <div class="panel goal">
+    <div>
+      <div class="eyebrow">Jaardoel</div>
+      <h2>Op weg naar ruim 72.000 kg CO₂ per jaar</h2>
+      <p style="color:var(--mut);margin:0">Tergooi MC verwacht met de overstap jaarlijks ruim 72.000 kg CO₂ te besparen. De balk laat zien hoe ver het ziekenhuis is in het eerste jaar.</p>
+      <div class="bar" role="progressbar" aria-label="Voortgang jaardoel CO₂" aria-valuemin="0" aria-valuemax="100" id="goalbar"><i id="goalfill"></i></div>
+      <div class="row"><span id="goalpct"></span><span id="goaleta"></span></div>
+    </div>
+    <div class="mini">
+      <div><b id="m-day"></b><span>kg CO₂ per dag, gemiddeld</span></div>
+      <div><b id="m-week"></b><span>kg CO₂ deze week</span></div>
+      <div><b id="m-month"></b><span>kg CO₂ deze maand</span></div>
+      <div><b id="m-proj"></b><span>prognose eerste jaar</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+  <div class="panel">
+    <div class="head">
+      <div><div class="eyebrow">Per maand</div><h2 id="charth">CO₂-besparing in het eerste jaar</h2><p>Gemeten maanden zijn donker, de rest is de prognose op basis van het huidige verbruik.</p></div>
+      <div class="seg" role="group" aria-label="Toon in de grafiek">
+        <button type="button" data-metric="co2" aria-pressed="true">CO₂</button>
+        <button type="button" data-metric="water" aria-pressed="false">Water</button>
+        <button type="button" data-metric="boxes" aria-pressed="false">Dozen</button>
+      </div>
+    </div>
+    <div class="chartbox"><svg id="chart" role="img" aria-labelledby="chartdesc" viewBox="0 0 1000 320" width="100%" style="min-width:620px;display:block"></svg></div>
+    <p class="sr" id="chartdesc">Staafdiagram per maand van december 2026 tot en met november 2027.</p>
+    <div class="legend"><span><i id="legm" style="background:var(--green)"></i>Gemeten</span><span><i style="background:var(--line)"></i>Prognose</span></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+  <div class="panel">
+    <div class="head">
+      <div><div class="eyebrow">Per afdeling</div><h2>Waar de besparing ontstaat</h2><p>Elke afdeling ziet haar eigen bijdrage. Handig voor de groene teams op de afdelingen.</p></div>
+      <div class="seg" role="group" aria-label="Periode">
+        <button type="button" data-period="week" aria-pressed="false">Deze week</button>
+        <button type="button" data-period="month" aria-pressed="false">Deze maand</button>
+        <button type="button" data-period="all" aria-pressed="true">Sinds overstap</button>
+        <button type="button" data-period="year" aria-pressed="false">Prognose jaar</button>
+      </div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Afdeling</th><th>Handschoen</th><th class="r">Dozen</th><th class="r">kg CO₂ bespaard</th><th class="r">Liter water</th><th class="r">Aandeel</th></tr></thead>
+      <tbody id="tbody"></tbody><tfoot id="tfoot"></tfoot>
+    </table></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+  <div class="head"><div><div class="eyebrow">Wat betekent dat?</div><h2>De besparing tot nu toe, vertaald</h2></div></div>
+  <div class="eq">
+    <div class="eqc"><div class="big" id="e-km"></div><p>kilometer minder autorijden</p></div>
+    <div class="eqc"><div class="big" id="e-earth"></div><p>keer rond de aarde met de auto</p></div>
+    <div class="eqc"><div class="big" id="e-shower"></div><p>douchebeurten aan water</p></div>
+  </div>
+  <p class="note">Omrekening met dezelfde factoren als de Rekentool CO₂ Impact op gloovyecogloves.nl.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+  <div class="panel mpz">
+    <div>
+      <div class="eyebrow">Milieuthermometer Zorg</div>
+      <h2>Klaar voor de verantwoording, eis 14.3</h2>
+      <p style="color:var(--mut);margin:0">Met eis 14.3 stimuleert de Milieuthermometer Zorg aantoonbaar duurzamere handschoenen. Tergooi MC heeft het bewijs hier op één plek:</p>
+      <ul class="check">
+        <li>100% van de niet-steriele handschoenen is Gloovy, sinds 1 december 2026</li>
+        <li>Besparing onderbouwd met LCA's volgens ISO 14040 en ISO 14044</li>
+        <li>CO₂ en water per maand en per kwartaal, per afdeling</li>
+        <li>Ingezamelde handschoenen voor recycling, aantoonbaar</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Rapportage downloaden</h3>
+      <p style="color:var(--mut);margin:0 0 4px">Het overzicht voor de auditor of het jaarverslag, met de rekenfactoren erbij.</p>
+      <div class="btns">
+        <button class="btn" type="button" id="csv">Download overzicht (CSV)</button>
+        <button class="btn line" type="button" id="print">Afdrukken of opslaan als PDF</button>
+      </div>
+      <p class="note">Rekenfactoren per doos van 100: PentaGuard 2,42 kg CO₂ minder; PureCycle 4,03 kg CO₂ en 50 liter water minder, t.o.v. conventionele nitrilhandschoenen.</p>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+  <div class="head"><div><div class="eyebrow">Voor Gloovy</div><h2>Zo werkt het, voor elke klant</h2><p>Eén bron voor alle cijfers. Dezelfde getallen op jullie homepage, in elke klantpagina en in elk rapport.</p></div></div>
+  <div class="steps">
+    <div class="step"><h3>Orders erin</h3><p>Leveringen per klant en per afdeling komen automatisch uit het B2B-portaal of de webshop. Inzameling voor recycling erbij.</p></div>
+    <div class="step"><h3>Eén rekenmodel</h3><p>De LCA-factoren uit jullie rekentool zetten elke doos om in CO₂ en water. Eén plek, dus de Live Impact-teller en de klantpagina's tonen hetzelfde getal.</p></div>
+    <div class="step"><h3>Eigen link per klant</h3><p>Elke klant krijgt een pagina zoals deze, met eigen logo, doel en rapport. Om te delen met bestuur, groene teams en auditors.</p></div>
+  </div>
+  <div class="clients" aria-label="Voorbeelden van klantpagina's"><span class="on">Tergooi MC</span><span>Vivent</span><span>Van Neynsel</span><span>CSU</span><span>Asito</span><span>GOM</span></div>
+  <p class="note">Een klantpagina is ook een verkoopargument: een inkoper ziet bij Tergooi MC precies wat de overstap oplevert, met cijfers die elke dag kloppen.</p>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <span>Voorbeeld voor Gloovy Eco Gloves · Tergooi-cijfers zijn fictief, alleen het jaardoel van ruim 72.000 kg CO₂ komt uit de aankondiging van de overstap.</span>
+  <span class="credit">Gebouwd door Sadaqat Rasool · sadaqatrasool.vercel.app</span>
+</div></footer>
+
+<script>
+(function(){
+  // ---- Factors from the Gloovy CO2 Impact calculator (per box of 100 gloves) ----
+  var F={pg:{co2:2.42,water:0,name:"PentaGuard"},pc:{co2:4.03,water:50,name:"PureCycle"}};
+  var KM_PER_KG=608854/101485, EARTH_KM=41582, SHOWERS_PER_L=35720/1500000;
+  var GOAL=72000, START=new Date(2026,11,1);
+  // ---- Example data: boxes per working day per department (fictitious) ----
+  var DEPTS=[
+    {n:"Verpleegafdelingen",p:"pg",d:38},{n:"Spoedeisende hulp",p:"pg",d:12},{n:"OK-complex",p:"pg",d:9},
+    {n:"Poliklinieken",p:"pg",d:7},{n:"Schoonmaak en facilitair",p:"pc",d:9.5}
+  ];
+  var RECYCLE_SHARE=0.7;
+  function rnd(seed){var x=Math.sin(seed*9301+49297)*233280;return x-Math.floor(x)}
+  function dayFactor(date){var w=date.getDay();var base=(w===0||w===6)?0.78:1.09;return base*(0.94+0.12*rnd(+date/864e5))}
+  function boxesOn(date,dept){return dept.d*dayFactor(date)}
+  function sumRange(from,to,frac){ // whole days from..to-1, plus fraction of 'to' day
+    var r={co2:0,water:0,boxes:0,rec:0,by:DEPTS.map(function(){return{boxes:0,co2:0,water:0}})};
+    function add(date,f){DEPTS.forEach(function(dp,i){var b=boxesOn(date,dp)*f,fa=F[dp.p];
+      r.boxes+=b;r.co2+=b*fa.co2;r.water+=b*fa.water;if(dp.p==="pc")r.rec+=b*100*RECYCLE_SHARE;
+      r.by[i].boxes+=b;r.by[i].co2+=b*fa.co2;r.by[i].water+=b*fa.water;});}
+    for(var d=new Date(from);d<to;d.setDate(d.getDate()+1))add(new Date(d),1);
+    if(frac)add(new Date(to),frac);
+    return r;
+  }
+  function midnight(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+  var nf=function(v,dec){return v.toLocaleString("nl-NL",{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0})};
+
+  // ---- Live counters ----
+  function live(){
+    var now=new Date(), today=midnight(now), frac=(now-today)/864e5;
+    if(now<START){today=START;frac=0}
+    var r=sumRange(START,today,frac);
+    document.getElementById("k-co2").innerHTML=nf(r.co2)+"<small>kg</small>";
+    document.getElementById("k-water").innerHTML=nf(r.water)+"<small>liter</small>";
+    document.getElementById("k-gloves").textContent=nf(r.boxes*100);
+    document.getElementById("k-boxes").textContent=nf(r.boxes)+" dozen van 100";
+    document.getElementById("k-rec").textContent=nf(r.rec);
+    document.getElementById("updated").textContent=now.toLocaleString("nl-NL",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});
+    document.getElementById("e-km").textContent=nf(r.co2*KM_PER_KG);
+    document.getElementById("e-earth").textContent=nf(r.co2*KM_PER_KG/EARTH_KM,1);
+    document.getElementById("e-shower").textContent=nf(r.water*SHOWERS_PER_L);
+    return r;
+  }
+
+  // ---- Goal + mini stats ----
+  var END=new Date(2027,11,1);
+  var yearR=sumRange(START,END,0);
+  function goal(r){
+    var pct=Math.min(100,r.co2/GOAL*100);
+    document.getElementById("goalfill").style.width=Math.max(pct,0.6)+"%";
+    var gb=document.getElementById("goalbar");gb.setAttribute("aria-valuenow",pct.toFixed(1));
+    document.getElementById("goalpct").textContent=nf(r.co2)+" van 72.000 kg ("+nf(pct,1)+"%)";
+    // ETA: walk forward until goal reached
+    var acc=0,d=new Date(START),eta=null;while(d<new Date(2028,0,1)){acc+=DEPTS.reduce(function(s,dp){return s+boxesOn(d,dp)*F[dp.p].co2},0);if(acc>=GOAL){eta=new Date(d);break}d.setDate(d.getDate()+1)}
+    document.getElementById("goaleta").textContent=eta?"Doel bereikt rond "+eta.toLocaleDateString("nl-NL",{day:"numeric",month:"long",year:"numeric"}):"";
+    var now=new Date(),t=midnight(now),days=Math.max(1,(now-START)/864e5);
+    document.getElementById("m-day").textContent=nf(r.co2/days);
+    var wk=new Date(t);wk.setDate(t.getDate()-((t.getDay()+6)%7));if(wk<START)wk=START;
+    document.getElementById("m-week").textContent=nf(sumRange(wk,t,(now-t)/864e5).co2);
+    var mo=new Date(t.getFullYear(),t.getMonth(),1);if(mo<START)mo=START;
+    document.getElementById("m-month").textContent=nf(sumRange(mo,t,(now-t)/864e5).co2);
+    document.getElementById("m-proj").textContent=nf(yearR.co2)+" kg";
+  }
+
+  // ---- Monthly chart ----
+  var MONTHS=[];for(var i=0;i<12;i++){var a=new Date(2026,11+i,1),b=new Date(2026,12+i,1);MONTHS.push({a:a,b:b,r:sumRange(a,b,0)})}
+  var metric="co2";
+  function chart(){
+    var svg=document.getElementById("chart"),W=1000,H=320,L=64,R=14,T=16,B=42;
+    var now=new Date(),key=metric==="boxes"?"boxes":metric;
+    var vals=MONTHS.map(function(m){return m.r[key]}),max=Math.max.apply(null,vals)*1.12;
+    var step=Math.pow(10,Math.floor(Math.log10(max/4))),tick=Math.ceil(max/4/step)*step;
+    var css=getComputedStyle(document.documentElement),cG=css.getPropertyValue("--green").trim(),cL=css.getPropertyValue("--line").trim(),cM=css.getPropertyValue("--mut").trim(),cW=css.getPropertyValue("--water").trim();
+    var col=metric==="water"?cW:cG;
+    var s="";for(var y=0;y<=4;y++){var v=tick*y,py=H-B-(v/(tick*4))*(H-T-B);s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+py+'" y2="'+py+'" stroke="'+cL+'" stroke-width="1"/><text x="'+(L-10)+'" y="'+(py+4)+'" text-anchor="end" font-size="13" fill="'+cM+'">'+nf(v)+'</text>'}
+    var bw=(W-L-R)/12;
+    MONTHS.forEach(function(m,i){
+      var full=m.r[key],x=L+i*bw+bw*0.18,w=bw*0.64,h=full/(tick*4)*(H-T-B),y=H-B-h;
+      var done=now>=m.b?1:(now<=m.a?0:(now-m.a)/(m.b-m.a));
+      var meas=0;if(done>0){var to=now<m.b?midnight(now):m.b;meas=sumRange(m.a,to,now<m.b?(now-midnight(now))/864e5:0)[key]}
+      var hm=meas/(tick*4)*(H-T-B);
+      var lbl=m.a.toLocaleDateString("nl-NL",{month:"short"}).replace(".","")+(i===0||m.a.getMonth()===0?" '"+String(m.a.getFullYear()).slice(2):"");
+      s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="'+cL+'"><title>'+lbl+': prognose '+nf(full)+'</title></rect>';
+      if(hm>0)s+='<rect x="'+x+'" y="'+(H-B-hm)+'" width="'+w+'" height="'+hm+'" rx="6" fill="'+col+'"><title>'+lbl+': gemeten '+nf(meas)+'</title></rect>';
+      s+='<text x="'+(x+w/2)+'" y="'+(H-B+22)+'" text-anchor="middle" font-size="13" fill="'+cM+'">'+lbl+'</text>';
+    });
+    var unit={co2:"kg CO₂",water:"liter water",boxes:"dozen"}[metric];
+    s+='<text x="'+L+'" y="'+(T-2)+'" font-size="12.5" fill="'+cM+'">'+unit+' per maand</text>';
+    svg.innerHTML=s;
+    document.getElementById('charth').textContent={co2:'CO₂-besparing in het eerste jaar',water:'Waterbesparing in het eerste jaar',boxes:'Geleverde dozen in het eerste jaar'}[metric];
+    document.getElementById('legm').style.background=col;
+  }
+
+  // ---- Department table ----
+  var period="all";
+  function table(){
+    var now=new Date(),t=midnight(now),frac=(now-t)/864e5,from=START,to=t,fr=frac;
+    if(period==="week"){from=new Date(t);from.setDate(t.getDate()-((t.getDay()+6)%7))}
+    if(period==="month"){from=new Date(t.getFullYear(),t.getMonth(),1)}
+    if(period==="year"){from=START;to=END;fr=0}
+    if(from<START)from=START;
+    var r=sumRange(from,to,fr),tot=r.co2||1;
+    document.getElementById("tbody").innerHTML=DEPTS.map(function(dp,i){var b=r.by[i];
+      return '<tr><td>'+dp.n+'</td><td><span class="tag'+(dp.p==="pc"?" pc":"")+'">'+F[dp.p].name+'</span></td><td class="r">'+nf(b.boxes)+'</td><td class="r">'+nf(b.co2)+'</td><td class="r">'+(b.water?nf(b.water):"–")+'</td><td class="r">'+nf(b.co2/tot*100)+'%</td></tr>'}).join("");
+    document.getElementById("tfoot").innerHTML='<tr><td>Totaal</td><td></td><td class="r">'+nf(r.boxes)+'</td><td class="r">'+nf(r.co2)+'</td><td class="r">'+nf(r.water)+'</td><td class="r">100%</td></tr>';
+  }
+  function seg(attr,cb){document.querySelectorAll("["+attr+"]").forEach(function(b){b.addEventListener("click",function(){
+    document.querySelectorAll("["+attr+"]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});cb(b.getAttribute(attr))})})}
+  seg("data-metric",function(v){metric=v;chart()});
+  seg("data-period",function(v){period=v;table()});
+
+  // ---- Report ----
+  document.getElementById("csv").addEventListener("click",function(){
+    var now=new Date(),rows=[["Maand","Status","Dozen PentaGuard","Dozen PureCycle","kg CO2 bespaard","Liter water bespaard","Handschoenen ingezameld"]];
+    MONTHS.forEach(function(m){var meas=now>=m.b;var r=meas?m.r:(now>m.a?sumRange(m.a,midnight(now),0):m.r);
+      var pg=0,pc=0;DEPTS.forEach(function(dp,i){if(dp.p==="pg")pg+=r.by[i].boxes;else pc+=r.by[i].boxes});
+      rows.push([m.a.toLocaleDateString("nl-NL",{month:"long",year:"numeric"}),meas?"gemeten":(now>m.a?"tot vandaag":"prognose"),Math.round(pg),Math.round(pc),Math.round(r.co2),Math.round(r.water),Math.round(r.rec)])});
+    rows.push([]);rows.push(["Rekenfactoren per doos van 100","PentaGuard 2,42 kg CO2; PureCycle 4,03 kg CO2 en 50 liter water (LCA, ISO 14040/14044)"]);
+    rows.push(["Let op","Voorbeeldgegevens"]);
+    var csv="﻿"+rows.map(function(r){return r.map(function(c){c=String(c==null?"":c);return /[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(";")}).join("\r\n");
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="Tergooi-MC-Gloovy-impact.csv";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+  });
+  document.getElementById("print").addEventListener("click",function(){window.print()});
+
+  var r=live();goal(r);chart();table();
+  setInterval(live,1000);setInterval(function(){goal(live())},60000);
+  if(window.matchMedia)window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",chart);
+})();
+</script>
+</body>
+</html>

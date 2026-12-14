@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English + Spanish search tags · SYGMARE preview</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Manrope:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c10;--bg2:#13131a;--line:#24242e;--fg:#f3f2f4;--mut:#a3a2ad;--acc:#7fb2ff;--bad:#ff8f8f;--good:#8fe3a8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Manrope,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px 60px}
+.note{background:#1b2740;color:#b9d3ff;font-size:13px;text-align:center;padding:8px 16px}
+h1,h2{font-family:"Libre Baskerville",Georgia,serif;font-weight:400}h1{font-size:clamp(30px,5vw,46px);margin:48px 0 10px}
+h2{font-size:26px;margin:48px 0 12px}.mut{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:12px 8px;text-align:left;vertical-align:top}
+.bad{color:var(--bad)}.good{color:var(--good)}
+.serp{background:#fff;color:#202124;border-radius:12px;padding:18px 20px;font-family:Arial,sans-serif;max-width:620px;margin:10px 0}
+.serp .u{font-size:13px;color:#4d5156}.serp .t{color:#1a0dab;font-size:20px;line-height:1.3;margin:4px 0}.serp .d{font-size:14px;color:#4d5156}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.cols{grid-template-columns:1fr}}
+pre{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font:13px/1.55 "JetBrains Mono",monospace;white-space:pre}
+button{background:var(--fg);color:var(--bg);border:0;border-radius:999px;padding:8px 16px;font:600 13px Manrope;cursor:pointer}
+.tag{display:inline-block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="note">Preview prepared for SYGMARE by Sadaqat Rasool: ready-to-paste search and social tags. Not live.</div>
+<div class="wrap">
+<span class="tag" style="margin-top:40px;display:block">Part 1 of the free fix</span>
+<h1>English and Spanish titles that Google and LinkedIn read correctly</h1>
+<p class="mut">What I checked on sygmare.com on 14 Dec 2026, and what changes.</p>
+<table>
+<tr><th>Check</th><th>Now</th><th>After</th></tr>
+<tr><td>Page language (<code>&lt;html lang&gt;</code>)</td><td>"en"</td><td class="good">"en" on the English page, "es" on the Spanish page</td></tr>
+<tr><td>Title and description</td><td class="bad">Spanish, on a page marked as English</td><td class="good">English on /, Spanish on /es/</td></tr>
+<tr><td>Social preview (og:title, og:description)</td><td class="bad">Spanish, so English-speaking agencies see Spanish when the link is shared</td><td class="good">Matches the page's language</td></tr>
+<tr><td>hreflang (which language goes to which visitor)</td><td class="bad">none</td><td class="good">en, es and x-default</td></tr>
+<tr><td>/partners page</td><td class="bad">404</td><td class="good"><a href="partners.html" style="color:var(--acc)">new page (preview)</a></td></tr>
+</table>
+
+<h2>How it looks in Google</h2>
+<div class="cols">
+<div><p class="mut">Now (English search, Spanish snippet)</p><div class="serp"><div class="u">sygmare.com</div><div class="t">SYGMARE — Creatividad, tecnología y estrategia de negocio</div><div class="d">Firma creativa y tecnológica desde Perú: experiencias digitales, software a medida, automatización y productos SaaS para desafíos reales de negocio.</div></div></div>
+<div><p class="mut">After (English search)</p><div class="serp"><div class="u">sygmare.com</div><div class="t">SYGMARE — Creative technology &amp; software studio from Peru</div><div class="d">Creative and technology firm from Peru: digital experiences, custom software, automation and SaaS products built for real business challenges.</div></div></div>
+</div>
+
+<h2>Paste into the &lt;head&gt; of the English page (/)</h2>
+<button data-c="en">Copy</button>
+<pre id="en">&lt;html lang="en"&gt;
+&lt;title&gt;SYGMARE — Creative technology &amp;amp; software studio from Peru&lt;/title&gt;
+&lt;meta name="description" content="Creative and technology firm from Peru: digital experiences, custom software, automation and SaaS products built for real business challenges."&gt;
+&lt;link rel="canonical" href="https://sygmare.com/"&gt;
+&lt;link rel="alternate" hreflang="en" href="https://sygmare.com/"&gt;
+&lt;link rel="alternate" hreflang="es" href="https://sygmare.com/es/"&gt;
+&lt;link rel="alternate" hreflang="x-default" href="https://sygmare.com/"&gt;
+&lt;meta property="og:locale" content="en_US"&gt;
+&lt;meta property="og:locale:alternate" content="es_PE"&gt;
+&lt;meta property="og:title" content="SYGMARE — Creative technology &amp;amp; software studio from Peru"&gt;
+&lt;meta property="og:description" content="Digital experiences, custom software, automation and SaaS products, engineered for business."&gt;
+&lt;meta property="og:url" content="https://sygmare.com/"&gt;</pre>
+
+<h2>Paste into the &lt;head&gt; of the Spanish page (/es/)</h2>
+<button data-c="es">Copy</button>
+<pre id="es">&lt;html lang="es"&gt;
+&lt;title&gt;SYGMARE — Creatividad, tecnología y estrategia de negocio&lt;/title&gt;
+&lt;meta name="description" content="Firma creativa y tecnológica desde Perú: experiencias digitales, software a medida, automatización y productos SaaS para desafíos reales de negocio."&gt;
+&lt;link rel="canonical" href="https://sygmare.com/es/"&gt;
+&lt;link rel="alternate" hreflang="en" href="https://sygmare.com/"&gt;
+&lt;link rel="alternate" hreflang="es" href="https://sygmare.com/es/"&gt;
+&lt;link rel="alternate" hreflang="x-default" href="https://sygmare.com/"&gt;
+&lt;meta property="og:locale" content="es_PE"&gt;
+&lt;meta property="og:locale:alternate" content="en_US"&gt;
+&lt;meta property="og:title" content="SYGMARE — Creatividad, tecnología y estrategia de negocio"&gt;
+&lt;meta property="og:description" content="Experiencias digitales, software a medida, automatización y productos SaaS para desafíos reales de negocio."&gt;
+&lt;meta property="og:url" content="https://sygmare.com/es/"&gt;</pre>
+<p class="mut">If the Spanish version stays at the same address instead of /es/, I'll adapt this to your setup (Next.js, Astro, WordPress and others). Just tell me what the site is built with.</p>
+</div>
+<script>
+document.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.c).innerText;navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied'}).catch(()=>{const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.c));getSelection().removeAllRanges();getSelection().addRange(r)})});
+</script>
+</body>
+</html>

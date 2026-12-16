@@ -13,6 +13,8 @@ header{background:#fff;border-bottom:1px solid var(--line)}.hd{max-width:1280px;
 .lg{font-weight:900;letter-spacing:.5px}.lg small{display:block;font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:700}
 .tag{font-size:13px;color:var(--muted)}
 .wrap{max-width:1280px;margin:0 auto;padding:20px;display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+@media(min-width:901px){.view{align-self:start;position:sticky;top:16px;height:min(80vh,660px)}}
+@media(max-width:600px){.dims{top:auto!important;bottom:50px;font-size:13px}}
 .view{position:relative;background:linear-gradient(#cfe3f3,#eef4f8 60%);border-radius:18px;overflow:hidden;min-height:460px;border:1px solid var(--line)}
 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 .vt{position:absolute;left:14px;top:12px;display:flex;background:#fff;border-radius:12px;padding:4px;box-shadow:0 6px 18px rgba(0,0,0,.1)}.vt button{border:0;background:transparent;padding:8px 12px;border-radius:9px;font-weight:800;cursor:pointer;font-family:inherit}.vt button.on{background:#14181d;color:#fff}
@@ -67,7 +69,7 @@ S.add(new T.HemisphereLight(0xffffff,0x8aa06a,.9));const sun=new T.DirectionalLi
 const M=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));
 const ground=new T.Mesh(new T.PlaneGeometry(60,60),M(0x7fae5a));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;S.add(ground);
 const garden=new T.Group();S.add(garden);for(let x=-7;x<=7;x+=1.1){const pst=new T.Mesh(new T.BoxGeometry(.08,1.8,.08),M(0x2b2b2b));pst.position.set(x,.9,11);garden.add(pst)}const fence=new T.Mesh(new T.BoxGeometry(14,1.7,.05),M(0xb08a5a));fence.position.set(0,.9,11.05);garden.add(fence);for(const z of [4,8]){const f2=new T.Mesh(new T.BoxGeometry(.05,1.7,7),M(0xb08a5a));f2.position.set(7,.9,z-.5);garden.add(f2);const f3=f2.clone();f3.position.x=-7;garden.add(f3)}
-const tr=new T.Mesh(new T.CylinderGeometry(.15,.2,2.2,10),M(0x6b4a2f));tr.position.set(6,1.1,10.2);garden.add(tr);const cr=new T.Mesh(new T.SphereGeometry(1.4,16,12),M(0x4f8a3c));cr.position.set(6,3,10.2);garden.add(cr);
+const tr=new T.Mesh(new T.CylinderGeometry(.15,.2,2.2,10),M(0x6b4a2f));tr.position.set(8.5,1.1,2.5);garden.add(tr);const cr=new T.Mesh(new T.SphereGeometry(1.4,16,12),M(0x4f8a3c));cr.position.set(8.5,3,2.5);garden.add(cr);
 const terrace=new T.Mesh(new T.BoxGeometry(14,.06,10),M(0xc9c3b8));terrace.position.set(0,.03,4);terrace.receiveShadow=true;S.add(terrace);
 function brickTex(base,joint,w=256,h=128,bw=32,bh=12){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=joint;x.fillRect(0,0,w,h);for(let r=0;r*bh<h;r++){for(let k=-1;k*bw<w;k++){const o=r%2?bw/2:0;const v=Math.random()*18-9;x.fillStyle=shade(base,v);x.fillRect(k*bw+o+1,r*bh+1,bw-2,bh-2)}}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;return t}
 function woodTex(){const c=document.createElement('canvas');c.width=256;c.height=256;const x=c.getContext('2d');for(let i=0;i<16;i++){x.fillStyle=shade('#8a5a34',Math.random()*24-12);x.fillRect(i*16,0,15,256);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(i*16+15,0,1,256)}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;return t}
@@ -119,8 +121,8 @@ document.getElementById('pr').textContent=eur(tot*0.95)+' – '+eur(tot*1.08);
 const rows=[['Afmeting',st.w.toFixed(1).replace('.',',')+' × '+st.d.toFixed(1).replace('.',',')+' m ('+a.toFixed(1).replace('.',',')+' m²)'],['Pui',names[st.pui]+' · '+matn[st.mat]],['Lichtkoepels',st.k],['Gevel',names[st.gevel]]].concat(st.ox.map(k=>[oxn[k],'✓']));window._rows=rows;
 document.getElementById('spec').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}
 // controls
-let th=-0.75,ph=1.18,rad=17,drag=null,inside=false;
-function cam(){if(inside){const D=st.d;C.fov=68;C.updateProjectionMatrix();C.position.set(0,1.5,-2.6);C.lookAt(Math.sin(th)*4,1.25,D+3);return}if(C.fov!==40){C.fov=40;C.updateProjectionMatrix()}const tx=0,ty=1.8,tz=st.d/2;C.position.set(tx+rad*Math.sin(ph)*Math.sin(th),ty+rad*Math.cos(ph),tz+rad*Math.sin(ph)*Math.cos(th));C.lookAt(tx,ty,tz)}
+let th=-0.6,ph=1.2,rad=23,drag=null,inside=false;
+function cam(){if(inside){const D=st.d;C.fov=68;C.updateProjectionMatrix();C.position.set(0,1.5,-2.6);C.lookAt(Math.sin(th)*4,1.25,D+3);return}if(C.fov!==40){C.fov=40;C.updateProjectionMatrix()}const tx=0,ty=1.4,tz=st.d/2+0.6;C.position.set(tx+rad*Math.sin(ph)*Math.sin(th),ty+rad*Math.cos(ph),tz+rad*Math.sin(ph)*Math.cos(th));C.lookAt(tx,ty,tz)}
 th=0.7;cam();
 cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
 cv.addEventListener('pointermove',e=>{if(!drag)return;th-=(e.clientX-drag[0])*.008;if(inside){th=Math.max(-1.2,Math.min(1.2,th));drag=[e.clientX,e.clientY];cam();return}ph=Math.min(1.45,Math.max(.35,ph-(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];cam()});

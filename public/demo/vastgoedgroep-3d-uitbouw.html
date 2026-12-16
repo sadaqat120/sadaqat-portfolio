@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Uitbouw-configurator · Vastgoed Groep BV (testversie)</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--ink:#14181d;--muted:#5d6670;--line:#e2e6ea;--bg:#f4f5f7;--card:#fff;--acc:#b8860b;--acc2:#d4a63a;--dark:#14181d}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.pv{background:#14181d;color:#e9d9a6;text-align:center;font-size:13px;font-weight:600;padding:7px 16px}
+header{background:#fff;border-bottom:1px solid var(--line)}.hd{max-width:1280px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lg{font-weight:900;letter-spacing:.5px}.lg small{display:block;font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:700}
+.tag{font-size:13px;color:var(--muted)}
+.wrap{max-width:1280px;margin:0 auto;padding:20px;display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+.view{position:relative;background:linear-gradient(#cfe3f3,#eef4f8 60%);border-radius:18px;overflow:hidden;min-height:460px;border:1px solid var(--line)}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.hint{position:absolute;left:14px;bottom:12px;background:rgba(20,24,29,.75);color:#fff;font-size:12.5px;padding:6px 10px;border-radius:999px}
+.dims{position:absolute;right:14px;top:12px;background:#fff;border-radius:12px;padding:8px 12px;font-weight:800;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.1)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 12px;font-size:14.5px}
+.g{margin:14px 0}.g>b{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}.g>b span{color:var(--acc);}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{border:1.5px solid var(--line);background:#fff;padding:9px 12px;border-radius:12px;font-weight:700;cursor:pointer;font-family:inherit;font-size:13.5px}
+.opts button.on{border-color:var(--acc);background:#fbf4e2}
+.sw{width:34px;height:34px;border-radius:50%;padding:0!important;border:3px solid #fff!important;box-shadow:0 0 0 1.5px var(--line)}.sw.on{box-shadow:0 0 0 3px var(--acc)}
+.price{background:var(--dark);color:#fff;border-radius:16px;padding:16px;margin-top:14px}
+.price .p{font-size:30px;font-weight:900;color:var(--acc2)}.price small{color:#aab2ba;display:block;margin-top:4px}
+.price dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:10px 0 0;font-size:13.5px}.price dt{color:#c9d0d6}.price dd{margin:0;text-align:right}
+.btn{display:block;width:100%;background:var(--acc);color:#14181d;border:0;border-radius:12px;padding:13px;font-weight:900;font-size:15px;cursor:pointer;margin-top:12px;font-family:inherit}
+form{display:none;margin-top:12px}form.open{display:block}form input,form textarea{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;font:inherit;margin-top:8px}
+#ok{display:none;margin-top:10px;background:#eaf7ee;color:#165c2f;border-radius:12px;padding:12px;font-weight:700;font-size:14px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.view{min-height:360px}}
+</style>
+</head>
+<body>
+<div class="pv">Testversie voor Vastgoed Groep BV · gemaakt door Sadaqat Rasool · voorbeeldprijzen, jullie eigen prijzen volgen</div>
+<header><div class="hd"><div class="lg">VASTGOED GROEP<small>UITBOUW-CONFIGURATOR</small></div><div class="tag">Ontwerp uw uitbouw in 3D · richtprijs direct · offerte in uw mail</div></div></header>
+<div class="wrap">
+<div class="view" id="view"><canvas id="c"></canvas><div class="dims" id="dims">4,0 × 3,0 m · 12 m²</div><div class="hint">Sleep om te draaien · scroll of knijp om te zoomen</div></div>
+<aside class="panel">
+<h1>Stel uw uitbouw samen</h1>
+<p class="sub">Pas de maten en opties aan en zie direct hoe het eruitziet en wat het ongeveer kost.</p>
+<div class="g"><b>Breedte <span id="vw">4,0 m</span></b><input id="w" type="range" min="2.5" max="8" step="0.1" value="4"></div>
+<div class="g"><b>Diepte <span id="vd">3,0 m</span></b><input id="d" type="range" min="1.5" max="6" step="0.1" value="3"></div>
+<div class="g"><b>Pui</b><div class="opts" id="pui"><button class="on" data-v="tudor">Tudor-pui (stalen look)</button><button data-v="schuif">Schuifpui</button><button data-v="open">Openslaande deuren</button></div></div>
+<div class="g"><b>Lichtkoepel</b><div class="opts" id="koepel"><button data-v="0">Geen</button><button class="on" data-v="1">1 koepel</button><button data-v="2">2 koepels</button></div></div>
+<div class="g"><b>Gevel</b><div class="opts" id="gevel"><button class="on" data-v="steen">Baksteen</button><button data-v="stuc">Wit stucwerk</button><button data-v="hout">Houten gevel</button></div></div>
+<div class="g"><b>Kleur kozijnen</b><div class="opts" id="kleur"><button class="sw on" data-v="#1d1f22" style="background:#1d1f22" aria-label="Zwart"></button><button class="sw" data-v="#3a3f45" style="background:#3a3f45" aria-label="Antraciet"></button><button class="sw" data-v="#f4f4f1" style="background:#f4f4f1" aria-label="Wit"></button></div></div>
+<div class="price"><div>Richtprijs</div><div class="p" id="pr">–</div><small>Indicatie incl. btw, op basis van voorbeeldprijzen. De definitieve offerte volgt na inmeten.</small><dl id="spec"></dl></div>
+<button class="btn" id="go">Ontvang deze offerte in uw mail →</button>
+<form id="f" novalidate><input id="nm" placeholder="Naam" required><input id="ml" type="email" placeholder="E-mailadres" required><input id="tl" type="tel" placeholder="Telefoonnummer"><input id="pc" placeholder="Postcode + huisnummer"><textarea id="op" rows="2" placeholder="Opmerkingen (bijv. fundering, vergunning)"></textarea><button class="btn" type="submit">Verstuur aanvraag</button><div id="ok">Dank u! In deze testversie wordt niets verstuurd. In de echte versie krijgt de klant binnen 5 minuten de offerte in zijn mail en komt de aanvraag compleet (met dit ontwerp) bij Vastgoed Groep binnen, ook in het CRM.</div></form>
+</aside>
+</div>
+<script type="module">
+import * as T from './three.module.min.js';
+const cv=document.getElementById('c'),view=document.getElementById('view');
+const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;
+const S=new T.Scene();const C=new T.PerspectiveCamera(40,1,.1,200);
+S.add(new T.HemisphereLight(0xffffff,0x8aa06a,.9));const sun=new T.DirectionalLight(0xffffff,1.2);sun.position.set(-12,18,14);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15});S.add(sun);
+const M=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));
+const ground=new T.Mesh(new T.PlaneGeometry(60,60),M(0x7fae5a));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;S.add(ground);
+const terrace=new T.Mesh(new T.BoxGeometry(14,.06,10),M(0xc9c3b8));terrace.position.set(0,.03,4);terrace.receiveShadow=true;S.add(terrace);
+function brickTex(base,joint,w=256,h=128,bw=32,bh=12){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=joint;x.fillRect(0,0,w,h);for(let r=0;r*bh<h;r++){for(let k=-1;k*bw<w;k++){const o=r%2?bw/2:0;const v=Math.random()*18-9;x.fillStyle=shade(base,v);x.fillRect(k*bw+o+1,r*bh+1,bw-2,bh-2)}}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;return t}
+function woodTex(){const c=document.createElement('canvas');c.width=256;c.height=256;const x=c.getContext('2d');for(let i=0;i<16;i++){x.fillStyle=shade('#8a5a34',Math.random()*24-12);x.fillRect(i*16,0,15,256);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(i*16+15,0,1,256)}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;return t}
+function shade(h,a){const n=parseInt(h.slice(1),16);const f=v=>Math.max(0,Math.min(255,v+a));return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`}
+const texBrick=brickTex('#9a4a32','#cfc6bb'),texHouse=brickTex('#7a3e2c','#c9c0b5'),texWood=woodTex();
+// main house
+const HW=9,HD=8,HH=6;const house=new T.Group();S.add(house);
+const hm=M(0xffffff,{map:texHouse});texHouse.repeat.set(3,2);
+const body=new T.Mesh(new T.BoxGeometry(HW,HH,HD),hm);body.position.set(0,HH/2,-HD/2);body.castShadow=true;body.receiveShadow=true;house.add(body);
+const roofShape=new T.Shape();roofShape.moveTo(-HW/2-.4,0);roofShape.lineTo(0,3.6);roofShape.lineTo(HW/2+.4,0);roofShape.lineTo(-HW/2-.4,0);
+const roof=new T.Mesh(new T.ExtrudeGeometry(roofShape,{depth:HD+.6,bevelEnabled:false}),M(0x3b3f45));roof.position.set(0,HH,-HD-.3);roof.castShadow=true;house.add(roof);
+const win=(x,y,z,w,h)=>{const g=new T.Mesh(new T.BoxGeometry(w,h,.1),M(0x9fc3d9,{roughness:.1,metalness:.3}));g.position.set(x,y,z);house.add(g);const f=new T.Mesh(new T.BoxGeometry(w+.15,h+.15,.06),M(0xf2f2ef));f.position.set(x,y,z-.03);house.add(f)};
+win(-2.6,4.4,.02,1.6,1.3);win(2.6,4.4,.02,1.6,1.3);
+// extension group
+const ext=new T.Group();S.add(ext);
+const st={w:4,d:3,pui:'tudor',k:1,gevel:'steen',kleur:'#1d1f22'};
+function clear(g){while(g.children.length){const o=g.children.pop();o.geometry&&o.geometry.dispose()}}
+function build(){clear(ext);const W=st.w,D=st.d,H=3.1,t=.3,fc=new T.Color(st.kleur);
+let wallM;if(st.gevel=='steen'){const tx=texBrick.clone();tx.needsUpdate=true;tx.repeat.set(D/1.2,H/1.2);wallM=M(0xffffff,{map:tx})}else if(st.gevel=='stuc'){wallM=M(0xf1efe9)}else{const tx=texWood.clone();tx.needsUpdate=true;tx.repeat.set(D/1.6,1);wallM=M(0xffffff,{map:tx})}
+const side=(x)=>{const m=new T.Mesh(new T.BoxGeometry(t,H,D),wallM);m.position.set(x,H/2,D/2);m.castShadow=m.receiveShadow=true;ext.add(m)};side(-W/2+t/2);side(W/2-t/2);
+const rf=new T.Mesh(new T.BoxGeometry(W+.2,.25,D+.2),M(0x2c2f33));rf.position.set(0,H+.12,D/2);rf.castShadow=true;ext.add(rf);
+const trim=new T.Mesh(new T.BoxGeometry(W+.26,.12,D+.26),M(0x8f949a,{metalness:.6,roughness:.4}));trim.position.set(0,H+.3,D/2);ext.add(trim);
+const fm=M(fc,{metalness:.5,roughness:.4}),gl=M(0xbcd8e8,{roughness:.05,metalness:.2,transparent:true,opacity:.55});
+const iw=W-2*t,top=H-.15,z=D;const bar=(x,y,w,h)=>{const b=new T.Mesh(new T.BoxGeometry(w,h,.08),fm);b.position.set(x,y,z);ext.add(b)};
+const glass=new T.Mesh(new T.BoxGeometry(iw,top,.03),gl);glass.position.set(0,top/2,z-.02);ext.add(glass);
+bar(0,top,iw,.1);bar(0,.05,iw,.1);bar(-iw/2+.05,top/2,.1,top);bar(iw/2-.05,top/2,.1,top);
+if(st.pui=='tudor'){const n=Math.max(3,Math.round(iw/0.9));for(let i=1;i<n;i++)bar(-iw/2+i*iw/n,top/2,.06,top);for(const y of[.9,1.8,2.45])bar(0,y,iw,.05)}
+else if(st.pui=='schuif'){bar(0,top/2,.12,top);bar(-iw/4,top/2,.05,top)}
+else{const dw=Math.min(1.8,iw*.45);bar(-dw/2,top/2,.1,top);bar(dw/2,top/2,.1,top);bar(0,top/2,.08,top);bar(-dw/2-(iw/2-dw/2)/2,top*.62,iw/2-dw/2,.06);bar(dw/2+(iw/2-dw/2)/2,top*.62,iw/2-dw/2,.06);const h1=new T.Mesh(new T.BoxGeometry(.04,.3,.06),M(0xc9a646,{metalness:.8}));h1.position.set(-.12,1.05,z+.06);ext.add(h1);const h2=h1.clone();h2.position.x=.12;ext.add(h2)}
+for(let i=0;i<st.k;i++){const kx=st.k==1?0:(i?W/4:-W/4);const b=new T.Mesh(new T.BoxGeometry(1,.18,1),M(0xf3f3f0));b.position.set(kx,H+.36,D/2);ext.add(b);const d=new T.Mesh(new T.SphereGeometry(.55,24,12,0,Math.PI*2,0,Math.PI/2),M(0xd9ecf6,{transparent:true,opacity:.75,roughness:.1}));d.scale.set(1,.45,1);d.position.set(kx,H+.45,D/2);ext.add(d)}
+upd()}
+// pricing (example)
+const P={m2:1950,pui:{tudor:6500,schuif:4500,open:3800},koepel:1250,gevel:{steen:0,stuc:-1500,hout:900},basis:6000};
+const eur=n=>'€ '+(Math.round(n/50)*50).toLocaleString('nl-NL');
+const names={tudor:'Tudor-pui',schuif:'Schuifpui',open:'Openslaande deuren',steen:'Baksteen',stuc:'Wit stucwerk',hout:'Houten gevel'};
+function upd(){const a=st.w*st.d,tot=P.basis+a*P.m2+P.pui[st.pui]+st.k*P.koepel+P.gevel[st.gevel];
+document.getElementById('vw').textContent=st.w.toFixed(1).replace('.',',')+' m';document.getElementById('vd').textContent=st.d.toFixed(1).replace('.',',')+' m';
+document.getElementById('dims').textContent=st.w.toFixed(1).replace('.',',')+' × '+st.d.toFixed(1).replace('.',',')+' m · '+a.toFixed(1).replace('.',',')+' m²';
+document.getElementById('pr').textContent=eur(tot*0.95)+' – '+eur(tot*1.08);
+const rows=[['Oppervlak',a.toFixed(1).replace('.',',')+' m²'],['Pui',names[st.pui]],['Lichtkoepels',st.k],['Gevel',names[st.gevel]]];
+document.getElementById('spec').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}
+// controls
+let th=-0.75,ph=1.12,rad=27,drag=null;
+function cam(){const tx=0,ty=2.4,tz=-1;C.position.set(tx+rad*Math.sin(ph)*Math.sin(th),ty+rad*Math.cos(ph),tz+rad*Math.sin(ph)*Math.cos(th));C.lookAt(tx,ty,tz)}
+th=0.7;cam();
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+cv.addEventListener('pointermove',e=>{if(!drag)return;th-=(e.clientX-drag[0])*.008;ph=Math.min(1.45,Math.max(.35,ph-(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];cam()});
+cv.addEventListener('pointerup',()=>{drag=null;cv.style.cursor='grab'});
+cv.addEventListener('wheel',e=>{e.preventDefault();rad=Math.min(40,Math.max(10,rad+e.deltaY*.02));cam()},{passive:false});
+let pd=0;cv.addEventListener('touchmove',e=>{if(e.touches.length==2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pd)rad=Math.min(40,Math.max(10,rad-(d-pd)*.05));pd=d;cam()}},{passive:true});cv.addEventListener('touchend',()=>pd=0);
+function size(){const w=view.clientWidth,h=view.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+new ResizeObserver(size).observe(view);size();
+let auto=true;cv.addEventListener('pointerdown',()=>auto=false,{once:true});
+(function loop(){if(auto){th+=.0015;cam()}R.render(S,C);requestAnimationFrame(loop)})();
+// UI
+document.getElementById('w').oninput=e=>{st.w=+e.target.value;build()};document.getElementById('d').oninput=e=>{st.d=+e.target.value;build()};
+function grp(id,key,num){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[key]=num?+b.dataset.v:b.dataset.v;build()})}
+grp('pui','pui');grp('koepel','k',1);grp('gevel','gevel');grp('kleur','kleur');
+document.getElementById('go').onclick=()=>{document.getElementById('f').classList.add('open');document.getElementById('nm').focus()};
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();if(!document.getElementById('nm').value||!document.getElementById('ml').value)return;document.getElementById('ok').style.display='block'});
+build();
+</script>
+</body>
+</html>

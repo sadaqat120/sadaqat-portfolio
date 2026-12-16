@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HYZ Energy · Pilot Validation Dashboard (demo)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#06223a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306223a'/%3E%3Cpath d='M32 10c8 12 14 20 14 28a14 14 0 0 1-28 0c0-8 6-16 14-28z' fill='%2322c3e6'/%3E%3Cpath d='M34 30l-8 12h6l-2 10 8-13h-6z' fill='%23ffd34d'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f3f7fb;--card:#ffffff;--ink:#0d2236;--muted:#5f7287;--line:#dfe7ef;--b9:#06223a;--b7:#0b3d63;--cy:#16b5d8;--cy2:#7fe0f3;--ok:#1fae6b;--warn:#f0a500;--bad:#e2504c;--gold:#ffd34d}
+:root[data-theme="dark"]{--bg:#061321;--card:#0b1d30;--ink:#e3eef8;--muted:#8ea5bb;--line:#17324d;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.pv{background:#e6f7fb;color:#0b3d63;text-align:center;font-size:13px;font-weight:600;padding:7px 16px}
+:root[data-theme="dark"] .pv{background:#0b2a40;color:#9fdcef}
+header{background:linear-gradient(120deg,var(--b9),var(--b7));color:#fff}
+.hd{max-width:1280px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px}.brand svg{width:38px;height:38px}
+.brand small{display:block;font-weight:600;font-size:11px;letter-spacing:1.6px;color:var(--cy2)}
+.hr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.live{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.live i{width:8px;height:8px;border-radius:50%;background:#3ee08f;box-shadow:0 0 0 0 rgba(62,224,143,.6);animation:p 1.6s infinite}@keyframes p{70%{box-shadow:0 0 0 8px rgba(62,224,143,0)}}
+.b{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;padding:8px 12px;border-radius:10px;font-weight:700;cursor:pointer;font-family:inherit;font-size:13px}
+.b:hover{background:rgba(255,255,255,.16)}
+.b.p{background:var(--gold);color:#3a2b00;border-color:var(--gold)}
+main{max-width:1280px;margin:0 auto;padding:18px 16px 40px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:10px;font-weight:700;cursor:pointer;font-family:inherit}
+.tab.on{background:var(--b7);color:#fff;border-color:var(--b7)}
+.view{display:none}.view.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.k span{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.k b{display:block;font-size:26px;line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums}.k small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.card h3{margin:0 0 10px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 small{font-weight:600;color:var(--muted);font-size:12px}
+canvas{width:100%;height:240px;display:block}
+.flow{width:100%;height:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.tw{overflow-x:auto}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:700}.st i{width:9px;height:9px;border-radius:50%}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--ok))}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);font-weight:700}.leg span:before{content:"";display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle;background:var(--c)}
+.note{font-size:13px;color:var(--muted)}
+.arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:stretch}
+.node{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;position:relative}
+.node b{display:block;margin-bottom:4px}.node p{margin:0;font-size:13px;color:var(--muted)}
+.node .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--b7);color:#fff;font-weight:800;font-size:13px;margin-bottom:8px}
+.sec{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.sec div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.sec b{display:block}.sec p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.log{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#071a2b;color:#9fe3f2;border-radius:12px;padding:12px;max-height:220px;overflow:auto}
+.pill{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:#e6f7fb;color:#0b3d63}
+:root[data-theme="dark"] .pill{background:#0b2a40;color:#9fdcef}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.k b{font-size:22px}canvas{height:200px}.hd{gap:8px}}
+</style>
+</head>
+<body>
+<div class="pv">Demonstration on sample data · prepared for HYZ Energy by Sadaqat Rasool · not real measurements</div>
+<header><div class="hd">
+<div class="brand"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b3d63"/><path d="M32 10c8 12 14 20 14 28a14 14 0 0 1-28 0c0-8 6-16 14-28z" fill="#22c3e6"/><path d="M34 30l-8 12h6l-2 10 8-13h-6z" fill="#ffd34d"/></svg><span>HYZ ENERGY<small>PILOT VALIDATION DASHBOARD</small></span></div>
+<div class="hr"><span class="live"><i></i><span id="clock">Live · sample data</span></span>
+<select id="tech" class="b" aria-label="Technology"><option>Hydrocell</option><option>Hydropon</option><option>Hydrowave</option><option>Hydrovolt</option></select>
+<button class="b" id="rec">● Start test run</button><button class="b p" id="csv">Download report (CSV)</button><button class="b" id="th" aria-label="Theme">☾</button></div>
+</div></header>
+
+<main>
+<div class="tabs"><button class="tab on" data-v="ov">Live overview</button><button class="tab" data-v="st">Stations</button><button class="tab" data-v="rp">Test reports</button><button class="tab" data-v="sy">How it connects</button><button class="tab" data-v="se">Security & ownership</button></div>
+
+<section class="view on" id="ov">
+<div class="kpis">
+<div class="k"><span>Hydraulic input</span><b id="kin">–</b><small>ρ·g·Q·H, all stations</small></div>
+<div class="k"><span>Electrical output</span><b id="kout">–</b><small>measured at generators</small></div>
+<div class="k"><span>System efficiency</span><b id="keff">–</b><small>output ÷ input</small></div>
+<div class="k"><span>Energy this run</span><b id="ken">–</b><small>kWh since start</small></div>
+<div class="k"><span>Energy balance</span><b id="kbal">–</b><small>input − output − losses</small></div>
+</div>
+<div class="grid">
+<div class="card"><h3>Input vs output power <small>last 120 s, 1 s resolution</small></h3><div class="leg"><span style="--c:#16b5d8">Hydraulic input (kW)</span><span style="--c:#1fae6b">Electrical output (kW)</span></div><canvas id="c1"></canvas></div>
+<div class="card"><h3>Flow path <small id="tlabel">Hydrocell · 4 stations</small></h3>
+<svg class="flow" viewBox="0 0 420 260" id="flow"></svg>
+<p class="note">Each turbine station recovers part of the available head along the channel. Live values per station below.</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Stations live <small>updated every second</small></h3><div class="tw"><table id="tbl"><thead><tr><th>Station</th><th>Flow Q (m³/s)</th><th>Head H (m)</th><th>Pressure (bar)</th><th>RPM</th><th>Torque (Nm)</th><th>Input (kW)</th><th>Output (kW)</th><th>Efficiency</th><th>Status</th></tr></thead><tbody></tbody></table></div></div>
+</section>
+
+<section class="view" id="st">
+<div class="grid">
+<div class="card"><h3>Station detail <select id="sSel" class="tab" style="padding:6px 10px"></select></h3><div class="leg"><span style="--c:#f0a500">RPM</span><span style="--c:#7c5cff">Torque (Nm)</span></div><canvas id="c2"></canvas></div>
+<div class="card"><h3>Efficiency per station <small>rolling 60 s average</small></h3><div id="effbars"></div><p class="note">Efficiency η = P_electrical ÷ (ρ·g·Q·H). Shown per station so the best and weakest stage are visible at a glance.</p></div>
+</div>
+</section>
+
+<section class="view" id="rp">
+<div class="card"><h3>Test run <small id="rstat">Not recording</small></h3>
+<p class="note">Press <b>Start test run</b> at the top. Every reading is stored with a timestamp and chained with a SHA-256 hash, so an independent reviewer can verify that no value was changed afterwards. Download the run as CSV for the testing institute.</p>
+<div class="kpis" style="margin-top:10px"><div class="k"><span>Readings stored</span><b id="rn">0</b></div><div class="k"><span>Duration</span><b id="rd">0 s</b></div><div class="k"><span>Avg efficiency</span><b id="re">–</b></div><div class="k"><span>Latest hash</span><b id="rh" style="font-size:14px;word-break:break-all">–</b></div></div>
+<div class="log" id="log">Waiting for a test run…</div></div>
+</section>
+
+<section class="view" id="sy">
+<div class="card"><h3>From the turbine to the dashboard <span class="pill">Proposed architecture</span></h3>
+<div class="arch">
+<div class="node"><span class="n">1</span><b>Sensors at each station</b><p>Flow meter, pressure transmitters (inlet/outlet → head), RPM pickup, torque sensor, power meter on the generator.</p></div>
+<div class="node"><span class="n">2</span><b>Standard signals</b><p>4–20 mA, Modbus RTU/TCP or pulse outputs. Works with industrial instruments you or the institute already use.</p></div>
+<div class="node"><span class="n">3</span><b>Edge data logger</b><p>Industrial gateway on site reads all stations at fixed intervals and buffers data if the internet drops.</p></div>
+<div class="node"><span class="n">4</span><b>Secure transfer</b><p>Encrypted (TLS) MQTT/HTTPS to HYZ Energy's own cloud account.</p></div>
+<div class="node"><span class="n">5</span><b>Database & reports</b><p>Time-series database, energy-balance calculations, hash-chained test runs, CSV/PDF reports.</p></div>
+<div class="node"><span class="n">6</span><b>Dashboards</b><p>Private view for your team, read-only view for universities, investors and testing bodies.</p></div>
+</div></div>
+</section>
+
+<section class="view" id="se">
+<div class="sec">
+<div><b>You own the data</b><p>Everything runs in HYZ Energy's own cloud account. Code, database and reports are handed over to you.</p></div>
+<div><b>Confidential by default</b><p>NDA before access to designs or data. Partners only see what you share with them.</p></div>
+<div><b>Encrypted</b><p>TLS for all data in transit, encrypted storage and backups.</p></div>
+<div><b>Role-based access</b><p>Separate roles: HYZ team, independent reviewer, investor (read-only).</p></div>
+<div><b>Tamper-evident test runs</b><p>Each reading is hash-chained, so changes after recording are detectable.</p></div>
+<div><b>Audit log</b><p>Who viewed, exported or changed anything, with time stamps.</p></div>
+</div>
+</section>
+</main>
+
+<script>
+(function(){
+var R=document.documentElement,th=document.getElementById('th');function setT(t){R.setAttribute('data-theme',t);th.textContent=t=='dark'?'☀':'☾';try{localStorage.setItem('hyzt',t)}catch(e){}}
+var s0=null;try{s0=localStorage.getItem('hyzt')}catch(e){}setT(s0||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));th.onclick=function(){setT(R.getAttribute('data-theme')=='dark'?'light':'dark')};
+document.querySelectorAll('.tab[data-v]').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tab[data-v]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.id==b.dataset.v)});draw()}});
+var RHO=1000,G=9.81,N=4,t=0,hist=[],rec=false,run=[],prevHash='0'.repeat(64),eKwh=0;
+var cfg={Hydrocell:{q:.42,h:[1.8,1.6,1.5,1.3],eta:[.71,.68,.66,.62]},Hydropon:{q:.30,h:[2.4,2.2,2.0,1.9],eta:[.74,.72,.70,.69]},Hydrowave:{q:.55,h:[1.2,1.1,1.0,.9],eta:[.64,.62,.60,.58]},Hydrovolt:{q:.25,h:[3.0,2.8,2.6,2.5],eta:[.77,.75,.74,.72]}};
+var tech='Hydrocell',S=[];
+function rnd(a){return (Math.random()-.5)*2*a}
+function step(){t++;var c=cfg[tech];var q=c.q*(1+.06*Math.sin(t/23)+rnd(.015));var tin=0,tout=0;S=[];
+for(var i=0;i<N;i++){var h=c.h[i]*(1+.03*Math.sin(t/17+i)+rnd(.01)),pin=RHO*G*q*h/1000,eta=c.eta[i]*(1+rnd(.012)),pout=pin*eta,rpm=180+i*12+90*h+rnd(4),tq=pout*1000/(rpm*2*Math.PI/60),pr=h*RHO*G/1e5;
+S.push({q:q,h:h,p:pr,rpm:rpm,tq:tq,pin:pin,pout:pout,eta:eta});tin+=pin;tout+=pout}
+hist.push([tin,tout,S.map(function(s){return [s.rpm,s.tq]})]);if(hist.length>120)hist.shift();eKwh+=tout/3600;
+var f=function(x,d){return x.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d})};
+document.getElementById('kin').textContent=f(tin,2)+' kW';document.getElementById('kout').textContent=f(tout,2)+' kW';document.getElementById('keff').textContent=f(tout/tin*100,1)+' %';document.getElementById('ken').textContent=f(eKwh,3);document.getElementById('kbal').textContent=f(tin-tout,2)+' kW';
+var tb=document.querySelector('#tbl tbody');tb.innerHTML=S.map(function(s,i){var st=s.eta>.65?['#1fae6b','Normal']:s.eta>.6?['#f0a500','Watch']:['#e2504c','Low'];return '<tr><td><b>Station '+(i+1)+'</b></td><td>'+f(s.q,3)+'</td><td>'+f(s.h,2)+'</td><td>'+f(s.p,3)+'</td><td>'+f(s.rpm,0)+'</td><td>'+f(s.tq,1)+'</td><td>'+f(s.pin,2)+'</td><td>'+f(s.pout,2)+'</td><td>'+f(s.eta*100,1)+' %</td><td><span class="st"><i style="background:'+st[0]+'"></i>'+st[1]+'</span></td></tr>'}).join('');
+document.getElementById('effbars').innerHTML=S.map(function(s,i){return '<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-weight:700;font-size:14px"><span>Station '+(i+1)+'</span><span>'+f(s.eta*100,1)+' %</span></div><div class="bar"><i style="width:'+(s.eta*100)+'%"></i></div></div>'}).join('');
+document.getElementById('clock').textContent='Live · '+new Date().toLocaleTimeString('en-GB')+' · sample data';
+flow();if(rec)record(tin,tout);draw()}
+function flow(){var g='<defs><linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="#16b5d8"/><stop offset="1" stop-color="#0b6fa0"/></linearGradient></defs>';
+g+='<path d="M20 40 C 140 40, 140 110, 260 110 S 380 180, 400 220" fill="none" stroke="#cfe3ef" stroke-width="34" stroke-linecap="round"/><path d="M20 40 C 140 40, 140 110, 260 110 S 380 180, 400 220" fill="none" stroke="url(#w)" stroke-width="22" stroke-linecap="round" stroke-dasharray="14 10"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="1s" repeatCount="indefinite"/></path>';
+var pts=[[70,40],[170,78],[270,112],[365,176]];pts.forEach(function(p,i){var s=S[i]||{pout:0,rpm:0};g+='<g transform="translate('+p[0]+' '+p[1]+')"><circle r="17" fill="#0b3d63"/><g><path d="M0-12 L3-2 L12 0 L3 2 L0 12 L-3 2 L-12 0 L-3-2Z" fill="#ffd34d"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="'+(60/Math.max(60,s.rpm)*4).toFixed(2)+'s" repeatCount="indefinite"/></path></g><text y="34" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">S'+(i+1)+' · '+(s.pout||0).toFixed(2)+' kW</text></g>'});
+var el=document.getElementById('flow');el.style.color=getComputedStyle(document.body).color;el.innerHTML=g}
+function line(cv,series,colors){var d=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w)return;cv.width=w*d;cv.height=h*d;var x=cv.getContext('2d');x.scale(d,d);x.clearRect(0,0,w,h);
+var all=[].concat.apply([],series),mx=Math.max.apply(null,all)*1.15||1,mn=0,pl=40,pb=20;x.strokeStyle=getComputedStyle(R).getPropertyValue('--line');x.fillStyle=getComputedStyle(R).getPropertyValue('--muted');x.font='11px Segoe UI,Arial';x.lineWidth=1;
+for(var i=0;i<=4;i++){var y=pb/2+(h-pb)*(i/4);x.beginPath();x.moveTo(pl,y);x.lineTo(w,y);x.stroke();x.fillText((mx*(1-i/4)).toFixed(mx<10?1:0),4,y+4)}
+series.forEach(function(s,k){x.strokeStyle=colors[k];x.lineWidth=2.4;x.beginPath();s.forEach(function(v,i){var X=pl+(w-pl)*(i/(119)),Y=pb/2+(h-pb)*(1-(v-mn)/(mx-mn));i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke()})}
+var sSel=document.getElementById('sSel');for(var i=0;i<N;i++)sSel.insertAdjacentHTML('beforeend','<option value="'+i+'">Station '+(i+1)+'</option>');sSel.onchange=draw;
+function draw(){line(document.getElementById('c1'),[hist.map(function(h){return h[0]}),hist.map(function(h){return h[1]})],['#16b5d8','#1fae6b']);var k=+sSel.value;line(document.getElementById('c2'),[hist.map(function(h){return h[2][k][0]}),hist.map(function(h){return h[2][k][1]})],['#f0a500','#7c5cff'])}
+document.getElementById('tech').onchange=function(){tech=this.value;document.getElementById('tlabel').textContent=tech+' · 4 stations';hist=[];eKwh=0};
+async function sha(s){if(!(window.crypto&&crypto.subtle))return '(hash unavailable)';var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+var t0=0;async function record(tin,tout){var ts=new Date().toISOString(),row=[ts,tech].concat(S.map(function(s){return [s.q.toFixed(4),s.h.toFixed(3),s.rpm.toFixed(1),s.tq.toFixed(2),s.pin.toFixed(4),s.pout.toFixed(4)].join(';')}),[tin.toFixed(4),tout.toFixed(4)]).join(',');
+var hsh=await sha(prevHash+row);prevHash=hsh;run.push(row+','+hsh);document.getElementById('rn').textContent=run.length;document.getElementById('rd').textContent=Math.round((Date.now()-t0)/1000)+' s';document.getElementById('rh').textContent=hsh.slice(0,24)+'…';
+var effs=run.map(function(r){var p=r.split(',');return +p[p.length-2]/+p[p.length-3]});document.getElementById('re').textContent=(effs.reduce(function(a,b){return a+b},0)/effs.length*100).toFixed(1)+' %';
+var lg=document.getElementById('log');lg.textContent=run.slice(-8).map(function(r){var p=r.split(',');return p[0]+'  in '+p[p.length-3]+' kW  out '+p[p.length-2]+' kW  #'+p[p.length-1].slice(0,12)}).join('\n')}
+document.getElementById('rec').onclick=function(){rec=!rec;this.textContent=rec?'■ Stop test run':'● Start test run';document.getElementById('rstat').textContent=rec?'Recording…':'Stopped · '+run.length+' readings';if(rec){run=[];prevHash='0'.repeat(64);t0=Date.now()}};
+document.getElementById('csv').onclick=function(){var head='timestamp,technology,'+[1,2,3,4].map(function(i){return 'station'+i+'(Q;H;RPM;torque;Pin;Pout)'}).join(',')+',total_in_kW,total_out_kW,sha256_chain';
+var body=run.length?run:hist.map(function(h,i){return 'sample_'+i+','+tech+',,,,,'+h[0].toFixed(4)+','+h[1].toFixed(4)+','});var blob=new Blob(['# HYZ Energy pilot test run (SAMPLE DATA, demonstration only)\n'+head+'\n'+body.join('\n')],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='HYZ_test_run_sample.csv';document.body.appendChild(a);a.click();a.remove()};
+for(var i=0;i<60;i++)step();setInterval(step,1000);addEventListener('resize',draw);
+})();
+</script>
+</body>
+</html>

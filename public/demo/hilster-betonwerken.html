@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hilster Betonwerken B.V. | Betonwerken & GWW in regio Oss</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--ink:#1c2126;--muted:#5d6670;--line:#dfe3e7;--bg:#f6f7f8;--card:#fff;--accent:#e07b12;--dark:#22282e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:inherit}
+.pv{background:#fff4e5;color:#7a4300;font-size:13px;text-align:center;padding:8px 16px;border-bottom:1px solid #f1d3a8}
+header{background:var(--dark);color:#fff;position:sticky;top:0;z-index:5}
+.nav{max-width:1100px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:800;letter-spacing:.5px;font-size:19px}.logo span{color:var(--accent)}
+.nav a.btn{background:var(--accent);color:#fff;text-decoration:none;padding:9px 14px;border-radius:6px;font-weight:600;font-size:14px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,#2b3239 0%,#3d454d 60%,#4a535c 100%);color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 80px),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 80px)}
+.hero .in{max-width:1100px;margin:0 auto;padding:64px 16px 56px;position:relative;z-index:1}
+.tag{display:inline-block;border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 12px;font-size:13px;margin-bottom:14px}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:0 0 14px;max-width:760px;text-wrap:balance}
+.hero p{font-size:18px;color:#d7dce1;max-width:640px;margin:0 0 24px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}.cta a{padding:12px 18px;border-radius:6px;font-weight:600;text-decoration:none}
+.cta .p{background:var(--accent);color:#fff}.cta .s{border:1px solid rgba(255,255,255,.4);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px;max-width:620px}
+.stats div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:12px}
+.stats b{display:block;font-size:24px;color:#fff}.stats small{color:#c5ccd2}
+section{max-width:1100px;margin:0 auto;padding:56px 16px}
+h2{font-size:clamp(22px,3.2vw,30px);margin:0 0 8px}.sub{color:var(--muted);margin:0 0 28px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:15px}
+.ic{width:38px;height:38px;border-radius:8px;background:#fdf0e2;color:var(--accent);display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+.proj{aspect-ratio:4/3;border-radius:10px;background:linear-gradient(135deg,#cfd5da,#aeb6bd);display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:600;position:relative;overflow:hidden}
+.proj:before{content:"Foto volgt";position:absolute;top:10px;right:10px;font-size:11px;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:10px}
+.proj span{background:rgba(28,33,38,.7);padding:6px 10px;border-radius:6px;font-size:14px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.steps .card:before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--dark);color:#fff;font-weight:700;margin-bottom:10px}
+.form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.form label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.form input,.form select,.form textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;background:#fff;width:100%}
+.full{grid-column:1/-1}.form button{background:var(--accent);color:#fff;border:0;padding:13px;border-radius:6px;font-weight:700;font-size:16px;cursor:pointer}
+.ok{display:none;background:#e8f6ec;color:#1c6b33;padding:12px;border-radius:6px}
+.badge{display:inline-block;background:#fdf0e2;color:#9a5208;font-size:12px;font-weight:700;padding:3px 8px;border-radius:10px;margin-bottom:8px}
+footer{background:var(--dark);color:#c5ccd2;font-size:14px}footer .in{max-width:1100px;margin:0 auto;padding:28px 16px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+@media(max-width:640px){.form{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}.stats b{font-size:20px}.nav a.btn{font-size:13px;padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="pv">Preview voor Hilster Betonwerken B.V. · eerste versie · teksten en foto's worden nog aangevuld</div>
+<header><div class="nav"><div class="logo">HILSTER <span>BETONWERKEN</span></div><a class="btn" href="#aanvraag">Project aanvragen</a></div></header>
+
+<div class="hero"><div class="in">
+<div class="tag">Betonwerken & GWW · regio Oss en omgeving</div>
+<h1>Betonwerk dat in één keer goed staat.</h1>
+<p>Van fundering en keerwand tot complete GWW-projecten. Met de ervaring van 19 jaar Hilster GWW Werken en een vaste ploeg die weet wat ze doet.</p>
+<div class="cta"><a class="p" href="#aanvraag">Stuur je tekening of project</a><a class="s" href="#diensten">Bekijk onze diensten</a></div>
+<div class="stats"><div><b>19+</b><small>jaar ervaring</small></div><div><b>B2B</b><small>aannemers & opdrachtgevers</small></div><div><b>1</b><small>vast aanspreekpunt</small></div></div>
+</div></div>
+
+<section id="diensten">
+<h2>Wat we doen</h2>
+<p class="sub">Eén partij voor het betonwerk op uw project, van bekisting en wapening tot storten en afwerken.</p>
+<div class="grid">
+<div class="card"><div class="ic">F</div><h3>Funderingen</h3><p>Stroken, poeren en plaatfunderingen voor woningbouw, utiliteit en bijgebouwen.</p></div>
+<div class="card"><div class="ic">V</div><h3>Vloeren</h3><p>Betonvloeren op zand of op palen, gevlinderd of strak afgewerkt, binnen en buiten.</p></div>
+<div class="card"><div class="ic">K</div><h3>Keerwanden & wanden</h3><p>In het werk gestorte wanden en keerwanden, inclusief bekisting en wapening.</p></div>
+<div class="card"><div class="ic">G</div><h3>GWW & infra</h3><p>Grond-, weg- en waterbouw: putten, poeren, opstelplaatsen en kunstwerken.</p></div>
+</div>
+</section>
+
+<section style="padding-top:0">
+<h2>Projecten</h2>
+<p class="sub">Hier komen de foto's van jullie opleveringen, per type project.</p>
+<div class="grid">
+<div class="proj"><span>Fundering nieuwbouw</span></div>
+<div class="proj"><span>Bedrijfsvloer</span></div>
+<div class="proj"><span>Keerwand</span></div>
+<div class="proj"><span>GWW-project</span></div>
+</div>
+</section>
+
+<section style="padding-top:0">
+<h2>Zo werken we</h2>
+<p class="sub">Duidelijke afspraken vooraf, zodat u weet waar u aan toe bent.</p>
+<div class="steps">
+<div class="card"><h3>Tekening of vraag</h3><p>U stuurt tekening, m³ en gewenste planning via het formulier.</p></div>
+<div class="card"><h3>Calculatie</h3><p>Wij rekenen het door en komen met een heldere prijs.</p></div>
+<div class="card"><h3>Uitvoering</h3><p>Bekisting, wapening en storten door onze eigen ploeg.</p></div>
+<div class="card"><h3>Oplevering</h3><p>Netjes afgewerkt en op tijd klaar voor de volgende stap.</p></div>
+</div>
+</section>
+
+<section id="aanvraag" style="padding-top:0">
+<span class="badge">Optie Compleet</span>
+<h2>Project aanvragen</h2>
+<p class="sub">Stuur uw tekening en de belangrijkste gegevens mee. Dan kunnen we direct calculeren.</p>
+<form class="form" onsubmit="event.preventDefault();document.getElementById('ok').style.display='block';this.querySelector('button').disabled=true;">
+<label>Naam / bedrijf<input required placeholder="Bijv. Bouwbedrijf Jansen"></label>
+<label>Telefoon of e-mail<input required placeholder="06 ... of naam@bedrijf.nl"></label>
+<label>Type werk<select><option>Fundering</option><option>Vloer</option><option>Keerwand / wand</option><option>GWW / infra</option><option>Anders</option></select></label>
+<label>Geschatte hoeveelheid (m³)<input type="number" min="0" placeholder="Bijv. 45"></label>
+<label>Locatie (plaats)<input placeholder="Bijv. Oss"></label>
+<label>Gewenste start<input type="month"></label>
+<label class="full">Tekening of foto's<input type="file" multiple></label>
+<label class="full">Toelichting<textarea rows="3" placeholder="Bijzonderheden, bereikbaarheid, afwerking..."></textarea></label>
+<button class="full" type="submit">Aanvraag versturen</button>
+<div id="ok" class="ok full">Dit is een preview: in de echte versie komt deze aanvraag direct bij Hilster Betonwerken binnen.</div>
+</form>
+</section>
+
+<footer><div class="in"><div><b style="color:#fff">Hilster Betonwerken B.V.</b><br>Betonwerken & GWW · regio Oss</div><div>Contactgegevens volgen in de definitieve versie</div></div></footer>
+</body>
+</html>

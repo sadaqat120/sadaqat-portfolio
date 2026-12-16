@@ -6,109 +6,169 @@
 <title>Hilster Betonwerken B.V. | Betonwerken & GWW in regio Oss</title>
 <meta name="robots" content="noindex">
 <style>
-:root{--ink:#1c2126;--muted:#5d6670;--line:#dfe3e7;--bg:#f6f7f8;--card:#fff;--accent:#e07b12;--dark:#22282e}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
-a{color:inherit}
-.pv{background:#fff4e5;color:#7a4300;font-size:13px;text-align:center;padding:8px 16px;border-bottom:1px solid #f1d3a8}
-header{background:var(--dark);color:#fff;position:sticky;top:0;z-index:5}
-.nav{max-width:1100px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-weight:800;letter-spacing:.5px;font-size:19px}.logo span{color:var(--accent)}
-.nav a.btn{background:var(--accent);color:#fff;text-decoration:none;padding:9px 14px;border-radius:6px;font-weight:600;font-size:14px;white-space:nowrap}
-.hero{background:linear-gradient(135deg,#2b3239 0%,#3d454d 60%,#4a535c 100%);color:#fff;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 80px),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 80px)}
-.hero .in{max-width:1100px;margin:0 auto;padding:64px 16px 56px;position:relative;z-index:1}
-.tag{display:inline-block;border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 12px;font-size:13px;margin-bottom:14px}
-h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:0 0 14px;max-width:760px;text-wrap:balance}
-.hero p{font-size:18px;color:#d7dce1;max-width:640px;margin:0 0 24px}
-.cta{display:flex;gap:10px;flex-wrap:wrap}.cta a{padding:12px 18px;border-radius:6px;font-weight:600;text-decoration:none}
-.cta .p{background:var(--accent);color:#fff}.cta .s{border:1px solid rgba(255,255,255,.4);color:#fff}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px;max-width:620px}
-.stats div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:12px}
-.stats b{display:block;font-size:24px;color:#fff}.stats small{color:#c5ccd2}
-section{max-width:1100px;margin:0 auto;padding:56px 16px}
-h2{font-size:clamp(22px,3.2vw,30px);margin:0 0 8px}.sub{color:var(--muted);margin:0 0 28px;max-width:640px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
-.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:15px}
-.ic{width:38px;height:38px;border-radius:8px;background:#fdf0e2;color:var(--accent);display:grid;place-items:center;font-weight:800;margin-bottom:12px}
-.proj{aspect-ratio:4/3;border-radius:10px;background:linear-gradient(135deg,#cfd5da,#aeb6bd);display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:600;position:relative;overflow:hidden}
-.proj:before{content:"Foto volgt";position:absolute;top:10px;right:10px;font-size:11px;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:10px}
-.proj span{background:rgba(28,33,38,.7);padding:6px 10px;border-radius:6px;font-size:14px}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.steps .card:before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--dark);color:#fff;font-weight:700;margin-bottom:10px}
-.form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;gap:14px;grid-template-columns:1fr 1fr}
-.form label{display:grid;gap:6px;font-size:14px;font-weight:600}
-.form input,.form select,.form textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;background:#fff;width:100%}
-.full{grid-column:1/-1}.form button{background:var(--accent);color:#fff;border:0;padding:13px;border-radius:6px;font-weight:700;font-size:16px;cursor:pointer}
-.ok{display:none;background:#e8f6ec;color:#1c6b33;padding:12px;border-radius:6px}
-.badge{display:inline-block;background:#fdf0e2;color:#9a5208;font-size:12px;font-weight:700;padding:3px 8px;border-radius:10px;margin-bottom:8px}
-footer{background:var(--dark);color:#c5ccd2;font-size:14px}footer .in{max-width:1100px;margin:0 auto;padding:28px 16px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
-@media(max-width:640px){.form{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}.stats b{font-size:20px}.nav a.btn{font-size:13px;padding:8px 10px}}
+:root{--g9:#0b2e22;--g8:#0f3d2e;--g7:#14523d;--g5:#1f7a58;--g3:#4fc08d;--g1:#e6f5ee;--ink:#10221b;--muted:#55665e;--line:#dbe7e1;--bg:#f7faf8;--warm:#f2b134}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.pv{background:var(--g1);color:var(--g7);font-size:13px;text-align:center;padding:8px 16px;font-weight:600}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1160px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px;line-height:1.05}
+.mark{width:40px;height:40px;border-radius:10px;background:linear-gradient(145deg,var(--g5),var(--g9));display:grid;place-items:center;color:#fff;font-size:20px;box-shadow:0 6px 14px rgba(15,61,46,.35)}
+.logo small{display:block;font-weight:600;font-size:11px;letter-spacing:2px;color:var(--g5)}
+.menu{display:flex;gap:22px;font-weight:600;font-size:15px;color:var(--muted)}.menu a:hover{color:var(--g7)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--g7);color:#fff;padding:11px 18px;border-radius:999px;font-weight:700;font-size:15px;box-shadow:0 8px 18px rgba(20,82,61,.28);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn.alt{background:#fff;color:var(--g8);box-shadow:none;border:2px solid #fff}
+.btn.ghost{background:transparent;border:2px solid rgba(255,255,255,.6);box-shadow:none}
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#2a8d66 0,transparent 60%),linear-gradient(160deg,var(--g8) 0%,var(--g9) 70%);color:#fff;overflow:hidden;position:relative}
+.hero .in{max-width:1160px;margin:0 auto;padding:64px 16px 90px;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--g3);box-shadow:0 0 0 4px rgba(79,192,141,.25)}
+h1{font-size:clamp(32px,5.4vw,58px);line-height:1.05;margin:18px 0 16px;letter-spacing:-1px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--g3)}
+.hero p{font-size:18px;color:#cfe3da;max-width:560px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}.stats b{display:block;font-size:30px;line-height:1}.stats span{font-size:13px;color:#a9c9bb}
+.scene{position:relative;height:380px;perspective:900px}
+.iso{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-40deg);transform-style:preserve-3d}
+.bx{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}.blkx{position:absolute;transform-style:preserve-3d;animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}
+.blk .t,.blk .l,.blk .r{position:absolute}
+.blk .t{inset:0;background:linear-gradient(135deg,#e9eeeb,#c9d3ce);transform:translateZ(var(--h))}
+.blk .l{left:0;bottom:0;width:100%;height:var(--h);background:linear-gradient(#b7c2bc,#98a59e);transform-origin:bottom;transform:rotateX(-90deg) translateY(calc(var(--h)*-1));top:auto}
+.blk .r{right:0;top:0;width:var(--h);height:100%;background:linear-gradient(90deg,#a9b5ae,#8a978f);transform-origin:right;transform:rotateY(90deg) translateX(var(--h))}
+.blk.green .t{background:linear-gradient(135deg,#5fd39f,#2a9a6d)}.blk.green .l{background:linear-gradient(#24865d,#1b6b4a)}.blk.green .r{background:linear-gradient(90deg,#1f7a56,#15583e)}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}.scene svg{filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+.wave{display:block;width:100%;height:70px;margin-top:-1px}
+section{max-width:1160px;margin:0 auto;padding:72px 16px}
+.kick{color:var(--g5);font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+h2{font-size:clamp(26px,3.6vw,40px);line-height:1.15;margin:8px 0 10px;letter-spacing:-.5px;text-wrap:balance}
+.sub{color:var(--muted);max-width:620px;margin:0 0 34px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 10px 30px rgba(16,34,27,.06);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(16,34,27,.12)}
+.card h3{margin:14px 0 6px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:15px}
+.ic{width:52px;height:52px;border-radius:14px;background:linear-gradient(145deg,var(--g1),#cdeedd);display:grid;place-items:center}
+.ic svg{width:28px;height:28px;stroke:var(--g7);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.band{background:linear-gradient(135deg,var(--g7),var(--g8));color:#fff;border-radius:26px;padding:40px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+.band b{font-size:20px;display:block;margin-bottom:4px}.band p{margin:0;color:#cfe3da;font-size:15px}
+.num{width:36px;height:36px;border-radius:50%;background:var(--g3);color:var(--g9);display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+.proj{border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(16,34,27,.06)}
+.ph{aspect-ratio:4/3;background:linear-gradient(135deg,#d9e2dd,#b9c6bf);position:relative;display:grid;place-items:center;color:#6f8178;font-weight:700}
+.ph:after{content:"Uw foto";position:absolute;top:12px;left:12px;background:rgba(255,255,255,.85);color:var(--g7);font-size:12px;padding:4px 10px;border-radius:999px}
+.ph svg{width:70px;opacity:.55}
+.proj div.c{padding:16px 18px}.proj b{display:block}.proj span{color:var(--muted);font-size:14px}
+.formwrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start}
+.aside{background:var(--g9);color:#fff;border-radius:22px;padding:28px}
+.aside li{margin:10px 0;color:#cfe3da}.aside ul{padding-left:18px}
+form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px;box-shadow:0 14px 40px rgba(16,34,27,.08)}
+label{display:grid;gap:6px;font-size:14px;font-weight:700;color:var(--g8)}
+input,select,textarea{font:inherit;font-weight:400;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g5);background:#fff}
+.full{grid-column:1/-1}
+form button{border:0;cursor:pointer;justify-content:center;font-size:16px;padding:14px}
+.ok{display:none;background:var(--g1);color:var(--g7);padding:12px 14px;border-radius:12px;font-weight:600}
+.tag2{display:inline-block;background:var(--warm);color:#4a3300;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px}
+footer{background:var(--g9);color:#a9c9bb;margin-top:40px}
+footer .in{max-width:1160px;margin:0 auto;padding:36px 16px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;font-size:14px}
+footer b{color:#fff}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.on{opacity:1;transform:none}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr;padding-bottom:40px}.scene{height:260px}.menu{display:none}.formwrap{grid-template-columns:1fr}}
+@media(max-width:560px){form{grid-template-columns:1fr}.nav .btn{padding:9px 13px;font-size:13px}.scene{height:220px}}
 </style>
 </head>
 <body>
-<div class="pv">Preview voor Hilster Betonwerken B.V. · eerste versie · teksten en foto's worden nog aangevuld</div>
-<header><div class="nav"><div class="logo">HILSTER <span>BETONWERKEN</span></div><a class="btn" href="#aanvraag">Project aanvragen</a></div></header>
+<div class="pv">Preview voor Hilster Betonwerken B.V. · eerste versie · jullie eigen foto's en teksten komen erin</div>
+<header><div class="nav">
+<a class="logo" href="#"><span class="mark">H</span><span>HILSTER<small>BETONWERKEN B.V.</small></span></a>
+<nav class="menu"><a href="#diensten">Diensten</a><a href="#werkwijze">Werkwijze</a><a href="#projecten">Projecten</a><a href="#aanvraag">Contact</a></nav>
+<a class="btn" href="#aanvraag">Project aanvragen</a>
+</div></header>
 
 <div class="hero"><div class="in">
-<div class="tag">Betonwerken & GWW · regio Oss en omgeving</div>
-<h1>Betonwerk dat in één keer goed staat.</h1>
-<p>Van fundering en keerwand tot complete GWW-projecten. Met de ervaring van 19 jaar Hilster GWW Werken en een vaste ploeg die weet wat ze doet.</p>
-<div class="cta"><a class="p" href="#aanvraag">Stuur je tekening of project</a><a class="s" href="#diensten">Bekijk onze diensten</a></div>
-<div class="stats"><div><b>19+</b><small>jaar ervaring</small></div><div><b>B2B</b><small>aannemers & opdrachtgevers</small></div><div><b>1</b><small>vast aanspreekpunt</small></div></div>
-</div></div>
+<div>
+<span class="pill"><i></i>Betonwerken & GWW · regio Oss</span>
+<h1>Sterk beton.<br><em>Strak opgeleverd.</em></h1>
+<p>Van fundering en bedrijfsvloer tot keerwand en complete GWW-projecten. Gebouwd op 19 jaar ervaring van Hilster GWW Werken.</p>
+<div class="cta"><a class="btn alt" href="#aanvraag">Stuur uw tekening →</a><a class="btn ghost" href="#diensten">Onze diensten</a></div>
+<div class="stats"><div><b>19+</b><span>jaar ervaring</span></div><div><b>GWW</b><span>en betonwerken</span></div><div><b>1</b><span>vast aanspreekpunt</span></div></div>
+</div>
+<div class="scene" aria-hidden="true"><svg id="iso" viewBox="-260 -230 520 420" width="100%" height="100%"></svg></div>
+</div>
+<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 40 C 360 90 1080 -10 1440 40 L1440 70 L0 70 Z" fill="#f7faf8"/></svg>
+</div>
 
-<section id="diensten">
-<h2>Wat we doen</h2>
-<p class="sub">Eén partij voor het betonwerk op uw project, van bekisting en wapening tot storten en afwerken.</p>
+<section id="diensten" class="reveal">
+<div class="kick">Diensten</div>
+<h2>Eén partij voor al het betonwerk op uw project</h2>
+<p class="sub">Bekisting, wapening, storten en afwerken door één ploeg. Minder schakels, minder fouten.</p>
 <div class="grid">
-<div class="card"><div class="ic">F</div><h3>Funderingen</h3><p>Stroken, poeren en plaatfunderingen voor woningbouw, utiliteit en bijgebouwen.</p></div>
-<div class="card"><div class="ic">V</div><h3>Vloeren</h3><p>Betonvloeren op zand of op palen, gevlinderd of strak afgewerkt, binnen en buiten.</p></div>
-<div class="card"><div class="ic">K</div><h3>Keerwanden & wanden</h3><p>In het werk gestorte wanden en keerwanden, inclusief bekisting en wapening.</p></div>
-<div class="card"><div class="ic">G</div><h3>GWW & infra</h3><p>Grond-, weg- en waterbouw: putten, poeren, opstelplaatsen en kunstwerken.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V10h14v10M8 10V6h8v4"/></svg></div><h3>Funderingen</h3><p>Stroken, poeren en plaatfunderingen voor woningbouw, utiliteit en bijgebouwen.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 16l10 5 10-5-10-5-10 5z"/><path d="M2 12l10 5 10-5"/></svg></div><h3>Vloeren</h3><p>Betonvloeren op zand of palen, gevlinderd of strak afgewerkt, binnen en buiten.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V6l6-2v16M10 20h10V9l-10-3"/></svg></div><h3>Keerwanden & wanden</h3><p>In het werk gestorte wanden en keerwanden, inclusief bekisting en wapening.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 18h18M6 18l3-8h6l3 8M9 10V6h6v4"/></svg></div><h3>GWW & infra</h3><p>Grond-, weg- en waterbouw: putten, opstelplaatsen, fundaties en kunstwerken.</p></div>
 </div>
 </section>
 
-<section style="padding-top:0">
-<h2>Projecten</h2>
-<p class="sub">Hier komen de foto's van jullie opleveringen, per type project.</p>
+<section id="werkwijze" class="reveal" style="padding-top:0">
+<div class="band">
+<div><div class="num">1</div><b>Tekening & vraag</b><p>U stuurt tekening, m³ en planning mee via het formulier.</p></div>
+<div><div class="num">2</div><b>Heldere calculatie</b><p>Wij rekenen het door en komen met een duidelijke prijs.</p></div>
+<div><div class="num">3</div><b>Uitvoering</b><p>Eigen ploeg voor bekisting, wapening en storten.</p></div>
+<div><div class="num">4</div><b>Oplevering</b><p>Strak afgewerkt en klaar voor de volgende partij.</p></div>
+</div>
+</section>
+
+<section id="projecten" class="reveal" style="padding-top:0">
+<div class="kick">Projecten</div>
+<h2>Werk waar we trots op zijn</h2>
+<p class="sub">Hier komen jullie eigen opleveringen, per type project.</p>
 <div class="grid">
-<div class="proj"><span>Fundering nieuwbouw</span></div>
-<div class="proj"><span>Bedrijfsvloer</span></div>
-<div class="proj"><span>Keerwand</span></div>
-<div class="proj"><span>GWW-project</span></div>
+<div class="proj"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#14523d" stroke-width="1.5"><path d="M3 20h18M5 20V10h14v10"/></svg></div><div class="c"><b>Fundering nieuwbouw</b><span>Woningbouw · regio Oss</span></div></div>
+<div class="proj"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#14523d" stroke-width="1.5"><path d="M2 16l10 5 10-5-10-5-10 5z"/></svg></div><div class="c"><b>Bedrijfsvloer</b><span>Utiliteit</span></div></div>
+<div class="proj"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#14523d" stroke-width="1.5"><path d="M4 20V6l6-2v16"/></svg></div><div class="c"><b>Keerwand</b><span>In het werk gestort</span></div></div>
 </div>
 </section>
 
-<section style="padding-top:0">
-<h2>Zo werken we</h2>
-<p class="sub">Duidelijke afspraken vooraf, zodat u weet waar u aan toe bent.</p>
-<div class="steps">
-<div class="card"><h3>Tekening of vraag</h3><p>U stuurt tekening, m³ en gewenste planning via het formulier.</p></div>
-<div class="card"><h3>Calculatie</h3><p>Wij rekenen het door en komen met een heldere prijs.</p></div>
-<div class="card"><h3>Uitvoering</h3><p>Bekisting, wapening en storten door onze eigen ploeg.</p></div>
-<div class="card"><h3>Oplevering</h3><p>Netjes afgewerkt en op tijd klaar voor de volgende stap.</p></div>
+<section id="aanvraag" class="reveal" style="padding-top:0">
+<div class="formwrap">
+<div class="aside">
+<span class="tag2">Optie Compleet</span>
+<h2 style="color:#fff;margin-top:14px">Project aanvragen</h2>
+<p style="color:#cfe3da">Stuur uw tekening en de belangrijkste gegevens mee. Dan kunnen we direct calculeren.</p>
+<ul><li>Tekening, foto's of schets uploaden</li><li>Type werk en hoeveelheid in m³</li><li>Locatie en gewenste start</li><li>Alles komt op één plek binnen</li></ul>
 </div>
-</section>
-
-<section id="aanvraag" style="padding-top:0">
-<span class="badge">Optie Compleet</span>
-<h2>Project aanvragen</h2>
-<p class="sub">Stuur uw tekening en de belangrijkste gegevens mee. Dan kunnen we direct calculeren.</p>
-<form class="form" onsubmit="event.preventDefault();document.getElementById('ok').style.display='block';this.querySelector('button').disabled=true;">
+<form onsubmit="event.preventDefault();document.getElementById('ok').style.display='block';this.querySelector('button').disabled=true;">
 <label>Naam / bedrijf<input required placeholder="Bijv. Bouwbedrijf Jansen"></label>
 <label>Telefoon of e-mail<input required placeholder="06 ... of naam@bedrijf.nl"></label>
 <label>Type werk<select><option>Fundering</option><option>Vloer</option><option>Keerwand / wand</option><option>GWW / infra</option><option>Anders</option></select></label>
-<label>Geschatte hoeveelheid (m³)<input type="number" min="0" placeholder="Bijv. 45"></label>
-<label>Locatie (plaats)<input placeholder="Bijv. Oss"></label>
+<label>Hoeveelheid (m³)<input type="number" min="0" placeholder="Bijv. 45"></label>
+<label>Locatie<input placeholder="Bijv. Oss"></label>
 <label>Gewenste start<input type="month"></label>
 <label class="full">Tekening of foto's<input type="file" multiple></label>
 <label class="full">Toelichting<textarea rows="3" placeholder="Bijzonderheden, bereikbaarheid, afwerking..."></textarea></label>
-<button class="full" type="submit">Aanvraag versturen</button>
-<div id="ok" class="ok full">Dit is een preview: in de echte versie komt deze aanvraag direct bij Hilster Betonwerken binnen.</div>
+<button class="btn full" type="submit">Aanvraag versturen →</button>
+<div id="ok" class="ok full">Dit is een preview. In de echte versie komt deze aanvraag direct bij Hilster Betonwerken binnen.</div>
 </form>
+</div>
 </section>
 
-<footer><div class="in"><div><b style="color:#fff">Hilster Betonwerken B.V.</b><br>Betonwerken & GWW · regio Oss</div><div>Contactgegevens volgen in de definitieve versie</div></div></footer>
+<footer><div class="in"><div><b>Hilster Betonwerken B.V.</b><br>Betonwerken & GWW · regio Oss</div><div>Contactgegevens volgen in de definitieve versie</div></div></footer>
+
+<script>
+(function(){var svg=document.getElementById('iso'),c=0.866,S=34;
+function P(x,y,z){return [((x-y)*c*S).toFixed(1),((x+y)*0.5*S-z*S).toFixed(1)].join(',')}
+function box(x,y,w,d,h,top,left,right,delay){var g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','bx');g.style.animationDelay=delay+'s';
+var faces=[[[x,y+d,0],[x+w,y+d,0],[x+w,y+d,h],[x,y+d,h],left],[[x+w,y,0],[x+w,y+d,0],[x+w,y+d,h],[x+w,y,h],right],[[x,y,h],[x+w,y,h],[x+w,y+d,h],[x,y+d,h],top]];
+faces.forEach(function(f){var p=document.createElementNS('http://www.w3.org/2000/svg','polygon');p.setAttribute('points',f.slice(0,4).map(function(q){return P(q[0],q[1],q[2])}).join(' '));p.setAttribute('fill',f[4]);p.setAttribute('stroke','rgba(0,0,0,.08)');g.appendChild(p)});svg.appendChild(g)}
+var G=['#dfe6e2','#a9b6af','#c3cec8'],GR=['#5fd39f','#1e7a55','#2a9a6d'];
+box(-4,-4,9,8,0.5,'#e8eeea','#9fada6','#b9c5be',0);
+box(-3,-3,3,3,2.2,G[0],G[1],G[2],.15);
+box(1,-3,3,2,3.6,GR[0],GR[1],GR[2],.3);
+box(-3,1,2,2,1.4,G[0],G[1],G[2],.45);
+box(0,0,2,3,1.0,G[0],G[1],G[2],.6);
+box(3,0,1,3,4.6,GR[0],GR[1],GR[2],.75);
+document.documentElement.classList.add('js');setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('on')})},2500);var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});})();
+</script>
 </body>
 </html>

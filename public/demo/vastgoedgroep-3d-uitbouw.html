@@ -15,6 +15,9 @@ header{background:#fff;border-bottom:1px solid var(--line)}.hd{max-width:1280px;
 .wrap{max-width:1280px;margin:0 auto;padding:20px;display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
 .view{position:relative;background:linear-gradient(#cfe3f3,#eef4f8 60%);border-radius:18px;overflow:hidden;min-height:460px;border:1px solid var(--line)}
 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.vt{position:absolute;left:14px;top:12px;display:flex;background:#fff;border-radius:12px;padding:4px;box-shadow:0 6px 18px rgba(0,0,0,.1)}.vt button{border:0;background:transparent;padding:8px 12px;border-radius:9px;font-weight:800;cursor:pointer;font-family:inherit}.vt button.on{background:#14181d;color:#fff}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:6px}.chk label{display:flex;gap:8px;align-items:center;font-size:13.5px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer}.chk input{accent-color:var(--acc)}
+.modal{position:fixed;inset:0;background:rgba(10,12,15,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.modal.open{display:flex}.mbox{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:22px;max-height:92vh;overflow:auto}.mbox h2{margin:0 0 4px}.mbox table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}.mbox td{border-bottom:1px solid var(--line);padding:6px 0}.mbox td:last-child{text-align:right;font-weight:700}.x{float:right;border:0;background:#eee;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:16px}
 .hint{position:absolute;left:14px;bottom:12px;background:rgba(20,24,29,.75);color:#fff;font-size:12.5px;padding:6px 10px;border-radius:999px}
 .dims{position:absolute;right:14px;top:12px;background:#fff;border-radius:12px;padding:8px 12px;font-weight:800;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.1)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
@@ -37,29 +40,34 @@ form{display:none;margin-top:12px}form.open{display:block}form input,form textar
 <div class="pv">Testversie voor Vastgoed Groep BV · gemaakt door Sadaqat Rasool · voorbeeldprijzen, jullie eigen prijzen volgen</div>
 <header><div class="hd"><div class="lg">VASTGOED GROEP<small>UITBOUW-CONFIGURATOR</small></div><div class="tag">Ontwerp uw uitbouw in 3D · richtprijs direct · offerte in uw mail</div></div></header>
 <div class="wrap">
-<div class="view" id="view"><canvas id="c"></canvas><div class="dims" id="dims">4,0 × 3,0 m · 12 m²</div><div class="hint">Sleep om te draaien · scroll of knijp om te zoomen</div></div>
+<div class="view" id="view"><canvas id="c"></canvas><div class="dims" id="dims">4,0 × 3,0 m · 12 m²</div><div class="vt" id="vt"><button class="on" data-v="out">Buitenzijde</button><button data-v="in">Binnenzijde</button></div><div class="hint">Sleep om te draaien · scroll of knijp om te zoomen</div></div>
 <aside class="panel">
 <h1>Stel uw uitbouw samen</h1>
 <p class="sub">Pas de maten en opties aan en zie direct hoe het eruitziet en wat het ongeveer kost.</p>
 <div class="g"><b>Breedte <span id="vw">4,0 m</span></b><input id="w" type="range" min="2.5" max="8" step="0.1" value="4"></div>
 <div class="g"><b>Diepte <span id="vd">3,0 m</span></b><input id="d" type="range" min="1.5" max="6" step="0.1" value="3"></div>
-<div class="g"><b>Pui</b><div class="opts" id="pui"><button class="on" data-v="tudor">Tudor-pui (stalen look)</button><button data-v="schuif">Schuifpui</button><button data-v="open">Openslaande deuren</button></div></div>
+<div class="g"><b>Pui</b><div class="opts" id="pui"><button class="on" data-v="tudor">Tudor-pui (stalen look)</button><button data-v="schuif">Schuifpui</button><button data-v="open">Openslaande deuren</button><button data-v="harmonica">Harmonicadeur</button></div></div>
+<div class="g"><b>Kozijnmateriaal</b><div class="opts" id="mat"><button class="on" data-v="alu">Aluminium</button><button data-v="kunststof">Kunststof</button><button data-v="hout">Hout</button></div></div>
 <div class="g"><b>Lichtkoepel</b><div class="opts" id="koepel"><button data-v="0">Geen</button><button class="on" data-v="1">1 koepel</button><button data-v="2">2 koepels</button></div></div>
 <div class="g"><b>Gevel</b><div class="opts" id="gevel"><button class="on" data-v="steen">Baksteen</button><button data-v="stuc">Wit stucwerk</button><button data-v="hout">Houten gevel</button></div></div>
 <div class="g"><b>Kleur kozijnen</b><div class="opts" id="kleur"><button class="sw on" data-v="#1d1f22" style="background:#1d1f22" aria-label="Zwart"></button><button class="sw" data-v="#3a3f45" style="background:#3a3f45" aria-label="Antraciet"></button><button class="sw" data-v="#f4f4f1" style="background:#f4f4f1" aria-label="Wit"></button></div></div>
+<div class="g"><b>Opties</b><div class="chk" id="optx"><label><input type="checkbox" value="vvw">Vloerverwarming</label><label><input type="checkbox" value="led">LED-spots in plafond</label><label><input type="checkbox" value="stuc">Stucwerk binnen</label><label><input type="checkbox" value="sloop">Sloop &amp; afvoer achtergevel</label><label><input type="checkbox" value="overstek">LED in overstek</label><label><input type="checkbox" value="kraan">Buitenkraan + stopcontact</label></div></div>
 <div class="price"><div>Richtprijs</div><div class="p" id="pr">–</div><small>Indicatie incl. btw, op basis van voorbeeldprijzen. De definitieve offerte volgt na inmeten.</small><dl id="spec"></dl></div>
-<button class="btn" id="go">Ontvang deze offerte in uw mail →</button>
-<form id="f" novalidate><input id="nm" placeholder="Naam" required><input id="ml" type="email" placeholder="E-mailadres" required><input id="tl" type="tel" placeholder="Telefoonnummer"><input id="pc" placeholder="Postcode + huisnummer"><textarea id="op" rows="2" placeholder="Opmerkingen (bijv. fundering, vergunning)"></textarea><button class="btn" type="submit">Verstuur aanvraag</button><div id="ok">Dank u! In deze testversie wordt niets verstuurd. In de echte versie krijgt de klant binnen 5 minuten de offerte in zijn mail en komt de aanvraag compleet (met dit ontwerp) bij Vastgoed Groep binnen, ook in het CRM.</div></form>
+<button class="btn" id="go">Opslaan &amp; offerte ontvangen →</button>
+
 </aside>
 </div>
+<div class="modal" id="mo"><div class="mbox"><button class="x" id="mx" aria-label="Sluiten">×</button><h2>Bijna klaar!</h2><p class="sub">Uw ontwerp is opgeslagen. Vul uw gegevens in en ontvang de offerte direct in uw mail.</p><img id="snap" alt="Uw ontwerp" style="width:100%;border-radius:12px;margin:6px 0;background:#cfe3f3"><table id="sumt"></table><form id="f" novalidate style="display:block"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input id="nm" placeholder="Voornaam" required><input id="an" placeholder="Achternaam"></div><input id="ml" type="email" placeholder="E-mailadres" required><input id="tl" type="tel" placeholder="Telefoonnummer"><input id="st" placeholder="Straat + huisnummer"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input id="pc" placeholder="Postcode"><input id="pl" placeholder="Plaats"></div><label style="display:flex;gap:8px;font-size:13px;margin-top:8px"><input type="checkbox" id="pv" style="width:auto" required> Ik ga akkoord met de privacyverklaring</label><textarea id="op" rows="2" placeholder="Opmerkingen (bijv. fundering, vergunning)"></textarea><button class="btn" type="submit">Verstuur aanvraag</button><div id="ok">Dank u! In deze testversie wordt niets verstuurd. In de echte versie krijgt de klant binnen 5 minuten de offerte in zijn mail en komt de aanvraag compleet (met dit ontwerp) bij Vastgoed Groep binnen, ook in het CRM.</div></form></div></div>
 <script type="module">
 import * as T from './three.module.min.js';
 const cv=document.getElementById('c'),view=document.getElementById('view');
-const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;
+const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;
 const S=new T.Scene();const C=new T.PerspectiveCamera(40,1,.1,200);
 S.add(new T.HemisphereLight(0xffffff,0x8aa06a,.9));const sun=new T.DirectionalLight(0xffffff,1.2);sun.position.set(-12,18,14);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15});S.add(sun);
 const M=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));
 const ground=new T.Mesh(new T.PlaneGeometry(60,60),M(0x7fae5a));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;S.add(ground);
+const garden=new T.Group();S.add(garden);for(let x=-7;x<=7;x+=1.1){const pst=new T.Mesh(new T.BoxGeometry(.08,1.8,.08),M(0x2b2b2b));pst.position.set(x,.9,11);garden.add(pst)}const fence=new T.Mesh(new T.BoxGeometry(14,1.7,.05),M(0xb08a5a));fence.position.set(0,.9,11.05);garden.add(fence);for(const z of [4,8]){const f2=new T.Mesh(new T.BoxGeometry(.05,1.7,7),M(0xb08a5a));f2.position.set(7,.9,z-.5);garden.add(f2);const f3=f2.clone();f3.position.x=-7;garden.add(f3)}
+const tr=new T.Mesh(new T.CylinderGeometry(.15,.2,2.2,10),M(0x6b4a2f));tr.position.set(6,1.1,10.2);garden.add(tr);const cr=new T.Mesh(new T.SphereGeometry(1.4,16,12),M(0x4f8a3c));cr.position.set(6,3,10.2);garden.add(cr);
 const terrace=new T.Mesh(new T.BoxGeometry(14,.06,10),M(0xc9c3b8));terrace.position.set(0,.03,4);terrace.receiveShadow=true;S.add(terrace);
 function brickTex(base,joint,w=256,h=128,bw=32,bh=12){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=joint;x.fillRect(0,0,w,h);for(let r=0;r*bh<h;r++){for(let k=-1;k*bw<w;k++){const o=r%2?bw/2:0;const v=Math.random()*18-9;x.fillStyle=shade(base,v);x.fillRect(k*bw+o+1,r*bh+1,bw-2,bh-2)}}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;return t}
 function woodTex(){const c=document.createElement('canvas');c.width=256;c.height=256;const x=c.getContext('2d');for(let i=0;i<16;i++){x.fillStyle=shade('#8a5a34',Math.random()*24-12);x.fillRect(i*16,0,15,256);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(i*16+15,0,1,256)}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;return t}
@@ -75,7 +83,7 @@ const win=(x,y,z,w,h)=>{const g=new T.Mesh(new T.BoxGeometry(w,h,.1),M(0x9fc3d9,
 win(-2.6,4.4,.02,1.6,1.3);win(2.6,4.4,.02,1.6,1.3);
 // extension group
 const ext=new T.Group();S.add(ext);
-const st={w:4,d:3,pui:'tudor',k:1,gevel:'steen',kleur:'#1d1f22'};
+const st={w:4,d:3,pui:'tudor',k:1,gevel:'steen',kleur:'#1d1f22',mat:'alu',ox:[]};
 function clear(g){while(g.children.length){const o=g.children.pop();o.geometry&&o.geometry.dispose()}}
 function build(){clear(ext);const W=st.w,D=st.d,H=3.1,t=.3,fc=new T.Color(st.kleur);
 let wallM;if(st.gevel=='steen'){const tx=texBrick.clone();tx.needsUpdate=true;tx.repeat.set(D/1.2,H/1.2);wallM=M(0xffffff,{map:tx})}else if(st.gevel=='stuc'){wallM=M(0xf1efe9)}else{const tx=texWood.clone();tx.needsUpdate=true;tx.repeat.set(D/1.6,1);wallM=M(0xffffff,{map:tx})}
@@ -88,25 +96,34 @@ const glass=new T.Mesh(new T.BoxGeometry(iw,top,.03),gl);glass.position.set(0,to
 bar(0,top,iw,.1);bar(0,.05,iw,.1);bar(-iw/2+.05,top/2,.1,top);bar(iw/2-.05,top/2,.1,top);
 if(st.pui=='tudor'){const n=Math.max(3,Math.round(iw/0.9));for(let i=1;i<n;i++)bar(-iw/2+i*iw/n,top/2,.06,top);for(const y of[.9,1.8,2.45])bar(0,y,iw,.05)}
 else if(st.pui=='schuif'){bar(0,top/2,.12,top);bar(-iw/4,top/2,.05,top)}
+else if(st.pui=='harmonica'){const n=Math.max(4,Math.round(iw/0.8));for(let i=1;i<n;i++)bar(-iw/2+i*iw/n,top/2,.07,top)}
 else{const dw=Math.min(1.8,iw*.45);bar(-dw/2,top/2,.1,top);bar(dw/2,top/2,.1,top);bar(0,top/2,.08,top);bar(-dw/2-(iw/2-dw/2)/2,top*.62,iw/2-dw/2,.06);bar(dw/2+(iw/2-dw/2)/2,top*.62,iw/2-dw/2,.06);const h1=new T.Mesh(new T.BoxGeometry(.04,.3,.06),M(0xc9a646,{metalness:.8}));h1.position.set(-.12,1.05,z+.06);ext.add(h1);const h2=h1.clone();h2.position.x=.12;ext.add(h2)}
+const wm=M(0xf2f0ec);const cl=new T.Mesh(new T.PlaneGeometry(W-2*t,D),M(0xf4f2ee,{emissive:0x8a8884}));cl.rotation.x=Math.PI/2;cl.position.set(0,H-.01,D/2);ext.add(cl);for(const sx of[-1,1]){const iw2=new T.Mesh(new T.PlaneGeometry(D,H),wm);iw2.rotation.y=sx*-Math.PI/2;iw2.position.set(sx*(W/2-t-.001),H/2,D/2);ext.add(iw2)}
+const rug=new T.Mesh(new T.BoxGeometry(2,.01,1.4),M(0xd9cbb5));rug.position.set(-W/6,.06,1.2);ext.add(rug);const plant=new T.Mesh(new T.CylinderGeometry(.18,.14,.4,12),M(0xeeeeee));plant.position.set(W/2-t-.4,.2,D-.5);ext.add(plant);const leaf=new T.Mesh(new T.SphereGeometry(.35,12,10),M(0x4f8a3c));leaf.position.set(W/2-t-.4,.7,D-.5);ext.add(leaf);
+const fl=new T.Mesh(new T.BoxGeometry(W-2*t,.05,D),M(st.ox.includes('vvw')?0xb89a74:0xc9b79c));fl.position.set(0,.03,D/2);ext.add(fl);
+const sofa=new T.Mesh(new T.BoxGeometry(Math.min(2.4,W*.45),.45,.9),M(0x5c6670));sofa.position.set(-W/2+t+Math.min(2.4,W*.45)/2+.2,.23,.6);ext.add(sofa);const tb=new T.Mesh(new T.BoxGeometry(1.4,.05,.8),M(0x8a6a4a));tb.position.set(W/4,.75,D*.55);ext.add(tb);for(const lx of[-.6,.6])for(const lz of[-.3,.3]){const l=new T.Mesh(new T.BoxGeometry(.05,.75,.05),M(0x333333));l.position.set(W/4+lx,.37,D*.55+lz);ext.add(l)}
+if(st.ox.includes('led')){for(let a=-1;a<=1;a+=2)for(let b2=1;b2<=2;b2++){const sp=new T.Mesh(new T.CylinderGeometry(.08,.08,.03,12),M(0xfff6d0,{emissive:0xfff0b0,emissiveIntensity:1}));sp.position.set(a*W/4,H-.02,b2*D/3);ext.add(sp)}}
+if(st.ox.includes('overstek')){const ls=new T.Mesh(new T.BoxGeometry(W,.03,.05),M(0xfff6d0,{emissive:0xffe9a0,emissiveIntensity:1.2}));ls.position.set(0,H-.05,D+.12);ext.add(ls)}
 for(let i=0;i<st.k;i++){const kx=st.k==1?0:(i?W/4:-W/4);const b=new T.Mesh(new T.BoxGeometry(1,.18,1),M(0xf3f3f0));b.position.set(kx,H+.36,D/2);ext.add(b);const d=new T.Mesh(new T.SphereGeometry(.55,24,12,0,Math.PI*2,0,Math.PI/2),M(0xd9ecf6,{transparent:true,opacity:.75,roughness:.1}));d.scale.set(1,.45,1);d.position.set(kx,H+.45,D/2);ext.add(d)}
 upd()}
 // pricing (example)
-const P={m2:1950,pui:{tudor:6500,schuif:4500,open:3800},koepel:1250,gevel:{steen:0,stuc:-1500,hout:900},basis:6000};
+const P={m2:1950,pui:{tudor:6500,schuif:4500,open:3800,harmonica:5900},mat:{alu:1,kunststof:.85,hout:1.1},koepel:1250,gevel:{steen:0,stuc:-1500,hout:900},basis:6000,ox:{vvw:85,led:65,stuc:45,sloop:2200,overstek:650,kraan:450}};
+const oxn={vvw:'Vloerverwarming',led:'LED-spots',stuc:'Stucwerk binnen',sloop:'Sloop & afvoer',overstek:'LED in overstek',kraan:'Buitenkraan + stopcontact'};const matn={alu:'Aluminium',kunststof:'Kunststof',hout:'Hout'};
 const eur=n=>'€ '+(Math.round(n/50)*50).toLocaleString('nl-NL');
-const names={tudor:'Tudor-pui',schuif:'Schuifpui',open:'Openslaande deuren',steen:'Baksteen',stuc:'Wit stucwerk',hout:'Houten gevel'};
-function upd(){const a=st.w*st.d,tot=P.basis+a*P.m2+P.pui[st.pui]+st.k*P.koepel+P.gevel[st.gevel];
+const names={tudor:'Tudor-pui',schuif:'Schuifpui',open:'Openslaande deuren',harmonica:'Harmonicadeur',steen:'Baksteen',stuc:'Wit stucwerk',hout:'Houten gevel'};
+function oxp(k,a){return ['vvw','led','stuc'].includes(k)?P.ox[k]*a:P.ox[k]}
+function upd(){const a=st.w*st.d;let tot=P.basis+a*P.m2+P.pui[st.pui]*P.mat[st.mat]+st.k*P.koepel+P.gevel[st.gevel];st.ox.forEach(k=>tot+=oxp(k,a));window._tot=tot;
 document.getElementById('vw').textContent=st.w.toFixed(1).replace('.',',')+' m';document.getElementById('vd').textContent=st.d.toFixed(1).replace('.',',')+' m';
 document.getElementById('dims').textContent=st.w.toFixed(1).replace('.',',')+' × '+st.d.toFixed(1).replace('.',',')+' m · '+a.toFixed(1).replace('.',',')+' m²';
 document.getElementById('pr').textContent=eur(tot*0.95)+' – '+eur(tot*1.08);
-const rows=[['Oppervlak',a.toFixed(1).replace('.',',')+' m²'],['Pui',names[st.pui]],['Lichtkoepels',st.k],['Gevel',names[st.gevel]]];
+const rows=[['Afmeting',st.w.toFixed(1).replace('.',',')+' × '+st.d.toFixed(1).replace('.',',')+' m ('+a.toFixed(1).replace('.',',')+' m²)'],['Pui',names[st.pui]+' · '+matn[st.mat]],['Lichtkoepels',st.k],['Gevel',names[st.gevel]]].concat(st.ox.map(k=>[oxn[k],'✓']));window._rows=rows;
 document.getElementById('spec').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}
 // controls
-let th=-0.75,ph=1.12,rad=27,drag=null;
-function cam(){const tx=0,ty=2.4,tz=-1;C.position.set(tx+rad*Math.sin(ph)*Math.sin(th),ty+rad*Math.cos(ph),tz+rad*Math.sin(ph)*Math.cos(th));C.lookAt(tx,ty,tz)}
+let th=-0.75,ph=1.18,rad=17,drag=null,inside=false;
+function cam(){if(inside){const D=st.d;C.fov=68;C.updateProjectionMatrix();C.position.set(0,1.5,-2.6);C.lookAt(Math.sin(th)*4,1.25,D+3);return}if(C.fov!==40){C.fov=40;C.updateProjectionMatrix()}const tx=0,ty=1.8,tz=st.d/2;C.position.set(tx+rad*Math.sin(ph)*Math.sin(th),ty+rad*Math.cos(ph),tz+rad*Math.sin(ph)*Math.cos(th));C.lookAt(tx,ty,tz)}
 th=0.7;cam();
 cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
-cv.addEventListener('pointermove',e=>{if(!drag)return;th-=(e.clientX-drag[0])*.008;ph=Math.min(1.45,Math.max(.35,ph-(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];cam()});
+cv.addEventListener('pointermove',e=>{if(!drag)return;th-=(e.clientX-drag[0])*.008;if(inside){th=Math.max(-1.2,Math.min(1.2,th));drag=[e.clientX,e.clientY];cam();return}ph=Math.min(1.45,Math.max(.35,ph-(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];cam()});
 cv.addEventListener('pointerup',()=>{drag=null;cv.style.cursor='grab'});
 cv.addEventListener('wheel',e=>{e.preventDefault();rad=Math.min(40,Math.max(10,rad+e.deltaY*.02));cam()},{passive:false});
 let pd=0;cv.addEventListener('touchmove',e=>{if(e.touches.length==2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pd)rad=Math.min(40,Math.max(10,rad-(d-pd)*.05));pd=d;cam()}},{passive:true});cv.addEventListener('touchend',()=>pd=0);
@@ -117,9 +134,11 @@ let auto=true;cv.addEventListener('pointerdown',()=>auto=false,{once:true});
 // UI
 document.getElementById('w').oninput=e=>{st.w=+e.target.value;build()};document.getElementById('d').oninput=e=>{st.d=+e.target.value;build()};
 function grp(id,key,num){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[key]=num?+b.dataset.v:b.dataset.v;build()})}
-grp('pui','pui');grp('koepel','k',1);grp('gevel','gevel');grp('kleur','kleur');
-document.getElementById('go').onclick=()=>{document.getElementById('f').classList.add('open');document.getElementById('nm').focus()};
-document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();if(!document.getElementById('nm').value||!document.getElementById('ml').value)return;document.getElementById('ok').style.display='block'});
+grp('pui','pui');grp('mat','mat');document.getElementById('optx').addEventListener('change',()=>{st.ox=[...document.querySelectorAll('#optx input:checked')].map(x=>x.value);build()});
+document.getElementById('vt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#vt button').forEach(x=>x.classList.remove('on'));b.classList.add('on');inside=b.dataset.v=='in';house.visible=!inside||true;roofIn(inside);th=inside?0:0.7;auto=!inside;cam()});
+function roofIn(v){ext.children.forEach(o=>{if(o.geometry&&o.geometry.parameters&&o.geometry.parameters.height===.25)o.visible=true})}grp('koepel','k',1);grp('gevel','gevel');grp('kleur','kleur');
+document.getElementById('go').onclick=()=>{try{const wasIn=inside,o=[th,ph,rad];inside=false;th=0.35;ph=1.25;rad=15;cam();R.render(S,C);document.getElementById('snap').src=cv.toDataURL('image/jpeg',.85);inside=wasIn;[th,ph,rad]=o;cam()}catch(e){};document.getElementById('sumt').innerHTML=window._rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')+`<tr><td>Richtprijs</td><td>${document.getElementById('pr').textContent}</td></tr>`;document.getElementById('mo').classList.add('open');document.getElementById('nm').focus()};document.getElementById('mx').onclick=()=>document.getElementById('mo').classList.remove('open');
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();if(!document.getElementById('nm').value||!document.getElementById('ml').value||!document.getElementById('pv').checked)return;document.getElementById('ok').style.display='block'});
 build();
 </script>
 </body>

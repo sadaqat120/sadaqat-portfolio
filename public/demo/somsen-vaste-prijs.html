@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaste-prijs-check · Somsen Bouwtechniek (testversie)</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--ink:#111;--mut:#5b6470;--bg:#f4f4f4;--card:#fff;--acc:#f6bb06;--acc2:#d99f00;--line:#e3e5e8;--ok:#1f8a4c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.pv{background:#111;color:#f6bb06;text-align:center;font-size:12.5px;padding:7px 12px;font-weight:600}
+header{background:#fff;border-bottom:1px solid var(--line)}header .in{max-width:760px;margin:auto;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.mk{width:38px;height:38px;border-radius:9px;background:#111;color:var(--acc);display:grid;place-items:center;font-weight:900}
+header b{display:block;font-size:16px}header small{color:var(--mut)}
+main{max-width:760px;margin:auto;padding:18px 16px 60px}
+h1{font-size:26px;margin:6px 0 4px;text-wrap:balance}.sub{color:var(--mut);margin:0 0 16px}
+.steps{display:flex;gap:6px;margin:0 0 14px}.steps i{flex:1;height:5px;border-radius:9px;background:var(--line)}.steps i.on{background:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.job{border:2px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;background:#fff;cursor:pointer;font:inherit}
+.job svg{width:40px;height:40px}.job b{display:block;margin-top:6px}.job span{font-size:12.5px;color:var(--mut)}
+.job.on{border-color:var(--acc);background:#fff8e1}
+.q{margin:14px 0}.q>b{display:block;margin-bottom:7px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}
+.opts button.on{border-color:#111;background:#111;color:#fff}
+.drop{border:2px dashed #c9ced4;border-radius:14px;padding:16px;text-align:center;color:var(--mut);cursor:pointer;display:block}
+.drop img{max-height:140px;border-radius:10px;display:block;margin:8px auto 0}
+.price{background:#111;color:#fff;border-radius:16px;padding:18px}
+.price .big{font-size:34px;font-weight:900;color:var(--acc)}.price small{color:#bbb}
+.price ul{margin:10px 0 0;padding-left:18px;color:#ddd}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.slots button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px;font:inherit;cursor:pointer;text-align:left}
+.slots button.on{border-color:var(--ok);background:#eaf7ef}
+label.f{display:block;margin:8px 0}label.f input{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font:700 16px/1 inherit;background:var(--acc);color:#111;cursor:pointer;margin-top:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.sec{background:#fff;border:1.5px solid var(--line)}
+.done{text-align:center}.done .ck{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;font-size:34px;display:grid;place-items:center;margin:4px auto 8px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:center;font-size:12.5px;margin-top:14px}
+.flow div{background:#f4f4f4;border-radius:10px;padding:8px;text-align:center}
+.note{font-size:12.5px;color:var(--mut)}
+[hidden]{display:none!important}
+@media(max-width:520px){.jobs{grid-template-columns:1fr}.job{display:flex;align-items:center;gap:12px;text-align:left}.job b{margin:0}h1{font-size:22px}.flow{grid-template-columns:1fr}.flow .ar{transform:rotate(90deg);justify-self:center}}
+</style></head><body>
+<div class="pv">Testversie voor Somsen Bouwtechniek · gemaakt door Sadaqat Rasool · voorbeeldprijzen</div>
+<header><div class="in"><div class="mk">S</div><div><b>Somsen Bouwtechniek</b><small>Vaste prijs in 1 minuut · Zutphen e.o.</small></div></div></header>
+<main>
+<h1>Wat kost uw klus? Direct een vaste prijs.</h1>
+<p class="sub">Kies de klus, beantwoord 3 korte vragen en stuur een foto mee. U ziet meteen de prijs en kiest zelf een moment.</p>
+<div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+
+<section id="s1" class="card">
+<b style="display:block;margin-bottom:10px">1. Welke klus?</b>
+<div class="jobs">
+<button class="job" data-j="groep"><svg viewBox="0 0 40 40"><rect x="7" y="5" width="26" height="30" rx="3" fill="#111"/><g fill="#f6bb06"><rect x="11" y="10" width="4" height="8"/><rect x="18" y="10" width="4" height="8"/><rect x="25" y="10" width="4" height="8"/><rect x="11" y="22" width="4" height="8"/><rect x="18" y="22" width="4" height="8"/></g></svg><div><b>Groepenkast vervangen</b><span>incl. aardlekschakelaars</span></div></button>
+<button class="job" data-j="laad"><svg viewBox="0 0 40 40"><rect x="11" y="4" width="18" height="30" rx="4" fill="#111"/><path d="M21 9l-6 11h5l-2 9 7-12h-5z" fill="#f6bb06"/><rect x="14" y="34" width="12" height="3" fill="#111"/></svg><div><b>Laadpaal plaatsen</b><span>thuis, 11 kW</span></div></button>
+<button class="job" data-j="cv"><svg viewBox="0 0 40 40"><rect x="9" y="4" width="22" height="30" rx="3" fill="#111"/><circle cx="20" cy="15" r="5" fill="#f6bb06"/><path d="M14 38v-4M20 38v-4M26 38v-4" stroke="#111" stroke-width="2.5"/></svg><div><b>Nieuwe cv-ketel</b><span>HR-combiketel</span></div></button>
+</div>
+<div id="qs"></div>
+<button class="btn" id="n1" disabled>Bekijk mijn vaste prijs →</button>
+</section>
+
+<section id="s2" class="card" hidden>
+<b style="display:block;margin-bottom:10px">2. Uw vaste prijs</b>
+<div class="price"><small id="pj"></small><div class="big" id="pp"></div><small>incl. btw · materiaal, arbeid en voorrijden inbegrepen</small><ul id="pl"></ul></div>
+<p class="note">Het werk kost precies dit bedrag. Blijkt bij de foto iets bijzonders, dan hoort u dat vóór de afspraak, niet achteraf.</p>
+<div class="q"><b>Foto van de huidige situatie</b><label class="drop" id="drop"><input type="file" accept="image/*" id="ph" hidden><span id="dl">📷 Tik om een foto te maken of te kiezen<br><small>bijv. de meterkast, de plek voor de laadpaal of de oude ketel</small></span><img id="pi" hidden alt="Uw foto"></label></div>
+<button class="btn" id="n2">Kies een moment →</button><button class="btn sec" id="b2">← Terug</button>
+</section>
+
+<section id="s3" class="card" hidden>
+<b style="display:block;margin-bottom:10px">3. Wanneer komen we?</b>
+<div class="slots" id="sl"></div>
+<label class="f">Naam<input id="nm" autocomplete="name"></label>
+<label class="f">Telefoon<input id="tl" type="tel" autocomplete="tel"></label>
+<label class="f">Postcode + huisnummer<input id="pc" autocomplete="postal-code"></label>
+<button class="btn" id="n3" disabled>Afspraak vastleggen</button><button class="btn sec" id="b3">← Terug</button>
+</section>
+
+<section id="s4" class="card done" hidden>
+<div class="ck">✓</div><h2 style="margin:0 0 4px">Afspraak staat vast</h2>
+<p id="sum" class="sub" style="margin:0"></p>
+<div class="flow"><div>Klant kiest klus + prijs + moment</div><div class="ar">→</div><div>Opdracht met foto en antwoorden</div><div class="ar">→</div><div>Direct in uw VisionDesk-app</div></div>
+<p class="note" style="margin-top:12px">In deze test wordt niets verstuurd. Live komt elke opdracht als complete aanvraag in uw eigen VisionDesk-app, met foto, antwoorden, prijs en gekozen moment.</p>
+<button class="btn sec" onclick="location.reload()">Opnieuw proberen</button>
+</section>
+</main>
+<script>
+const J={groep:{n:'Groepenkast vervangen',base:1095,q:[['Hoeveel groepen heeft u nu?',[['tot 6',0],['7 - 10',120],['meer dan 10',260]]],['Aansluiting',[['1-fase',0],['3-fase',185]]],['Komt er een inductiekookplaat bij?',[['Nee',0],['Ja, extra groep',95]]]]},
+laad:{n:'Laadpaal plaatsen',base:1290,q:[['Afstand meterkast tot laadplek',[['tot 10 m',0],['10 - 25 m',240],['meer dan 25 m',480]]],['Aansluiting',[['1-fase',0],['3-fase',150]]],['Ondergrond tussen huis en laadplek',[['Muur / binnen',0],['Tegels open en dicht',190],['Gras / grind',140]]]]},
+cv:{n:'Nieuwe cv-ketel',base:2195,q:[['Woningtype',[['Appartement',0],['Tussenwoning',0],['Hoek / vrijstaand',250]]],['Waar hangt de ketel?',[['Zelfde plek',0],['Andere plek',395]]],['Oude ketel afvoeren?',[['Ja, graag',0],['Nee',-50]]]]}};
+let job=null,ans={},slot=null;const $=id=>document.getElementById(id);
+const fmt=n=>'€ '+n.toLocaleString('nl-NL');
+function show(n){['s1','s2','s3','s4'].forEach((s,i)=>$(s).hidden=i!==n);document.querySelectorAll('.steps i').forEach((e,i)=>e.classList.toggle('on',i<=n));scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.job').forEach(b=>b.onclick=()=>{document.querySelectorAll('.job').forEach(x=>x.classList.toggle('on',x===b));job=b.dataset.j;ans={};
+ $('qs').innerHTML=J[job].q.map((q,i)=>`<div class="q"><b>${q[0]}</b><div class="opts">${q[1].map((o,k)=>`<button data-q="${i}" data-k="${k}">${o[0]}</button>`).join('')}</div></div>`).join('');
+ $('qs').querySelectorAll('button').forEach(o=>o.onclick=()=>{ans[o.dataset.q]=+o.dataset.k;o.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===o));$('n1').disabled=Object.keys(ans).length<3});$('n1').disabled=true});
+function total(){const d=J[job];return d.base+d.q.reduce((s,q,i)=>s+q[1][ans[i]][1],0)}
+$('n1').onclick=()=>{const d=J[job];$('pj').textContent=d.n;$('pp').textContent=fmt(total());$('pl').innerHTML=d.q.map((q,i)=>`<li>${q[0]}: ${q[1][ans[i]][0]}</li>`).join('');show(1)};
+$('ph').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('pi').src=r.result;$('pi').hidden=false;$('dl').textContent='✓ Foto toegevoegd'};r.readAsDataURL(f)};
+$('b2').onclick=()=>show(0);$('b3').onclick=()=>show(1);
+$('n2').onclick=()=>{const days=['zo','ma','di','wo','do','vr','za'];let h='',d=new Date(),c=0;while(c<6){d.setDate(d.getDate()+1);if(d.getDay()===0)continue;const lab=days[d.getDay()]+' '+d.getDate()+'-'+(d.getMonth()+1);['08:00','13:00'].forEach(t=>h+=`<button data-s="${lab} ${t}"><b>${lab}</b><br>${t}</button>`);c++}$('sl').innerHTML=h;
+ $('sl').querySelectorAll('button').forEach(b=>b.onclick=()=>{slot=b.dataset.s;$('sl').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));chk()});show(2)};
+['nm','tl','pc'].forEach(i=>$(i).oninput=chk);
+function chk(){$('n3').disabled=!(slot&&$('nm').value.trim()&&$('tl').value.trim().length>=8&&$('pc').value.trim())}
+$('n3').onclick=()=>{$('sum').textContent=`${J[job].n} · ${fmt(total())} · ${slot}`;show(3)};
+</script></body></html>

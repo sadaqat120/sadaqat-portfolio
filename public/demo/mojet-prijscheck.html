@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kozijnen prijscheck · Mojet Kozijnen (testversie)</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--or:#E27528;--or2:#b75e22;--ink:#1d1d1b;--gr:#55504D;--mut:#6b6866;--bg:#f6f4f2;--line:#e6e1dc;--ok:#1f8a4c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.pv{background:var(--ink);color:#fff;text-align:center;font-size:12.5px;padding:7px 12px}.pv b{color:var(--or)}
+.top{background:var(--or2);color:#fff;font-size:13px;padding:7px 16px;text-align:center}
+header{background:#fff;border-bottom:1px solid var(--line)}header .in{max-width:1040px;margin:auto;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header img{height:46px;width:auto}.rev{font-size:13px;color:var(--mut);text-align:right}.rev b{color:var(--ink)}.st{color:#f2b01e;letter-spacing:1px}
+main{max-width:1040px;margin:auto;padding:22px 16px 60px;display:grid;grid-template-columns:1.25fr .9fr;gap:22px;align-items:start}
+h1{font-size:28px;line-height:1.15;margin:0 0 6px;text-wrap:balance}.sub{color:var(--mut);margin:0 0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:18px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 12px;display:flex;gap:10px;align-items:center}.card h2 i{font-style:normal;background:var(--or);color:#fff;width:24px;height:24px;display:grid;place-items:center;font-size:13px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{border:2px solid var(--line);background:#fff;padding:12px;cursor:pointer;text-align:left;font:inherit;border-radius:3px}
+.opt b{display:block}.opt span{font-size:12.5px;color:var(--mut)}.opt.on{border-color:var(--or);background:#fdf3ec}
+.row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.row small{display:block;color:var(--mut)}.stp{display:flex;align-items:center;gap:8px}.stp button{width:34px;height:34px;border:1.5px solid var(--line);background:#fff;font-size:18px;cursor:pointer}.stp output{min-width:22px;text-align:center;font-weight:700}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw button{width:42px;height:42px;border:2px solid var(--line);cursor:pointer;border-radius:50%}.sw button.on{outline:3px solid var(--or);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:1.5px solid var(--line);background:#fff;padding:8px 12px;font:inherit;cursor:pointer}.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+aside{position:sticky;top:14px}
+.prev{background:#fff;border:1px solid var(--line);padding:14px;text-align:center}
+.prev svg{width:100%;max-width:300px;height:auto}
+.price{background:var(--ink);color:#fff;padding:18px;margin-top:12px}.price small{color:#bbb;display:block}.price .big{font-size:30px;font-weight:800;color:var(--or);margin:2px 0}
+.price ul{margin:10px 0 0;padding-left:18px;color:#ddd;font-size:13.5px}
+.btn{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;border:0;padding:15px;font-family:inherit;font-weight:700;font-size:16px;line-height:1;background:var(--or);color:#fff;cursor:pointer;margin-top:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+label.f{display:block;margin:8px 0}label.f input,label.f textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);font:inherit}
+.drop{border:2px dashed #cfc7bf;padding:14px;text-align:center;color:var(--mut);cursor:pointer;display:block}.drop img{max-height:120px;display:block;margin:8px auto 0}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.slots button{border:1.5px solid var(--line);background:#fff;padding:9px;font:inherit;cursor:pointer;text-align:left}.slots button.on{border-color:var(--ok);background:#eaf7ef}
+.note{font-size:12.5px;color:var(--mut)}
+.done{text-align:center}.done .ck{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;font-size:34px;display:grid;place-items:center;margin:6px auto 10px}
+.usp{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--gr);margin:-6px 0 16px}.usp span::before{content:"✓ ";color:var(--or);font-weight:800}
+[hidden]{display:none!important}
+@media(max-width:860px){main{grid-template-columns:1fr}aside{position:static;order:-1}.prev svg{max-width:220px}}
+@media(max-width:520px){.grid3{grid-template-columns:1fr}h1{font-size:23px}header img{height:36px}.rev{display:none}}
+</style></head><body>
+<div class="pv">Testversie voor <b>Mojet Kozijnen</b> · gemaakt door Sadaqat Rasool · voorbeeldprijzen</div>
+<div class="top">Eén aanspreekpunt. Geen verkooppraatje. Puur vakmanschap.</div>
+<header><div class="in"><img src="mojet-logo.svg" alt="Mojet Kozijnen" width="198" height="69"><div class="rev"><span class="st">★★★★★</span> <b>5,0</b> Google<br>Den Haag · Zuid-Holland</div></div></header>
+<main>
+<div>
+<h1>Wat kosten nieuwe kozijnen? Zie het direct.</h1>
+<p class="sub">Stel je kozijnen samen, zie meteen een eerlijke indicatie en plan het gratis inmeten.</p>
+<div class="usp"><span>Twee keer inmeten</span><span>Eigen montage</span><span>Nazorg</span></div>
+
+<section id="s1">
+<div class="card"><h2><i>1</i>Materiaal</h2>
+<div class="grid3" id="mat">
+<button class="opt on" data-m="kunststof"><b>Kunststof</b><span>Onderhoudsarm, beste prijs</span></button>
+<button class="opt" data-m="aluminium"><b>Aluminium</b><span>Slank profiel, strak en modern</span></button>
+<button class="opt" data-m="hout"><b>Hout</b><span>Warm en authentiek</span></button>
+</div></div>
+
+<div class="card"><h2><i>2</i>Hoeveel en wat?</h2>
+<div id="cnt"></div></div>
+
+<div class="card"><h2><i>3</i>Glas en kleur</h2>
+<div class="chips" id="glas"><button class="on" data-g="hr">HR++ glas</button><button data-g="tr">Triple glas</button><button data-g="ge">Geluidwerend</button></div>
+<p class="note" style="margin:12px 0 6px">Kleur buitenzijde</p>
+<div class="sw" id="kl"></div>
+<p class="note" style="margin:14px 0 6px">Extra's</p>
+<div class="chips" id="ex"><button data-x="vent">Ventilatieroosters</button><button data-x="hor">Horren</button><button data-x="rol">Rolluiken</button><button data-x="afv">Oude kozijnen afvoeren</button></div>
+</div>
+<button class="btn" id="n1">Plan gratis inmeten →</button>
+</section>
+
+<section id="s2" hidden>
+<div class="card"><h2><i>4</i>Foto van je huidige kozijnen</h2>
+<label class="drop"><input type="file" accept="image/*" id="ph" hidden><span id="dl">📷 Tik om een foto te maken of te kiezen<br><small>Zo zien we vooraf wat er nodig is</small></span><img id="pi" hidden alt="Jouw foto"></label></div>
+<div class="card"><h2><i>5</i>Wanneer kunnen we inmeten?</h2><div class="slots" id="sl"></div></div>
+<div class="card"><h2><i>6</i>Je gegevens</h2>
+<label class="f">Naam<input id="nm" autocomplete="name"></label>
+<label class="f">Telefoon<input id="tl" type="tel" autocomplete="tel"></label>
+<label class="f">Postcode + huisnummer<input id="pc" autocomplete="postal-code"></label></div>
+<button class="btn" id="n2" disabled>Inmeetafspraak aanvragen</button><button class="btn sec" id="b2">← Terug naar je kozijnen</button>
+</section>
+
+<section id="s3" class="card done" hidden>
+<div class="ck">✓</div><h2 style="justify-content:center;font-size:20px;margin:0">Inmeetafspraak aangevraagd</h2>
+<p id="sum" class="sub" style="margin:8px 0 0"></p>
+<p class="note">In deze test wordt niets verstuurd. Live krijgt Mojet Kozijnen direct een complete aanvraag binnen (materiaal, aantallen, glas, kleur, foto, indicatie en gekozen moment) per mail en WhatsApp, en de klant krijgt een bevestiging.</p>
+<button class="btn sec" onclick="location.reload()">Opnieuw proberen</button>
+</section>
+</div>
+
+<aside>
+<div class="prev"><svg viewBox="0 0 240 200" id="win" aria-label="Voorbeeld kozijn"></svg><div class="note" id="pdesc"></div></div>
+<div class="price"><small>Indicatie incl. btw, montage en 2× inmeten</small><div class="big" id="pp"></div><small id="pnote"></small><ul id="pl"></ul></div>
+</aside>
+</main>
+<script>
+const P={mat:{kunststof:1,aluminium:1.32,hout:1.22},glas:{hr:1,tr:1.12,ge:1.08}};
+const ITEMS=[['klein','Klein raam','tot 0,8 m², bijv. toilet of badkamer',520,1],['raam','Raam','gemiddeld, 1–2 m²',890,3],['groot','Groot raam / pui','vanaf 2 m²',1650,0],['deur','Voordeur of achterdeur','incl. meerpuntsluiting',2150,1],['schuif','Schuifpui','2 delen, tot 3 m breed',3900,0]];
+const COLORS=[['wit','#f4f4f1','Wit'],['creme','#efe6cf','Crème'],['antraciet','#3a3d40','Antraciet'],['zwart','#161616','Zwart'],['eiken','#9b6b3e','Eiken']];
+const EX={vent:[95,'per stuk'],hor:[120,'per stuk'],rol:[390,'per stuk'],afv:[250,'vast']};
+let st={m:'kunststof',g:'hr',k:'antraciet',ex:new Set(),q:Object.fromEntries(ITEMS.map(i=>[i[0],i[4]])),slot:null};
+const $=id=>document.getElementById(id);
+$('cnt').innerHTML=ITEMS.map(i=>`<div class="row"><div><b>${i[1]}</b><small>${i[2]}</small></div><div class="stp"><button data-d="-1" data-i="${i[0]}" aria-label="minder">−</button><output id="q-${i[0]}">${st.q[i[0]]}</output><button data-d="1" data-i="${i[0]}" aria-label="meer">+</button></div></div>`).join('');
+$('kl').innerHTML=COLORS.map(c=>`<button data-k="${c[0]}" title="${c[2]}" aria-label="${c[2]}" style="background:${c[1]}" class="${c[0]===st.k?'on':''}"></button>`).join('');
+document.querySelectorAll('#mat .opt').forEach(b=>b.onclick=()=>{st.m=b.dataset.m;document.querySelectorAll('#mat .opt').forEach(x=>x.classList.toggle('on',x===b));upd()});
+document.querySelectorAll('#cnt .stp button').forEach(b=>b.onclick=()=>{const i=b.dataset.i;st.q[i]=Math.max(0,Math.min(20,st.q[i]+ +b.dataset.d));$('q-'+i).textContent=st.q[i];upd()});
+document.querySelectorAll('#glas button').forEach(b=>b.onclick=()=>{st.g=b.dataset.g;document.querySelectorAll('#glas button').forEach(x=>x.classList.toggle('on',x===b));upd()});
+document.querySelectorAll('#kl button').forEach(b=>b.onclick=()=>{st.k=b.dataset.k;document.querySelectorAll('#kl button').forEach(x=>x.classList.toggle('on',x===b));upd()});
+document.querySelectorAll('#ex button').forEach(b=>b.onclick=()=>{const x=b.dataset.x;st.ex.has(x)?st.ex.delete(x):st.ex.add(x);b.classList.toggle('on');upd()});
+function calc(){let items=0,n=0;ITEMS.forEach(i=>{items+=st.q[i[0]]*i[3];n+=st.q[i[0]]});let t=items*P.mat[st.m]*P.glas[st.g];if(['zwart','eiken','creme'].includes(st.k))t*=1.06;st.ex.forEach(x=>{t+=EX[x][1]==='vast'?EX[x][0]:EX[x][0]*n});return{t,n}}
+function win(){const c=COLORS.find(x=>x[0]===st.k)[1];const w=st.m==='aluminium'?7:st.m==='hout'?13:11;const glass=st.g==='tr'?'#b9d6e6':'#cfe6f2';
+$('win').innerHTML=`<rect x="0" y="0" width="240" height="200" fill="#c97a54"/>${[...Array(10)].map((_,r)=>[...Array(8)].map((_,k)=>`<rect x="${k*32-(r%2?16:0)}" y="${r*20}" width="30" height="18" fill="${r%3?'#b8683f':'#a95c35'}"/>`).join('')).join('')}
+<rect x="40" y="25" width="160" height="150" fill="${c}" stroke="#0003"/><rect x="${40+w}" y="${25+w}" width="${80-w*1.5}" height="${150-w*2}" fill="${glass}"/><rect x="${120+w/2}" y="${25+w}" width="${80-w*1.5}" height="${150-w*2}" fill="${glass}"/>
+<path d="M${50+w} ${40+w} l25 -10 M${130+w} ${40+w} l25 -10" stroke="#fff8" stroke-width="5"/>${st.ex.has('rol')?`<rect x="36" y="14" width="168" height="14" fill="#55504D"/>`:''}${st.ex.has('vent')?`<rect x="${40+w}" y="${25+w}" width="${160-w*2}" height="5" fill="#888"/>`:''}<rect x="34" y="173" width="172" height="8" fill="#ddd"/>`;
+$('pdesc').textContent=`${st.m[0].toUpperCase()+st.m.slice(1)} · ${COLORS.find(x=>x[0]===st.k)[2]} · ${st.g==='hr'?'HR++':st.g==='tr'?'Triple':'Geluidwerend'} glas`}
+function upd(){const {t,n}=calc();win();if(!n){$('pp').textContent='Kies je kozijnen';$('pnote').textContent='';$('pl').innerHTML='';$('n1').disabled=true;return}$('n1').disabled=false;
+const lo=t*.92,hi=t*1.1;$('pp').textContent='€ '+(Math.round(lo/50)*50).toLocaleString('nl-NL')+' – '+(Math.round(hi/50)*50).toLocaleString('nl-NL');$('pnote').textContent=`${n} ${n===1?'onderdeel':'onderdelen'} · definitieve prijs na inmeten`;
+$('pl').innerHTML=ITEMS.filter(i=>st.q[i[0]]).map(i=>`<li>${st.q[i[0]]}× ${i[1].toLowerCase()}</li>`).join('')+[...st.ex].map(x=>`<li>${({vent:'Ventilatieroosters',hor:'Horren',rol:'Rolluiken',afv:'Oude kozijnen afvoeren'})[x]}</li>`).join('')}
+upd();
+const show=n=>{['s1','s2','s3'].forEach((s,i)=>$(s).hidden=i!==n);scrollTo({top:0,behavior:'smooth'})};
+$('n1').onclick=()=>{const days=['zo','ma','di','wo','do','vr','za'];let h='',d=new Date(),c=0;while(c<6){d.setDate(d.getDate()+1);if(d.getDay()===0)continue;const lab=days[d.getDay()]+' '+d.getDate()+'-'+(d.getMonth()+1);['09:00','14:00'].forEach(t=>h+=`<button data-s="${lab} ${t}"><b>${lab}</b><br>${t}</button>`);c++}$('sl').innerHTML=h;
+$('sl').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.slot=b.dataset.s;$('sl').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));chk()});show(1)};
+$('b2').onclick=()=>show(0);['nm','tl','pc'].forEach(i=>$(i).oninput=chk);
+function chk(){$('n2').disabled=!(st.slot&&$('nm').value.trim()&&$('tl').value.trim().length>=8&&$('pc').value.trim())}
+$('ph').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('pi').src=r.result;$('pi').hidden=false;$('dl').textContent='✓ Foto toegevoegd'};r.readAsDataURL(f)};
+$('n2').onclick=()=>{$('sum').textContent=`${$('pp').textContent} · inmeten op ${st.slot}`;show(2)};
+</script></body></html>

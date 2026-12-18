@@ -33,6 +33,11 @@ label.f{display:block;margin:8px 0}label.f input,label.f textarea{width:100%;pad
 .note{font-size:12.5px;color:var(--mut)}
 .done{text-align:center}.done .ck{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;font-size:34px;display:grid;place-items:center;margin:6px auto 10px}
 .usp{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--gr);margin:-6px 0 16px}.usp span::before{content:"✓ ";color:var(--or);font-weight:800}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 10px;justify-content:center}.tabs button{border:1.5px solid var(--line);background:#fff;padding:9px 12px;font:inherit;font-weight:600;cursor:pointer}.tabs button.on{background:var(--or);border-color:var(--or);color:#fff}
+.pane{text-align:left}.wa{background:#e5ddd5;padding:14px;border-radius:6px}.bub{background:#dcf8c6;padding:10px 12px;border-radius:8px;max-width:420px;margin-left:auto;font-size:14px;white-space:pre-line;box-shadow:0 1px 1px #0002}.bub.in{background:#fff;margin-left:0}.bub img{max-width:100%;border-radius:6px;margin-top:6px}.wa small{display:block;text-align:right;color:#777;font-size:11px}
+.lead{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.lead .tg{font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;align-self:start}.t1{background:#fde7d6;color:var(--or2)}.t2{background:#e4eefc;color:#2456a6}.t3{background:#eaf7ef;color:var(--ok)}.t4{background:#eee;color:#555}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}.kpi div{background:var(--bg);padding:10px;text-align:center}.kpi b{display:block;font-size:20px}
+.stars{display:flex;gap:6px;justify-content:center;margin:8px 0}.stars button{font-size:34px;background:none;border:0;cursor:pointer;color:#ccc;line-height:1}.stars button.on{color:#f2b01e}
 [hidden]{display:none!important}
 @media(max-width:860px){main{grid-template-columns:1fr}aside{position:static;order:-1}.prev svg{max-width:220px}}
 @media(max-width:520px){.grid3{grid-template-columns:1fr}h1{font-size:23px}header img{height:36px}.rev{display:none}}
@@ -81,7 +86,15 @@ label.f{display:block;margin:8px 0}label.f input,label.f textarea{width:100%;pad
 <section id="s3" class="card done" hidden>
 <div class="ck">✓</div><h2 style="justify-content:center;font-size:20px;margin:0">Inmeetafspraak aangevraagd</h2>
 <p id="sum" class="sub" style="margin:8px 0 0"></p>
-<p class="note">In deze test wordt niets verstuurd. Live krijgt Mojet Kozijnen direct een complete aanvraag binnen (materiaal, aantallen, glas, kleur, foto, indicatie en gekozen moment) per mail en WhatsApp, en de klant krijgt een bevestiging.</p>
+<p class="note">In deze test wordt niets verstuurd. Hieronder zie je wat er live gebeurt:</p>
+<div class="tabs" role="tablist"><button class="on" data-p="pa">📲 Wat Donny krijgt</button><button data-p="pb">📋 Overzicht aanvragen</button><button data-p="pc2">⭐ Review na montage</button></div>
+<div class="pane" id="pa"><div class="wa"><div class="bub" id="walead"></div><small>WhatsApp aan Mojet Kozijnen · ook per mail</small></div><p class="note">Alles in één bericht: wat, hoeveel, kleur, glas, foto, adres en een moment dat de klant al heeft gekozen. De klant krijgt zelf een bevestiging met dezelfde gegevens.</p></div>
+<div class="pane" id="pb" hidden><div class="kpi"><div><b id="k1">3</b>nieuw</div><div><b>2</b>ingemeten</div><div><b>€ 41.200</b>in offerte</div></div><div id="leads"></div><p class="note">Elke aanvraag krijgt een status: nieuw → ingemeten → offerte → gemonteerd. Zo zie je in één oogopslag wat er nog open staat en wie een herinnering nodig heeft. (Voorbeeldgegevens.)</p></div>
+<div class="pane" id="pc2" hidden><div class="wa"><div class="bub in">Hoi <span class="cn">Jan</span>, je nieuwe kozijnen zitten erin. Hoe tevreden ben je over Mojet Kozijnen?</div><small style="text-align:left">Automatisch na de montage</small></div>
+<div class="stars" id="rs"><button aria-label="1 ster" data-r="1">★</button><button aria-label="2 sterren" data-r="2">★</button><button aria-label="3 sterren" data-r="3">★</button><button aria-label="4 sterren" data-r="4">★</button><button aria-label="5 sterren" data-r="5">★</button></div>
+<div id="rv1" hidden class="card" style="background:#eaf7ef;border-color:#bfe5cd"><b>Top, dank je wel!</b><br>Wil je dat ook even op Google zetten? Het kost je één tik en helpt andere mensen in Den Haag.<button class="btn">Plaats je review op Google →</button></div>
+<div id="rv2" hidden class="card" style="background:#fdf3ec;border-color:#f3cfb3"><b>Dat horen we liever meteen.</b><br>Wat kunnen we beter doen? Donny neemt zelf contact met je op.<label class="f"><textarea rows="3" placeholder="Wat ging er niet goed?"></textarea></label><button class="btn">Stuur naar Donny</button><button class="btn sec">Of plaats direct een review op Google</button></div>
+<p class="note">Elke klant krijgt na de montage vanzelf dit verzoek, dus niemand wordt vergeten. Tevreden klanten gaan met één tik naar jullie Google-pagina. Is iemand minder tevreden, dan kan hij eerst jou bereiken zodat je het meteen kunt oplossen, en de Google-knop blijft er gewoon bij (zo blijft het volgens de regels van Google). Zo groeit je aantal reviews vanzelf mee met elke montage.</p></div>
 <button class="btn sec" onclick="location.reload()">Opnieuw proberen</button>
 </section>
 </div>
@@ -121,5 +134,15 @@ $('sl').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.slot=b.dataset.s
 $('b2').onclick=()=>show(0);['nm','tl','pc'].forEach(i=>$(i).oninput=chk);
 function chk(){$('n2').disabled=!(st.slot&&$('nm').value.trim()&&$('tl').value.trim().length>=8&&$('pc').value.trim())}
 $('ph').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('pi').src=r.result;$('pi').hidden=false;$('dl').textContent='✓ Foto toegevoegd'};r.readAsDataURL(f)};
-$('n2').onclick=()=>{$('sum').textContent=`${$('pp').textContent} · inmeten op ${st.slot}`;show(2)};
+$('n2').onclick=()=>{fill();$('sum').textContent=`${$('pp').textContent} · inmeten op ${st.slot}`;show(2)};
+
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['pa','pb','pc2'].forEach(p=>$(p).hidden=p!==b.dataset.p)});
+document.querySelectorAll('#rs button').forEach(b=>b.onclick=()=>{const r=+b.dataset.r;document.querySelectorAll('#rs button').forEach(x=>x.classList.toggle('on',+x.dataset.r<=r));$('rv1').hidden=r<4;$('rv2').hidden=r>=4});
+function fill(){const nm=$('nm').value.trim()||'Klant',first=nm.split(' ')[0];document.querySelectorAll('.cn').forEach(e=>e.textContent=first);
+const its=ITEMS.filter(i=>st.q[i[0]]).map(i=>st.q[i[0]]+'× '+i[1].toLowerCase()).join(', ');const kl=COLORS.find(x=>x[0]===st.k)[2];const gl=st.g==='hr'?'HR++':st.g==='tr'?'Triple':'Geluidwerend';
+const ex=[...st.ex].map(x=>({vent:'ventilatieroosters',hor:'horren',rol:'rolluiken',afv:'oude kozijnen afvoeren'})[x]).join(', ');
+$('walead').innerHTML='';const t=document.createElement('div');t.textContent=`🔔 Nieuwe aanvraag via de prijscheck\n\n👤 ${nm} · ${$('tl').value.trim()}\n📍 ${$('pc').value.trim()}\n🪟 ${st.m[0].toUpperCase()+st.m.slice(1)}: ${its}\n🎨 ${kl} · ${gl} glas${ex?'\n➕ '+ex:''}\n💶 Indicatie ${$('pp').textContent}\n📅 Inmeten: ${st.slot}`;$('walead').appendChild(t);
+if(!$('pi').hidden){const im=document.createElement('img');im.src=$('pi').src;im.alt='Foto van de klant';$('walead').appendChild(im)}else{const n=document.createElement('div');n.style.cssText='margin-top:6px;color:#777;font-size:12.5px';n.textContent='(geen foto meegestuurd)';$('walead').appendChild(n)}
+const L=[[nm,its,$('pp').textContent,'Nieuw','t1','zojuist'],['M. de Vries · 2564 AB','4× raam, 1× deur · aluminium','€ 7.900 – 9.450','Ingemeten','t2','gisteren'],['S. Bakker · 2512 CD','1× schuifpui · kunststof','€ 3.600 – 4.300','Offerte','t2','2 dagen'],['R. Jansen · 2286 EF','6× raam · kunststof','€ 4.900 – 5.850','Gemonteerd ⭐','t3','vorige week']];
+$('leads').innerHTML='';L.forEach(l=>{const d=document.createElement('div');d.className='lead';d.innerHTML='<div><b></b><br><span class="note"></span></div><span class="tg '+l[4]+'"></span>';d.querySelector('b').textContent=l[0];d.querySelector('.note').textContent=l[1]+' · '+l[2]+' · '+l[5];d.querySelector('.tg').textContent=l[3];$('leads').appendChild(d)})}
 </script></body></html>

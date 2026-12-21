@@ -16,8 +16,10 @@ export const proofGroups: { title: string; note: string; shots: Shot[] }[] = [
   },
   {
     title: "LinkedIn recommendations",
-    note: "Four recommendations from clients and a CTO, public on my LinkedIn profile.",
+    note: "Six recommendations from clients and a CTO, public on my LinkedIn profile.",
     shots: [
+      { src: "/proof/li-dennis.webp", w: 1060, h: 190, alt: "Recommendation from Dennis Hilster, owner of Hilster Betonwerken, in Dutch", href: recs, from: "Dennis Hilster, Hilster Betonwerken" },
+      { src: "/proof/li-michelle.webp", w: 1060, h: 182, alt: "Recommendation from Michelle Frechette, Executive Director of Post Status", href: recs, from: "Michelle Frechette, Post Status" },
       { src: "/proof/linkedin-recommendations.webp", w: 1170, h: 342, alt: "Recommendation from Georgios Cappon, Founder of Pixoyo", href: recs, from: "Georgios Cappon, Pixoyo" },
       { src: "/proof/li-michael.webp", w: 1055, h: 237, alt: "Recommendation from Michael A. Campbell, Founder and CEO of SignalVerified", href: recs, from: "Michael A. Campbell, SignalVerified" },
       { src: "/proof/li-alexandre.webp", w: 1055, h: 196, alt: "Recommendation from Alexandre Konioukhov, Senior .NET Consultant", href: recs, from: "Alexandre Konioukhov" },

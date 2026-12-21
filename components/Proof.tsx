@@ -4,8 +4,8 @@ import { proofCount } from "@/lib/proof";
 
 const sources = [
   {
-    big: "4 recommendations",
-    small: "On LinkedIn, from a CTO, two founders and a senior consultant.",
+    big: "6 recommendations",
+    small: "On LinkedIn, from two business owners, two founders, a CTO and a senior consultant.",
     href: `${person.linkedin}details/recommendations/`,
     cta: "Read them on LinkedIn",
   },

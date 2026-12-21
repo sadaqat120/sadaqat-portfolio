@@ -21,7 +21,7 @@ export type Project = {
   slug: string;
   title: string;
   client: string;
-  kind: "Paid client work" | "Client build" | "Own product" | "Working preview" | "Open source" | "Website template" | "University project";
+  kind: "Paid client work" | "Client build" | "Own product" | "Working preview" | "Website audit" | "Open source" | "Website template" | "University project";
   year: string;
   oneLine: string;
   url?: string;
@@ -41,6 +41,99 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "hilster-betonwerken",
+    title: "Company website for Hilster Betonwerken",
+    client: "Hilster Betonwerken B.V., a road-concrete contractor in Oss, the Netherlands",
+    kind: "Paid client work",
+    year: "Dec 2026",
+    oneLine: "A new Dutch website for a concrete contractor: their real projects, a concrete-print preview and a project request form that collects drawings up front.",
+    url: "https://www.hilsterbetonwerken.nl/",
+    urlLabel: "hilsterbetonwerken.nl",
+    cover: { src: "/work/hilster.webp", alt: "Hilster Betonwerken home page: 'Beton waar het verkeer op blijft rijden.'" },
+    mobile: { src: "/work/hilster-m.webp", alt: "Hilster Betonwerken on a phone" },
+    gallery: [
+      { src: "/work/hilster-print.webp", alt: "Concrete-print page: visitors pick a pattern and colour and see the result straight away" },
+      { src: "/work/hilster-offerte.webp", alt: "Project request form with upload for specifications, drawings and photos" },
+    ],
+    problem:
+      "Hilster builds roundabouts, cycle paths, harbour platforms and airport runways, but had no website that showed this work to the municipalities and contractors who hire them.",
+    built: [
+      "A multi-page Dutch website: services, concrete printing, projects, about and contact.",
+      "A project gallery from the company's own photos, filterable by cycle paths, roundabouts, concrete printing and private work.",
+      "A concrete-print preview: visitors choose a pattern and colour and see how printed concrete would look.",
+      "A project request form that asks for specifications, drawings, type of work, volume in m\u00b3, location and start date, so every request can be priced right away.",
+      "Light and dark mode, fast on phones, and set up on the company's own domain.",
+    ],
+    stack: ["Next.js", "Static export", "Vercel"],
+    results: ["Live on hilsterbetonwerken.nl", "LinkedIn recommendation from the owner"],
+    featured: true,
+  },
+  {
+    slug: "cahlu",
+    title: "Brand website for CAHL\u00da",
+    client: "CAHL\u00da, an emotional-luxury brand for dogs and their people, the Netherlands",
+    kind: "Paid client work",
+    year: "Dec 2026",
+    oneLine: "A calm, premium brand website for a new Dutch luxury brand: the story, a founding edition and a room for partners.",
+    url: "https://cahlu.com/",
+    urlLabel: "cahlu.com",
+    cover: { src: "/work/cahlu.webp", alt: "CAHL\u00da home page: 'Some bonds deserve to be held.'" },
+    mobile: { src: "/work/cahlu-m.webp", alt: "CAHL\u00da on a phone" },
+    problem: "The founder had a strong story and products in development, but only a placeholder page to show partners and first buyers.",
+    built: [
+      "A brand website built around the founder's story, with a short story video.",
+      "Pages for the story, the founding edition, partners and contact, plus a partner room.",
+      "Set up on both cahlu.com and cahl\u00fa.com, including the domain and DNS configuration.",
+    ],
+    stack: ["HTML, CSS and JavaScript", "Netlify"],
+    results: ["Live on cahlu.com and cahl\u00fa.com", "Source files handed over to the client"],
+    featured: true,
+  },
+  {
+    slug: "druglab118-campus-check",
+    title: "Campus Check for DrugLab118",
+    client: "DrugLab118, drink-spiking and drug detection tests, launching in US colleges",
+    kind: "Client build",
+    year: "Nov 2026",
+    oneLine: "A guided check on DrugLab118's own website: US campus teams answer seven quick questions, get a starting detection profile, and request a confidential review.",
+    url: "https://druglab118.com/campus-check",
+    urlLabel: "druglab118.com/campus-check",
+    cover: { src: "/work/druglab118.webp", alt: "Campus Check on druglab118: 'Is your campus ready for a detection programme?'" },
+    mobile: { src: "/work/druglab118-m.webp", alt: "Campus Check on a phone" },
+    gallery: [{ src: "/work/druglab118-assessment.webp", alt: "Phase 2: the confidential needs assessment" }],
+    problem:
+      "DrugLab118 was entering the US campus market, but its site spoke to UK rules and every button was a generic 'Request a Briefing'. US campus safety directors had no quick way to see which tests fit their campus, and the sales team got leads with no context.",
+    built: [
+      "Phase 1: seven tap-to-answer questions (role, campus size, bars and events, what the team needs to show) that end in a starting profile: which tests, where to place them and the scope of a pilot.",
+      "A 'Request a confidential campus review' form with work email, institution, state, consent and the choice of a call or a follow-up form.",
+      "Phase 2: a confidential needs assessment the sales team sends as a pre-filled link. Ranges instead of exact numbers, and every question can be skipped.",
+      "Each request arrives with readiness, role and state, so the hottest leads are seen first.",
+      "Live on DrugLab118's own domain at druglab118.com/campus-check and check.druglab118.com. Light and dark mode, phone and desktop, spam protection.",
+      "One codebase with a switch for a six-sector edition (venues, festivals, police, hotels) when they expand beyond campuses.",
+    ],
+    stack: ["HTML, CSS and JavaScript", "Netlify Forms", "Accessible, mobile-first UI"],
+    results: ["Live on the client's own domain", "Built from the client's own question set (Phase 1 and Phase 2)"],
+    featured: true,
+  },
+  {
+    slug: "post-status-audit",
+    title: "Website audit for Post Status",
+    client: "Post Status, the community for WordPress professionals (US)",
+    kind: "Website audit",
+    year: "Dec 2026",
+    oneLine: "A careful check of poststatus.com that found broken links and outdated items, which the team then fixed.",
+    url: "https://poststatus.com/",
+    urlLabel: "poststatus.com",
+    problem: "Small errors on a busy community site, like links that lead nowhere and items that are out of date, cost trust without anyone noticing.",
+    built: [
+      "Went through the site the way a visitor would, on desktop and phone.",
+      "Sent the team a clear list of broken links and outdated items, each with where it was and why it mattered.",
+    ],
+    stack: ["Manual review", "Link checking"],
+    results: ["The team fixed what was found", "LinkedIn recommendation from Michelle Frechette, Executive Director"],
+    featured: false,
+  },
   {
     slug: "mybuildhub",
     repo: "https://github.com/sadaqat120/mybuildhub-saas-showcase",
@@ -116,32 +209,6 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js 15", "PostgreSQL", "Stripe webhooks", "TypeScript"],
     results: ["22 of 22 end-to-end checks passing, including signed webhooks", "Delivered with a step-by-step integration guide"],
-    featured: true,
-  },
-  {
-    slug: "druglab118-campus-check",
-    title: "Campus Check for DrugLab118",
-    client: "DrugLab118, drink-spiking and drug detection tests, launching in US colleges",
-    kind: "Client build",
-    year: "Nov 2026",
-    oneLine: "A guided check on DrugLab118's own website: US campus teams answer seven quick questions, get a starting detection profile, and request a confidential review.",
-    url: "https://druglab118.com/campus-check",
-    urlLabel: "druglab118.com/campus-check",
-    cover: { src: "/work/druglab118.webp", alt: "Campus Check on druglab118: 'Is your campus ready for a detection programme?'" },
-    mobile: { src: "/work/druglab118-m.webp", alt: "Campus Check on a phone" },
-    gallery: [{ src: "/work/druglab118-assessment.webp", alt: "Phase 2: the confidential needs assessment" }],
-    problem:
-      "DrugLab118 was entering the US campus market, but its site spoke to UK rules and every button was a generic 'Request a Briefing'. US campus safety directors had no quick way to see which tests fit their campus, and the sales team got leads with no context.",
-    built: [
-      "Phase 1: seven tap-to-answer questions (role, campus size, bars and events, what the team needs to show) that end in a starting profile: which tests, where to place them and the scope of a pilot.",
-      "A 'Request a confidential campus review' form with work email, institution, state, consent and the choice of a call or a follow-up form.",
-      "Phase 2: a confidential needs assessment the sales team sends as a pre-filled link. Ranges instead of exact numbers, and every question can be skipped.",
-      "Each request arrives with readiness, role and state, so the hottest leads are seen first.",
-      "Live on DrugLab118's own domain at druglab118.com/campus-check and check.druglab118.com. Light and dark mode, phone and desktop, spam protection.",
-      "One codebase with a switch for a six-sector edition (venues, festivals, police, hotels) when they expand beyond campuses.",
-    ],
-    stack: ["HTML, CSS and JavaScript", "Netlify Forms", "Accessible, mobile-first UI"],
-    results: ["Live on the client's own domain", "Built from the client's own question set (Phase 1 and Phase 2)"],
     featured: true,
   },
   {
@@ -375,6 +442,28 @@ export const projects: Project[] = [
     featured: false,
   },
   {
+    slug: "instant-price-check",
+    title: "Instant price check for trades",
+    client: "Example for installers and other trade businesses",
+    kind: "Working preview",
+    year: "Dec 2026",
+    oneLine: "Visitors pick a job, answer 3 short questions, add a photo and see a fixed price, then choose a moment. The business gets a complete request.",
+    url: "https://sadaqatrasool.vercel.app/demo/voorbeeld-prijscheck.html",
+    urlLabel: "Try the price check",
+    cover: { src: "/work/pricecheck.webp", alt: "Price check showing a fixed price of \u20ac1,095 for replacing a fuse box" },
+    mobile: { src: "/work/pricecheck-m.webp", alt: "The price check on a phone" },
+    problem: "Most people ask 'what will it cost?' first. When the answer takes a day, they ask three other companies, and the one that answers first usually gets the job.",
+    built: [
+      "Job choice, 3 tap-to-answer questions and a fixed price including VAT, materials and travel.",
+      "Photo upload of the current situation, so surprises are known before the visit.",
+      "Name, phone and postcode, then the visitor picks a moment.",
+      "Every request arrives complete: job, answers, photo, price and chosen moment.",
+    ],
+    stack: ["HTML, CSS and JavaScript", "Mobile-first UI"],
+    results: ["Adapted per business with its own jobs and prices", "Works on phone and desktop"],
+    featured: false,
+  },
+  {
     slug: "website-demos",
     demo: { src: "/work/video/emberoak.mp4", poster: "/work/video/emberoak.webp" },
     title: "Ember & Oak and Prime Cuts",
@@ -425,6 +514,22 @@ export const getProject = (slug: string) => projects.find((p) => p.slug === slug
 export type Quote = { text: string; name: string; role: string; relation: string; date: string; source: string; stars?: number };
 
 export const quotes: Quote[] = [
+  {
+    text: "Working with Sadaqat was very pleasant. I am very satisfied with the result, and the communication went very well and fast. This man knows his craft. (Original in Dutch: \u201cDe samenwerking met sadeqat was heel fijn. Ik ben erg tevreden met het resultaat en de communicatie ging erg goed en snel. Deze man verstaat zijn vak.\u201d)",
+    name: "Dennis Hilster",
+    role: "Owner, Hilster Betonwerken B.V.",
+    relation: "Client",
+    date: "December 2026",
+    source: "LinkedIn recommendation",
+  },
+  {
+    text: "Sadaqat reached out with a sharp, thorough audit of poststatus.com and spotted several broken links and outdated items we needed to fix. He was observant, generous with his expertise, and genuinely helpful to the WordPress community.",
+    name: "Michelle Frechette",
+    role: "Executive Director, Post Status",
+    relation: "Client",
+    date: "December 2026",
+    source: "LinkedIn recommendation",
+  },
   {
     text: "The design was created by Sadaqat Rasool. Thank you for the great work and for the thought you put into the details.",
     name: "ThePeopleRating",
@@ -597,6 +702,7 @@ export const experience = [
     points: [
       "Websites, web apps, AI features, Python automation and debugging for clients in the US, UK, Ireland, Belgium, the Netherlands and Australia.",
       "Repeat clients from Ireland and Belgium; 14 five-star reviews on Fiverr.",
+      "2026 direct clients include Hilster Betonwerken and CAHL\u00da (Netherlands), DrugLab118 (UK/US) and Post Status (US).",
     ],
   },
   {

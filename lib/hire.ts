@@ -42,7 +42,7 @@ export const hirePages: HirePage[] = [
       "Built MyBuildHub, a construction project-management platform, from scratch on a remote contract for a company in Sydney.",
       "My own AI website platform, ForgeAI, runs on 161 automated tests.",
       "A Stripe partner platform for a US health startup passed 22 of 22 end-to-end checks.",
-      "Four public LinkedIn recommendations and 14 five-star Fiverr reviews.",
+      "Six public LinkedIn recommendations and 14 five-star Fiverr reviews.",
     ],
     price: "Web apps and SaaS from $1,500 fixed; ongoing work at $15–20 an hour.",
     faqs: [
@@ -130,7 +130,7 @@ export const hirePages: HirePage[] = [
     why: [
       "Built MyBuildHub on the MERN stack from scratch on a remote contract in Australia.",
       "A farm-management system on MERN with Google Gemini built in.",
-      "Freelance MERN work for clients in Ireland, Belgium, the UK and the US since 2024.",
+      "Freelance work for clients in the Netherlands, Ireland, Belgium, the UK and the US since 2024.",
     ],
     price: "From $15–20 an hour, or a fixed price per project.",
     faqs: [

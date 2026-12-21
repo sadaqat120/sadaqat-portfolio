@@ -29,7 +29,7 @@ export default function Home() {
             <h1>I build web apps and AI features that <span className="grad-text">work on real data.</span></h1>
             <p className="lede">
               I&apos;m Sadaqat, a full-stack and AI software engineer (Next.js, React, TypeScript, Node.js, Python, LLMs). I&apos;ve shipped a SaaS platform for a company in Sydney,
-              a partner platform with Stripe for a US health startup, my own AI website builder, and AI product advisors that answer only from a business&apos;s real catalogue.
+              websites for Dutch businesses, a campus safety check for DrugLab118, my own AI website builder, and AI product advisors that answer only from a business&apos;s real catalogue.
             </p>
             <div className="btn-row">
               <Link className="btn btn-solid" href="/work">See my work</Link>
@@ -63,7 +63,7 @@ export default function Home() {
             <div className="tile">
               <span className="tile-k">Countries</span>
               <span className="tile-n"><Count to={6} /></span>
-              <p>Clients in the US, UK, Ireland, Belgium, the Netherlands and Australia.</p>
+              <p>Clients in the Netherlands, the US, UK, Ireland, Belgium and Australia.</p>
             </div>
             <div className="tile">
               <span className="tile-k">Automated tests</span>
@@ -80,7 +80,7 @@ export default function Home() {
               <span className="tile-k">Reviews</span>
               <span className="tile-n"><Count to={14} /> <small>five-star on Fiverr</small></span>
               <span className="stars" aria-label="5 out of 5 stars">★★★★★</span>
-              <p><Count to={4} /> public recommendations on LinkedIn, from clients and a CTO.</p>
+              <p><Count to={6} /> public recommendations on LinkedIn, from clients and a CTO.</p>
             </div>
             <div className="tile tile-ring">
               <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" className="ring-bg" /><circle cx="60" cy="60" r="50" className="ring-fg" pathLength={100} strokeDasharray="100 100" /></svg>
@@ -154,7 +154,7 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head">
             <h2>What clients say</h2>
-            <p>4 recommendations on LinkedIn, 14 five-star reviews on Fiverr and 2 public client credits. Every one is real and you can check the original.</p>
+            <p>6 recommendations on LinkedIn, 14 five-star reviews on Fiverr and 2 public client credits. Every one is real and you can check the original.</p>
           </div>
           <div className="quotes">
             {topQuotes.map((q) => (

@@ -18,11 +18,11 @@ export default function Reviews() {
           <Link className="crumb" href="/">Sadaqat Rasool</Link>
           <h1>Reviews, in the clients&apos; own words</h1>
           <p className="lede">
-            Screenshots of the originals, so you can check every one: 4 LinkedIn recommendations, 2 public credits and 14 five-star Fiverr
+            Screenshots of the originals, so you can check every one: 6 LinkedIn recommendations, 2 public credits and 14 five-star Fiverr
             reviews from clients in Ireland, Belgium, the UK, the US and Pakistan since 2024.
           </p>
           <ul className="rev-stats" aria-label="In numbers">
-            <li><b>4</b><span>LinkedIn recommendations</span></li>
+            <li><b>6</b><span>LinkedIn recommendations</span></li>
             <li><b>14</b><span>five-star Fiverr reviews</span></li>
             <li><b>2</b><span>public credits</span></li>
             <li><b>6</b><span>countries</span></li>

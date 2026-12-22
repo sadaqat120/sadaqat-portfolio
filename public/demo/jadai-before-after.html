@@ -98,38 +98,93 @@
       <div style="height:300px;border:1px dashed #1C1E1C;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#6B6B72;font-size:13px;letter-spacing:.18em;text-transform:uppercase">Your beehiiv form</div>
     </div>
     
-    <!-- Before / after block: paste right after the closing </div> of .form-panel -->
+    <!-- "See it work" block: paste right after the closing </div> of .form-panel. Uses your existing CSS variables. -->
 <style>
   .ba { margin-top: 56px; border-top: 1px solid var(--border); padding-top: 40px; }
   .ba h2 { font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
-  .ba .ba-lead { font-size: 15px; color: var(--gray); line-height: 1.55; margin-bottom: 22px; }
-  .ba-grid { display: grid; gap: 14px; }
-  .ba-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px 18px 20px; }
-  .ba-card.after { border-color: rgba(124,255,180,0.45); box-shadow: 0 0 24px rgba(124,255,180,0.08); }
-  .ba-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; }
-  .ba-card.after .ba-tag { color: var(--mint); }
-  .ba-card.after .ba-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 8px rgba(124,255,180,0.9); }
-  .ba-text { font-size: 15px; line-height: 1.6; color: var(--gray); }
-  .ba-card.after .ba-text { color: var(--white); }
-  .ba-text s { color: var(--dim); text-decoration-color: rgba(255,120,120,0.7); }
-  .ba-note { margin-top: 14px; font-size: 13px; color: var(--dim); }
-  .ba-note b { color: var(--white); }
+  .ba-lead { font-size: 15px; color: var(--gray); line-height: 1.55; margin-bottom: 22px; }
+  .ba-lead b { color: var(--white); white-space: nowrap; }
+  .ba-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px 18px 20px; transition: border-color .4s, box-shadow .4s; }
+  .ba-card.clean { border-color: rgba(124,255,180,0.45); box-shadow: 0 0 24px rgba(124,255,180,0.08); }
+  .ba-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .ba-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
+  .ba-card.clean .ba-tag { color: var(--mint); }
+  .ba-card.clean .ba-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 8px rgba(124,255,180,0.9); }
+  .ba-count { font-size: 12px; font-weight: 700; color: var(--dim); letter-spacing: .04em; white-space: nowrap; }
+  .ba-text { font-size: 15px; line-height: 1.65; color: var(--gray); min-height: 3em; }
+  .ba-card.clean .ba-text { color: var(--white); }
+  .slop { transition: opacity .35s, color .35s; text-decoration: underline wavy rgba(255,120,120,.55); text-underline-offset: 4px; }
+  .striking .slop { text-decoration: line-through; color: var(--dim); opacity: .55; }
+  .ba-btn { margin-top: 14px; width: 100%; border: 0; border-radius: 12px; padding: 14px; font: 700 15px 'Inter', sans-serif; color: #050507; background: var(--mint); cursor: pointer; }
+  .ba-btn:disabled { opacity: .6; cursor: default; }
+  .ba-try { margin-top: 28px; }
+  .ba-try label { display: block; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; }
+  .ba-try textarea { width: 100%; min-height: 110px; resize: vertical; background: var(--panel); color: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 14px; font: 400 15px/1.55 'Inter', sans-serif; }
+  .ba-try textarea:focus { outline: none; border-color: rgba(124,255,180,.5); }
+  .ba-out { margin-top: 12px; font-size: 15px; line-height: 1.65; color: var(--gray); word-wrap: break-word; }
+  .ba-out mark { background: rgba(255,120,120,.14); color: #ffb3b3; border-radius: 4px; padding: 0 3px; }
+  .ba-score { margin-top: 10px; font-size: 13px; color: var(--dim); }
+  .ba-score b { color: var(--mint); }
+  .ba-score b.bad { color: #ff9a9a; }
 </style>
-<div class="ba">
+<div class="ba" id="see-it-work">
   <h2>See it work</h2>
-  <p class="ba-lead">The same paragraph, before and after <b style="color:var(--white);white-space:nowrap">stop-slop</b>.</p>
-  <div class="ba-grid">
-    <div class="ba-card">
-      <div class="ba-tag">Before</div>
-      <p class="ba-text"><s>In today's fast-paced digital landscape,</s> <s>it's important to note that</s> AI agents can <s>truly revolutionize the way you work</s>. <s>Let's dive in and unlock the full potential of</s> your workflow — <s>because at the end of the day, it's not just about productivity; it's about transforming your business.</s></p>
-    </div>
-    <div class="ba-card after">
-      <div class="ba-tag">After stop-slop</div>
-      <p class="ba-text">AI agents can take most of the routine work off your plate. Here is how mine do it.</p>
-    </div>
+  <p class="ba-lead">A typical AI paragraph. Press the button and watch <b>stop-slop</b> clean it.</p>
+
+  <div class="ba-card" id="baCard">
+    <div class="ba-top"><span class="ba-tag" id="baTag">Before</span><span class="ba-count" id="baCount"></span></div>
+    <p class="ba-text" id="baText"></p>
   </div>
-  <p class="ba-note"><b>47 words → 18.</b> Same point, nothing that sounds like a bot.</p>
+  <button class="ba-btn" id="baBtn" type="button">Run stop-slop</button>
+
+  <div class="ba-try">
+    <label for="baInput">Try your own text</label>
+    <textarea id="baInput" placeholder="Paste a post or email draft here. The AI tells light up as you type."></textarea>
+    <div class="ba-out" id="baOut"></div>
+    <div class="ba-score" id="baScore"></div>
+  </div>
 </div>
+<script>
+(function () {
+  var before = "<span class='slop'>In today's fast-paced digital landscape,</span> <span class='slop'>it's important to note that</span> AI agents can <span class='slop'>truly revolutionize the way you work</span>. <span class='slop'>Let's dive in and unlock the full potential of</span> your workflow <span class='slop'>— because at the end of the day, it's not just about productivity; it's about transforming your business.</span>";
+  var after = "AI agents can take most of the routine work off your plate. Here is how mine do it.";
+  var card = document.getElementById('baCard'), text = document.getElementById('baText'),
+      tag = document.getElementById('baTag'), count = document.getElementById('baCount'), btn = document.getElementById('baBtn');
+  function words(s) { return s.replace(/<[^>]+>/g, ' ').replace(/[—–]/g, ' ').split(/\s+/).filter(Boolean).length; }
+  function reset() { card.className = 'ba-card'; text.innerHTML = before; tag.textContent = 'Before'; count.textContent = words(before) + ' words'; btn.textContent = 'Run stop-slop'; btn.disabled = false; }
+  reset();
+  btn.addEventListener('click', function () {
+    if (card.classList.contains('clean')) { reset(); return; }
+    btn.disabled = true; btn.textContent = 'Cleaning...';
+    card.classList.add('striking');
+    setTimeout(function () {
+      card.className = 'ba-card clean'; tag.textContent = 'After stop-slop';
+      text.textContent = ''; var i = 0;
+      var t = setInterval(function () {
+        text.textContent = after.slice(0, ++i);
+        if (i >= after.length) {
+          clearInterval(t);
+          count.textContent = words(before) + ' → ' + words(after) + ' words';
+          btn.disabled = false; btn.textContent = 'Show the before again';
+        }
+      }, 18);
+    }, 1100);
+  });
+
+  var tells = ["in today's", "fast-paced", "landscape", "it's important to note", "it is important to note", "delve", "dive in", "dive into", "unlock", "unleash", "leverage", "revolutionize", "revolutionise", "game-changer", "game changer", "at the end of the day", "not just about", "it's about", "seamless", "seamlessly", "robust", "cutting-edge", "elevate", "empower", "harness", "tapestry", "realm", "in conclusion", "moreover", "furthermore", "navigate the", "ever-evolving", "embark", "journey", "testament", "crucial", "pivotal", "supercharge", "transformative", "holistic", "synergy"];
+  var input = document.getElementById('baInput'), out = document.getElementById('baOut'), score = document.getElementById('baScore');
+  function esc(s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+  var re = new RegExp('(' + tells.map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).sort(function (a, b) { return b.length - a.length; }).join('|') + '|—)', 'gi');
+  input.addEventListener('input', function () {
+    var v = input.value;
+    if (!v.trim()) { out.innerHTML = ''; score.innerHTML = ''; return; }
+    var n = 0;
+    out.innerHTML = esc(v).replace(re, function (m) { n++; return '<mark>' + m + '</mark>'; }).replace(/\n/g, '<br>');
+    score.innerHTML = n === 0 ? '<b>0 AI tells found.</b> Reads like a person wrote it.'
+      : '<b class="bad">' + n + ' AI tell' + (n > 1 ? 's' : '') + ' found.</b> stop-slop removes these before anything goes out.';
+  });
+})();
+</script>
 
     <div class="contents">
       <h2>What's in it</h2>

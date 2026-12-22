@@ -1,0 +1,32 @@
+<!-- Before / after block: paste right after the closing </div> of .form-panel -->
+<style>
+  .ba { margin-top: 56px; border-top: 1px solid var(--border); padding-top: 40px; }
+  .ba h2 { font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
+  .ba .ba-lead { font-size: 15px; color: var(--gray); line-height: 1.55; margin-bottom: 22px; }
+  .ba-grid { display: grid; gap: 14px; }
+  .ba-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px 18px 20px; }
+  .ba-card.after { border-color: rgba(124,255,180,0.45); box-shadow: 0 0 24px rgba(124,255,180,0.08); }
+  .ba-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; }
+  .ba-card.after .ba-tag { color: var(--mint); }
+  .ba-card.after .ba-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 8px rgba(124,255,180,0.9); }
+  .ba-text { font-size: 15px; line-height: 1.6; color: var(--gray); }
+  .ba-card.after .ba-text { color: var(--white); }
+  .ba-text s { color: var(--dim); text-decoration-color: rgba(255,120,120,0.7); }
+  .ba-note { margin-top: 14px; font-size: 13px; color: var(--dim); }
+  .ba-note b { color: var(--white); }
+</style>
+<div class="ba">
+  <h2>See it work</h2>
+  <p class="ba-lead">The same paragraph, before and after <b style="color:var(--white);white-space:nowrap">stop-slop</b>.</p>
+  <div class="ba-grid">
+    <div class="ba-card">
+      <div class="ba-tag">Before</div>
+      <p class="ba-text"><s>In today's fast-paced digital landscape,</s> <s>it's important to note that</s> AI agents can <s>truly revolutionize the way you work</s>. <s>Let's dive in and unlock the full potential of</s> your workflow — <s>because at the end of the day, it's not just about productivity; it's about transforming your business.</s></p>
+    </div>
+    <div class="ba-card after">
+      <div class="ba-tag">After stop-slop</div>
+      <p class="ba-text">AI agents can take most of the routine work off your plate. Here is how mine do it.</p>
+    </div>
+  </div>
+  <p class="ba-note"><b>47 words → 18.</b> Same point, nothing that sounds like a bot.</p>
+</div>

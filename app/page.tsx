@@ -45,7 +45,7 @@ export default function Home() {
         <div className="wrap">
           <div className="dash-head">
             <span className="eyebrow">Results at a glance</span>
-            <h2>Shipped, tested and checked by real clients.</h2>
+            <h2>Built, tested and measured.</h2>
           </div>
           <div className="bento">
             <div className="tile tile-wide">

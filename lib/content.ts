@@ -163,6 +163,7 @@ export const projects: Project[] = [
   },
   {
     slug: "n8n-lead-agent",
+    repo: "https://github.com/sadaqat120/n8n-ai-lead-agent",
     title: "n8n AI lead agent with human approval",
     client: "My own demo, with test leads",
     kind: "Own product",

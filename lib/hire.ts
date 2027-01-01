@@ -165,7 +165,7 @@ export const hirePages: HirePage[] = [
     faqs: [
       { q: "Which AI models do you use?", a: "Current LLM APIs such as Google Gemini and others, chosen per project for quality, speed and cost." },
       { q: "How do you stop the AI from inventing answers?", a: "It can only answer from your own data, the output is validated against a schema, and it's tested on real customer questions before launch." },
-      { q: "Can it work on my existing website?", a: "Yes. It can be added as a widget to Shopify, WooCommerce, WordPress, Craft CMS or a custom site." },
+      { q: "Can it work on my existing website?", a: "Yes. It can be added as a widget to Shopify, WooCommerce, WordPress or a custom site." },
       { q: "How do we start?", a: common.start },
     ],
   },
@@ -184,7 +184,7 @@ export const hirePages: HirePage[] = [
       "White-label development for agencies",
       "Fixes and improvements on live sites",
     ],
-    projects: ["mybuildhub", "pixoyo", "partner-platform", "ai-product-advisor"],
+    projects: ["mybuildhub", "n8n-lead-agent", "partner-platform", "ai-product-advisor"],
     why: [
       "Clients in 6 countries, including repeat clients in Ireland and Belgium.",
       "Clear written updates and fixed prices agreed before work starts.",

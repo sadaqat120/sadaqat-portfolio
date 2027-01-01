@@ -8,7 +8,7 @@ import { cvHref, hasCv } from "@/lib/cv";
 
 
 
-const topQuotes = quotes.filter((q) => ["Georgios Cappon", "Michael A. Campbell, Ed.D.", "Alexandre Konioukhov"].includes(q.name));
+const topQuotes = quotes.filter((q) => ["Dennis Hilster", "Michael A. Campbell, Ed.D.", "Alexandre Konioukhov"].includes(q.name));
 
 export default function Home() {
   return (

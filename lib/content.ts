@@ -162,28 +162,28 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "pixoyo",
-    title: "Website fixes for Pixoyo",
-    client: "Pixoyo, a creative agency in Amsterdam",
-    kind: "Paid client work",
-    year: "Oct 2026",
-    oneLine: "Search, speed, accessibility and security fixes on a live Craft CMS site in Dutch and English, without touching the design.",
-    url: "https://pixoyo.nl/",
-    urlLabel: "pixoyo.nl",
-    cover: { src: "/work/pixoyo.webp", alt: "pixoyo.nl home page after the fixes, design unchanged" },
-    mobile: { src: "/work/pixoyo-m.webp", alt: "pixoyo.nl on a phone" },
-    problem:
-      "Google couldn't tell the Dutch and English pages apart, animations were heavy GIFs, and a few pages crashed with server errors.",
-    built: [
-      "hreflang and canonical tags on every page, a 34-page sitemap and robots.txt.",
-      "Heavy GIF animations replaced by video, about half the size.",
-      "Browser caching, image sizes and lazy loading.",
-      "Accessibility labels, 13 copy fixes and 10 new meta descriptions in both languages.",
-      "Found and fixed extra problems: pages returning server errors, an empty 404 page, public test pages, and debug mode left on in production.",
+    slug: "n8n-lead-agent",
+    title: "n8n AI lead agent with human approval",
+    client: "My own demo, with test leads",
+    kind: "Own product",
+    year: "Jan 2027",
+    oneLine: "Four n8n flows that save every website lead, let AI sort it and draft a reply, and wait for a person to approve.",
+    cover: { src: "/work/n8n-lead-agent.webp", alt: "The lead agent flow in n8n after a successful run, with every step ticked" },
+    gallery: [
+      { src: "/work/n8n-invoice-reader.webp", alt: "The invoice reader flow in n8n" },
+      { src: "/work/n8n-weekly-report.webp", alt: "The weekly report: 8 leads, 6 waiting, and which ones to answer first" },
     ],
-    stack: ["Craft CMS", "PHP hosting", "Lighthouse", "Google Search Console"],
-    results: ["Accessibility 91 → 98", "Mobile performance 46 → 61", "Full backup before any change"],
-    note: "The design is the client's own; my work was the code, settings and content fixes behind it.",
+    problem:
+      "Leads get lost in the inbox, and many AI automations lose them too: when the AI is down or gives a broken answer, the message is gone.",
+    built: [
+      "Every lead is checked and saved before the AI sees it, so nothing is lost.",
+      "The AI sorts the lead and drafts a reply. A person approves, changes or rejects it. Nothing is sent by itself.",
+      "An invoice reader that takes the fields out of a PDF and sends wrong totals to a person.",
+      "A weekly report with the numbers and the leads to answer first.",
+    ],
+    stack: ["n8n", "PostgreSQL", "OpenAI-compatible API", "Python tests"],
+    results: ["35 of 35 checks passed", "10 equal leads at the same moment are saved once", "Keeps the lead when the AI is down"],
+    note: "The checks use test leads and a stand-in AI model, so they prove the flow. A real model connects with a key.",
     featured: true,
   },
   {
@@ -261,7 +261,7 @@ export const projects: Project[] = [
   {
     slug: "odoo-receipt-control",
     title: "Receipt control inside Odoo for an accounting firm",
-    client: "An accounting firm in Amsterdam that runs many client administrations in Odoo 19 Enterprise",
+    client: "A Dutch accounting firm that runs many client administrations in Odoo 19 Enterprise",
     kind: "Working preview",
     year: "Dec 2026",
     oneLine: "Odoo flags every bank payment without a receipt on the right client, prepares reminders the office checks before sending, and drops a reminder the moment the receipt arrives.",
@@ -547,14 +547,6 @@ export const quotes: Quote[] = [
     source: "Public LinkedIn post",
   },
   {
-    text: "Working with Sadaqat was a real pleasure. He's not only a genuinely kind person, but also exceptionally sharp. He stepped in to fix several issues on my website and handled them with remarkable precision and deep technical knowledge. Everything was resolved cleanly, and I never had to worry about it. If you have a coding or development project, I'd recommend Sadaqat without hesitation.",
-    name: "Georgios Cappon",
-    role: "Founder & Creative Director, Pixoyo",
-    relation: "Client",
-    date: "October 2026",
-    source: "LinkedIn recommendation",
-  },
-  {
     text: "Sadaqat helped our free for all competition. His proposal was clear, well specified, and actionable. The feature he delivered was clear, and well tested.",
     name: "Richárd Kovács",
     role: "Chief Technology Officer, HariKube",
@@ -728,7 +720,7 @@ export const skills = [
   { group: "Data", items: ["PostgreSQL (Supabase)", "MongoDB", "MySQL", "Row-Level Security"] },
   { group: "AI", items: ["LLM APIs (Gemini and others)", "Chatbots and product advisors", "Multi-step AI workflows", "Schema-validated AI output"] },
   { group: "Quality", items: ["Automated tests (Vitest, Playwright)", "Accessibility checks", "Lighthouse", "Security headers"] },
-  { group: "Platforms", items: ["Vercel", "Netlify", "Azure", "GitHub", "Shopify", "WooCommerce", "Craft CMS"] },
+  { group: "Platforms", items: ["Vercel", "Netlify", "Azure", "GitHub", "Shopify", "WooCommerce"] },
 ];
 
 export const education = {

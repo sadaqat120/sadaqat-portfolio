@@ -35,6 +35,7 @@ const AREAS: Area[] = [
     line: "Connecting the tools a business already pays for, so work moves without copy-paste.",
     tools: ["Python", "n8n", "Stripe webhooks", "Odoo", "Shopify", "WooCommerce", "GitHub Actions"],
     proof: [
+      { slug: "n8n-lead-agent", label: "n8n lead agent, 35 of 35 checks" },
       { slug: "odoo-receipt-control", label: "Receipt control in Odoo" },
       { slug: "partner-platform", label: "Signed Stripe webhooks" },
       { slug: "harikube", label: "PR bot and scoring" },
@@ -44,9 +45,9 @@ const AREAS: Area[] = [
     id: "web",
     name: "Websites, speed and SEO",
     line: "Fast, accessible sites and fixes on live ones, in more than one language, without breaking the design.",
-    tools: ["Next.js", "Craft CMS", "WordPress", "Tailwind", "Lighthouse", "Search Console"],
+    tools: ["Next.js", "WordPress", "Tailwind", "Lighthouse", "Search Console"],
     proof: [
-      { slug: "pixoyo", label: "Pixoyo fixes, Amsterdam" },
+      { slug: "hilster-betonwerken", label: "Hilster Betonwerken, live" },
       { slug: "thepeoplerating", label: "ThePeopleRating, Lighthouse 100" },
       { slug: "druglab118-campus-check", label: "DrugLab118 Campus Check" },
     ],

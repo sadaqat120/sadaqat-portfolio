@@ -26,6 +26,9 @@ const security = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  async redirects() {
+    return [{ source: "/work/pix:rest", destination: "/work", permanent: false }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: security },

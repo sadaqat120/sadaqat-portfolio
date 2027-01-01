@@ -145,7 +145,7 @@ export const hirePages: HirePage[] = [
     short: "AI chatbot developer",
     metaTitle: "Hire an AI Chatbot & AI Integration Developer (LLM) | Remote",
     description:
-      "AI developer for hire: chatbots and product advisors that answer only from your own products, prices and documents. LLM integrations in Next.js and Python, tested on real customer questions.",
+      "AI developer for hire: chatbots and product advisors that answer only from your own products, prices and documents. LLM integrations in Next.js and Python, tested on a set of customer-style questions.",
     h1: "Hire an AI developer for chatbots that don't make things up",
     lede:
       "AI assistants and product advisors that answer from your own catalogue, prices and documents, and refuse to invent anything that isn't there. Tested on real customer questions before launch.",
@@ -157,14 +157,14 @@ export const hirePages: HirePage[] = [
     ],
     projects: ["ai-product-advisor", "paving-advisor", "gift-advisor", "after-hours-assistant"],
     why: [
-      "An AI product advisor that was 100% correct on 45 real customer questions, in Dutch and English.",
+      "An AI product advisor that was 100% correct on 45 test questions, in Dutch and English.",
       "A paving advisor that recommends from 108 real products and calculates the full materials list.",
       "Every AI answer is checked against the real data before it reaches a customer.",
     ],
     price: "AI advisors and chatbots from $500 fixed.",
     faqs: [
       { q: "Which AI models do you use?", a: "Current LLM APIs such as Google Gemini and others, chosen per project for quality, speed and cost." },
-      { q: "How do you stop the AI from inventing answers?", a: "It can only answer from your own data, the output is validated against a schema, and it's tested on real customer questions before launch." },
+      { q: "How do you stop the AI from inventing answers?", a: "It can only answer from your own data, the output is validated against a schema, and it's tested on a set of customer-style questions before launch." },
       { q: "Can it work on my existing website?", a: "Yes. It can be added as a widget to Shopify, WooCommerce, WordPress or a custom site." },
       { q: "How do we start?", a: common.start },
     ],

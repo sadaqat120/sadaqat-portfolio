@@ -29,7 +29,7 @@ export default function Home() {
             <h1>I build web apps and AI features that <span className="grad-text">work on real data.</span></h1>
             <p className="lede">
               I&apos;m Sadaqat, a full-stack and AI software engineer (Next.js, React, TypeScript, Node.js, Python, LLMs). I&apos;ve shipped a SaaS platform for a company in Sydney,
-              websites for Dutch businesses, a campus safety check for DrugLab118, my own AI website builder, and AI product advisors that answer only from a business&apos;s real catalogue.
+              websites for Dutch businesses, a campus safety check for DrugLab118 and my own AI website builder. I also build previews of AI product advisors that answer only from a business&apos;s real catalogue.
             </p>
             <div className="btn-row">
               <Link className="btn btn-solid" href="/work">See my work</Link>
@@ -84,7 +84,7 @@ export default function Home() {
             </div>
             <div className="tile tile-ring">
               <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" className="ring-bg" /><circle cx="60" cy="60" r="50" className="ring-fg" pathLength={100} strokeDasharray="100 100" /></svg>
-              <div><span className="tile-n"><Count to={100} suffix="%" /> <small>correct</small></span><p>My AI product advisor answered 45 real customer questions from a Dutch webshop, and every answer came from the real catalogue.</p></div>
+              <div><span className="tile-n"><Count to={100} suffix="%" /> <small>correct</small></span><p>My AI product advisor, a working preview for a Dutch webshop, got 45 of 45 test questions right, and every answer came from the real catalogue.</p></div>
             </div>
           </div>
           <div className="marquee" aria-label="Tools I work with">
